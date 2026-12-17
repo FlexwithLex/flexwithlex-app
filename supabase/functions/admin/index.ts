@@ -13,6 +13,84 @@ const url = Deno.env.get('SUPABASE_URL')!;
 const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const admin = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 
+
+// ---------- Google Calendar (secret iCal address) ----------
+const TZ = 'Australia/Sydney';
+const pad = (n: number) => String(n).padStart(2, '0');
+function wallFromUTC(d: Date) {
+  const f = new Intl.DateTimeFormat('en-AU', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+  const p: Record<string, string> = {}; f.formatToParts(d).forEach((x) => (p[x.type] = x.value));
+  return `${p.year}-${p.month}-${p.day}T${p.hour === '24' ? '00' : p.hour}:${p.minute}:${p.second}`;
+}
+// Returns local Sydney wall-clock "YYYY-MM-DDTHH:MM:SS", or null for all-day values.
+function icsTime(v: string): string | null {
+  const m = v.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})(Z)?)?$/);
+  if (!m || !m[4]) return null;
+  if (m[7]) return wallFromUTC(new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6])));
+  return `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}`;
+}
+const unesc = (s: string) => s.replace(/\\n/gi, '\n').replace(/\\([,;\\])/g, '$1');
+function parseICS(text: string) {
+  const lines = text.replace(/\r\n[ \t]/g, '').replace(/\n[ \t]/g, '').split(/\r?\n/);
+  const evs: any[] = []; let cur: any = null;
+  for (const ln of lines) {
+    if (ln === 'BEGIN:VEVENT') { cur = { ex: [] }; continue; }
+    if (ln === 'END:VEVENT') { if (cur) evs.push(cur); cur = null; continue; }
+    if (!cur) continue;
+    const i = ln.indexOf(':'); if (i < 0) continue;
+    const head = ln.slice(0, i), val = ln.slice(i + 1), name = head.split(';')[0].toUpperCase();
+    if (name === 'UID') cur.uid = val;
+    else if (name === 'SUMMARY') cur.summary = unesc(val);
+    else if (name === 'DESCRIPTION') cur.description = unesc(val);
+    else if (name === 'LOCATION') cur.location = unesc(val);
+    else if (name === 'STATUS') cur.status = val.toLowerCase();
+    else if (name === 'DTSTART') cur.start = icsTime(val);
+    else if (name === 'RRULE') cur.rrule = val;
+    else if (name === 'RECURRENCE-ID') cur.rid = icsTime(val);
+    else if (name === 'EXDATE') val.split(',').forEach((x) => { const t = icsTime(x); if (t) cur.ex.push(t); });
+  }
+  return evs;
+}
+const DAYS = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+function addDays(wall: string, n: number) {
+  const d = new Date(wall.slice(0, 10) + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10) + wall.slice(10);
+}
+function expand(e: any, from: string, to: string): string[] {
+  if (!e.start) return [];
+  if (!e.rrule) return e.start >= from && e.start < to ? [e.start] : [];
+  const r: Record<string, string> = {}; e.rrule.split(';').forEach((p: string) => { const [k, v] = p.split('='); r[k] = v; });
+  const freq = r.FREQ, interval = +(r.INTERVAL || 1), count = r.COUNT ? +r.COUNT : Infinity;
+  const until = r.UNTIL ? (icsTime(r.UNTIL.length === 8 ? r.UNTIL + 'T235959' : r.UNTIL) || '9999') : '9999';
+  const out: string[] = []; let n = 0;
+  const startDow = new Date(e.start.slice(0, 10) + 'T00:00:00Z').getUTCDay();
+  const byday = r.BYDAY ? r.BYDAY.split(',').map((d: string) => DAYS.indexOf(d.slice(-2))).filter((x: number) => x >= 0) : [startDow];
+  const push = (t: string) => { if (t < e.start) return true; if (t > until || n >= count) return false; n++; if (t >= from && t < to && !e.ex.includes(t)) out.push(t); return t < to; };
+  if (freq === 'DAILY') { for (let i = 0; i < 3000; i++) { if (!push(addDays(e.start, i * interval))) break; } }
+  else if (freq === 'WEEKLY') {
+    const weekStart = addDays(e.start, -startDow);
+    outer: for (let w = 0; w < 600; w++) {
+      for (const d of [...byday].sort((a, b) => a - b)) { if (!push(addDays(weekStart, w * 7 * interval + d))) break outer; }
+    }
+  } else if (freq === 'MONTHLY') {
+    const [y, m, d] = e.start.slice(0, 10).split('-').map(Number);
+    for (let i = 0; i < 240; i++) { const dt = new Date(Date.UTC(y, m - 1 + i * interval, d)); if (dt.getUTCDate() !== d) continue; if (!push(dt.toISOString().slice(0, 10) + e.start.slice(10))) break; }
+  } else if (e.start >= from && e.start < to) out.push(e.start);
+  return out;
+}
+function calendarEvents(text: string, from: string, to: string) {
+  const evs = parseICS(text), overrides = new Map<string, any>(), list: any[] = [];
+  evs.filter((e) => e.rid).forEach((e) => overrides.set(e.uid + '|' + e.rid, e));
+  for (const e of evs) {
+    if (e.rid) { if (e.start && e.start >= from && e.start < to && e.status !== 'cancelled') list.push({ ...e, at: e.start }); continue; }
+    for (const t of expand(e, from, to)) { if (overrides.has(e.uid + '|' + t)) continue; if (e.status !== 'cancelled') list.push({ ...e, at: t }); }
+  }
+  return list.sort((a, b) => a.at.localeCompare(b.at)).slice(0, 1500).map((e) => ({
+    id: `${e.uid}|${e.at}`, summary: e.summary || '', description: e.description || '', location: e.location || '', status: 'confirmed', start: { dateTime: e.at },
+  }));
+}
+const okIcal = (u: string) => /^https:\/\/calendar\.google\.com\/calendar\/ical\/[^\s]+\.ics$/.test(u);
+
 async function callerCoach(req: Request) {
   const token = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
   if (!token) return null;
@@ -48,6 +126,22 @@ Deno.serve(async (req) => {
 
     const coach = await callerCoach(req);
     if (!coach) return json({ error: 'Only the coach can do this.' }, 401);
+    if (action === 'setCalendar') {
+      const u = String(body.url || '').trim();
+      if (u && !okIcal(u)) return json({ error: 'Paste the "Secret address in iCal format" from Google Calendar. It starts with https://calendar.google.com/calendar/ical/ and ends in .ics' }, 400);
+      if (u) { const t = await fetch(u); if (!t.ok) return json({ error: 'Google Calendar did not accept that address. Copy it again from Google Calendar settings.' }, 400); }
+      await admin.from('coach_secrets').upsert({ coach_id: coach.id, ical_url: u || null, updated_at: new Date().toISOString() });
+      return json({ ok: true, connected: !!u });
+    }
+    if (action === 'calendar') {
+      const { data: sec } = await admin.from('coach_secrets').select('ical_url').eq('coach_id', coach.id).maybeSingle();
+      if (!sec || !sec.ical_url) return json({ connected: false, events: [] });
+      const t = await fetch(sec.ical_url);
+      if (!t.ok) return json({ connected: true, error: 'Google Calendar did not respond. Try again soon.', events: [] });
+      const from = String(body.from || ''), to = String(body.to || '');
+      if (!/^\d{4}-\d{2}-\d{2}/.test(from) || !/^\d{4}-\d{2}-\d{2}/.test(to)) return json({ error: 'Bad range' }, 400);
+      return json({ connected: true, events: calendarEvents(await t.text(), from, to) });
+    }
     const clientId = String(body.clientId || '');
     const { data: c } = await admin.from('clients').select('id, coach_id, user_id').eq('id', clientId).maybeSingle();
     if (!c || c.coach_id !== coach.id) return json({ error: 'Client not found. Save the client first, then try again.' }, 404);

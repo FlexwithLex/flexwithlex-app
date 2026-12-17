@@ -1013,6 +1013,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.addcal!==undefined)return startOnb({id:null,name:d.addcal,email:'',phone:'',goal:'',want:''});
  if(d.gccons){ensureLead(LIVE.cons.find(x=>x.id===d.gccons));return go({...CLR,lead:d.gccons})}
  if('gcrefresh' in d){gcRefresh();return}
+ if('gcsave' in d){gcSave();return}
  if('gcallow' in d){gcAllow();return}
  if(d.obmsg){const c=byId(S.sub),m=S._obAct[d.obmsg];send(c.id,m[1],true);toast(`Sent to ${first(c.name)}`);return}
  if(d.dismiss){S.done[d.dismiss]=1;toast('Marked as done');return render()}
@@ -1286,9 +1287,13 @@ const lt=d=>`${iso(d)}T00:00:00`;
 const RANGES=[[addD(T0,-14),T0],[T0,addD(T0,21)],[addD(T0,21),addD(T0,49)]];
 const parts=RANGES.map(()=>null);
 let MCP=null;
-function gcTag(){const m={ok:'Live calendar',connecting:'Connecting…',off:'Sample data',reauth:'Reconnect calendar',notconn:'Calendar not connected',denied:'Calendar not allowed',approval:'Needs approval',error:'Couldn\u2019t refresh'}[LIVE.state]||'';
+function gcTag(){const m={ok:'Live calendar',setup:'Not connected',connecting:'Connecting…',off:'Sample data',reauth:'Reconnect calendar',notconn:'Calendar not connected',denied:'Calendar not allowed',approval:'Needs approval',error:'Couldn\u2019t refresh'}[LIVE.state]||'';
  return `<span class="tag ${LIVE.state==='ok'?'good':''}">${m}</span>`}
-function gcNote(){const st=LIVE.state;if(st==='ok')return `<p class="small" style="margin:0 0 4px">Updated ${LIVE.at?new Date(LIVE.at).toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'}):'just now'} · <button class="btn sm ghost" style="min-height:30px;padding:0 10px" data-gcrefresh>Refresh</button></p>`;
+function gcNote(){const st=LIVE.state;
+ if(st==='setup')return `<div class="addbox" style="margin:0 0 8px"><b>Connect your Google Calendar</b><p class="small" style="margin:4px 0 6px">Your consults and PT sessions then show here automatically. The app only reads your calendar, it never changes it.</p>
+ <ol class="small" style="margin:0 0 8px;padding-left:18px"><li>On a computer, open Google Calendar and click the ⚙ gear, then <b>Settings</b>.</li><li>On the left, under <b>Settings for my calendars</b>, click your calendar.</li><li>Scroll to <b>Integrate calendar</b> and copy the <b>Secret address in iCal format</b>.</li><li>Paste it below and tap Connect.</li></ol>
+ <label for="gcurl">Secret address in iCal format</label><input id="gcurl" placeholder="https://calendar.google.com/calendar/ical/…/basic.ics" autocomplete="off"><button class="btn full" data-gcsave>Connect calendar</button>
+ <p class="small" style="margin:6px 0 0">Consults show when the event title includes <b>consult</b> (put their name in brackets, e.g. "Free consult (Jane Smith)"). PT sessions show when the title is like "Jane PT session" or "Jane boxing session".</p></div>`;if(st==='ok')return `<p class="small" style="margin:0 0 4px">Updated ${LIVE.at?new Date(LIVE.at).toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'}):'just now'} · <button class="btn sm ghost" style="min-height:30px;padding:0 10px" data-gcrefresh>Refresh</button></p>`;
  const m={connecting:'Reading your PT sessions and consults…',off:LIVE.msg||(window.REAL?'Google Calendar sync comes in the next stage. Add consults here for now.':'Open this page in Claude to see your real Google Calendar. Showing sample data for now.'),reauth:'Your Google Calendar sign-in has expired. Reconnect it in claude.ai Settings → Connectors. Showing sample data.',notconn:'Google Calendar isn\u2019t connected. Check claude.ai Settings → Connectors. Showing sample data.',denied:'Calendar access is turned off for this page. Showing sample data.',error:LIVE.msg||'Couldn\u2019t reach Google Calendar just now. Showing the last data.'}[st];
  if(st==='approval')return `<p class="small" style="margin:0 0 6px">This page needs your OK to read your Google Calendar. It only reads events and never changes them.</p><button class="btn sm" data-gcallow>Allow calendar access</button>`;
  return m?`<p class="small" style="margin:0 0 4px">${esc(m)}</p>`:''}
@@ -1298,7 +1303,7 @@ function rebuild(){const seen=new Set(),sess=[],cons=[];
  parts.forEach(list=>(list||[]).forEach(e=>{if(!e||seen.has(e.id)||e.status==='cancelled'||!e.start||!e.start.dateTime)return;seen.add(e.id);
   const t=String(e.summary||'').trim(),dt=new Date(e.start.dateTime),date=iso(dt),m=dt.getHours()*60+dt.getMinutes(),where=String(e.location||'').trim();
   if(/consult/i.test(t)){const pm=t.match(/\(([^)]+)\)/),d=strip(e.description),em=d.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/),ph=d.match(/(\+?61\s?|0)4\d{2}\s?\d{3}\s?\d{3}/);
-   cons.push({id:'gc-'+String(e.id),name:tcase(pm?pm[1]:'New lead'),date,m,where:where||'Consult',email:em?em[0]:'',phone:ph?ph[0].replace(/\s/g,''):''});return}
+   cons.push({id:'gc-'+String(e.id).replace(/[^\w-]/g,'-'),name:tcase(pm?pm[1]:'New lead'),date,m,where:where||'Consult',email:em?em[0]:'',phone:ph?ph[0].replace(/\s/g,''):''});return}
   const sm=t.match(/^(.*?)\s*\b(PT|boxing)\s+session\b/i);
   if(sm)sess.push({name:tcase(sm[1]||''),date,m,what:/boxing/i.test(sm[2])?'Boxing session':'PT session',where:where||'Anytime Fitness Ed.Square'})}));
  LIVE.sess=sess;LIVE.cons=cons;cons.forEach(ensureLead)}
@@ -1316,12 +1321,22 @@ function onErr(err){const c=err&&err.code;
 function input(i){return {startTime:lt(RANGES[i][0]),endTime:lt(RANGES[i][1]),orderBy:'startTime',pageSize:250,fullText:'PT'}}
 function onData(i,r){const p=payloadOf(r);if(!p)return;parts[i]=Array.isArray(p.events)?p.events:[];LIVE.at=r.cache&&r.cache.storedAt?r.cache.storedAt:Date.now();
  if(parts.every(x=>x!==null)||LIVE.state!=='ok'){LIVE.state='ok';LIVE.msg='';rebuild();if(calm())render()}else{rebuild();if(calm())render()}}
-async function gcRefresh(){if(!MCP)return;try{await MCP.invalidate(GC,'list_events')}catch(e){}toast('Refreshing your calendar')}
+async function gcRefresh(){if(window.REAL){toast('Refreshing your calendar');return gcReal()}if(!MCP)return;try{await MCP.invalidate(GC,'list_events')}catch(e){}toast('Refreshing your calendar')}
 async function gcAllow(){if(!MCP)return;try{for(let i=0;i<RANGES.length;i++){const r=await MCP.callTool(GC,'list_events',input(i));onData(i,r)}}catch(e){onErr(e)}}
+async function gcReal(){if(!window.REAL||REAL.role!=='coach'){LIVE.state='off';return}
+ if(LIVE.state!=='ok')LIVE.state='connecting';
+ let r;try{r=await REAL.admin('calendar',{from:iso(addD(T0,-14)),to:iso(addD(T0,49))})}catch(e){r={error:'Couldn\u2019t reach Google Calendar just now.'}}
+ if(r.error){LIVE.state=LIVE.state==='ok'?'ok':'error';LIVE.msg=r.error}
+ else if(!r.connected){LIVE.state='setup';parts.fill(null);LIVE.sess=[];LIVE.cons=[]}
+ else{parts.fill([]);parts[0]=r.events||[];LIVE.state='ok';LIVE.msg='';LIVE.at=Date.now();rebuild()}
+ if(calm())render()}
+async function gcSave(){const i=$('#gcurl'),u=i?i.value.trim():'';if(!u)return toast('Paste the secret iCal address first');
+ toast('Connecting…');const r=await REAL.admin('setCalendar',{url:u});if(r.error)return toast(r.error);toast('Google Calendar connected ✓');gcReal()}
+if(window.REAL){setTimeout(gcReal,50);setInterval(gcReal,300000)}else
 (async()=>{try{MCP=await window.claude.use('mcp')}catch(e){MCP=null}
  if(!MCP){LIVE.state='off';render();return}
  RANGES.forEach((_,i)=>{try{MCP.watchTool(GC,'list_events',input(i),ev=>{if(ev.type==='data')onData(i,ev.result);else onErr(ev.error)},{refetchInterval:300000})}catch(e){onErr({code:'upstream_error'})}})})();
-if(!window.claude||typeof window.claude.use!=='function'){LIVE.state='off'}
+if(!window.REAL&&(!window.claude||typeof window.claude.use!=='function')){LIVE.state='off'}
 async function jfLoad(){let mcp=null;try{mcp=await window.claude.use('mcp')}catch(e){}if(!mcp){JF.state='off';return}
  JF.state='loading';try{const r=await mcp.callTool('Jotform','list_submissions',{form_ids:[JF_FORM],user_query:'List all signed coaching agreements',filter:{date_filter:[],is_filtered_by_rules:false},limit:200},{cache:{staleTime:3600000,gcTime:86400000}});
   const p=payloadOf(r),sel=p&&p.data&&p.data.export_selections||[],ids=(sel.find(x=>x.form_id===JF_FORM)||{submission_ids:[]}).submission_ids||[];const out=[];
