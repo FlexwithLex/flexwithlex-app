@@ -581,7 +581,7 @@ const SAMPLE_IDS=['mia','jade','hannah','priya','sophie','ava'];
 const appClient=c=>c&&(c.type==='Online'||c.type==='Hybrid');
 const agrReady=()=>AGR.ok&&!/⚠ CHECK/.test(AGR.text);
 const agrNeeded=c=>appClient(c)&&agrReady()&&!c.sig&&!(c.contract&&c.contract.how);
-function agrHTML(name){return AGR.text.replace('{CLIENT}',name?'<b>'+esc(name)+'</b>':'the Client').split('\n').map(l=>l.startsWith('### ')?`<h4 style="margin:12px 0 4px">${esc(l.slice(4))}</h4>`:l.startsWith('## ')?`<h3 style="margin:16px 0 4px">${esc(l.slice(3))}</h3>`:`<p style="margin:0 0 6px${/⚠ CHECK/.test(l)?';background:var(--alertBg);padding:4px 6px;border-radius:6px':''}">${l.includes('<b>')?l:esc(l)}</p>`).join('')}
+function agrHTML(name,txt){return (txt||AGR.text).replace('{CLIENT}',name?'<b>'+esc(name)+'</b>':'the Client').split('\n').map(l=>l.startsWith('### ')?`<h4 style="margin:12px 0 4px">${esc(l.slice(4))}</h4>`:l.startsWith('## ')?`<h3 style="margin:16px 0 4px">${esc(l.slice(3))}</h3>`:`<p style="margin:0 0 6px${/⚠ CHECK/.test(l)?';background:var(--alertBg);padding:4px 6px;border-radius:6px':''}">${l.includes('<b>')?l:esc(l)}</p>`).join('')}
 function agrPage(){const c=byId(ME);return `<div class="hello"><h1>Your coaching agreement</h1><p>Please read and sign before you start. It takes about 3 minutes.</p></div>
  <div class="card" style="max-height:52vh;overflow:auto;font-size:14px;line-height:1.5"><h2 style="margin-top:0">FlexwithLex Personal Training & Coaching Agreement</h2>${agrHTML(c.name)}</div>
  <form class="card" id="agrf"><label for="ag-n">Your full name</label><input id="ag-n" value="${esc(c.name)}" required autocomplete="name">
@@ -600,7 +600,7 @@ function sigInit(){const cv=document.getElementById('sigpad');if(!cv||cv._ok)ret
  cv.addEventListener('pointermove',e=>{if(!SIGDRAW)return;SIGS[SIGS.length-1].push(pt(e));paint()});
  cv.addEventListener('pointerup',()=>{SIGDRAW=false});cv.addEventListener('pointercancel',()=>{SIGDRAW=false})}
 function agrDoc(c){const g=c.sig||{};return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Agreement · ${esc(c.name)}</title><style>body{font:14px/1.5 -apple-system,Segoe UI,Arial;max-width:760px;margin:30px auto;padding:0 20px;color:#111}h1{font-size:22px}h3{font-size:16px}img{max-height:90px}.sig{display:flex;gap:40px;margin-top:24px;border-top:1px solid #ccc;padding-top:12px}.sig div{flex:1}</style></head><body>
- <h1>FlexwithLex Personal Training &amp; Coaching Agreement</h1>${agrHTML(c.name)}
+ <h1>FlexwithLex Personal Training &amp; Coaching Agreement</h1>${agrHTML(c.name,g.text)}
  <div class="sig"><div><b>Client</b><br>${esc(g.name||'')}${g.guardian?'<br>Signed by parent/guardian: '+esc(g.guardian):''}<br>${g.img?`<img src="${g.img}" alt="Client signature">`:''}<br>Date: ${g.d?dshort(parse(g.d)):''} ${esc(g.t||'')}</div>
  <div><b>Trainer</b><br>${esc(AGR.trName)}<br>${AGR.trSig?`<img src="${AGR.trSig}" alt="Trainer signature">`:''}<br>Date: ${g.d?dshort(parse(g.d)):''}</div></div>
  <p style="color:#666;font-size:12px;margin-top:20px">Signed electronically in the FlexWithLex app. Agreement version ${g.ver||AGR.ver}.</p></body></html>`}
