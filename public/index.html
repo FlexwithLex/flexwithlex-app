@@ -827,8 +827,11 @@ function cForms(seg){const fk=S.fkey;
  <label class="toggle" style="border:0;padding:8px 0 0"><span>Required</span><input type="checkbox" data-qr="${i}" ${q.req?'checked':''}></label></div>`).join('')+
  `<div class="card"><h2>Add a question</h2><div class="wrap">${Object.entries(QT).map(([t,l])=>`<button class="chip" data-qadd="${t}">+ ${l}</button>`).join('')}</div></div>`}`}
 const AUTO_ONB=['program','habits','meal','measure','terms','welcome'];
-function cPrograms(){const seg=`<div class="tabs"><button data-pseg="w" aria-pressed="${S.pseg==='w'||!S.pseg}">Workouts (${Object.keys(WO).length})</button><button data-pseg="lib" aria-pressed="${S.pseg==='lib'}">Exercise library (${LIB.length})</button><button data-pseg="forms" aria-pressed="${S.pseg==='forms'}">Forms</button></div>`;
+function cPrograms(){const seg=`<div class="tabs"><button data-pseg="w" aria-pressed="${S.pseg==='w'||!S.pseg}">Workouts (${Object.keys(WO).length})</button><button data-pseg="lib" aria-pressed="${S.pseg==='lib'}">Exercise library (${LIB.length})</button><button data-pseg="foods" aria-pressed="${S.pseg==='foods'}">Food photos</button><button data-pseg="forms" aria-pressed="${S.pseg==='forms'}">Forms</button></div>`;
  if(S.pseg==='forms')return cForms(seg);
+ if(S.pseg==='foods'){const n=Object.keys(FOODS).filter(k=>FIMG[k]||FIMG0[k]).length;return `<div class="hello"><h1>Food photos</h1><p>${n} of ${Object.keys(FOODS).length} foods have a photo. The rest show an emoji.</p></div>${seg}
+  <div class="card"><p class="muted" style="margin:0">These pictures show next to each food in clients\u2019 meal plans and food logs. Most were made in Canva to match your brand. To change one, make a square image in Canva, download it as PNG or JPG and upload it here. One upload updates every client.</p></div>
+  <div class="card">${Object.keys(FOODS).map(id=>`<div class="ex row"><div class="row" style="justify-content:flex-start">${fthumb(id,48)}<div><b>${esc(FOODS[id][0])}</b><br><span class="small">${esc(FOODS[id][1])}${FIMG[id]?' · your photo':FIMG0[id]?' · Canva photo':' · emoji'}</span></div></div><span class="wrap" style="flex:none;gap:6px"><label class="btn sm ghost" style="margin:0;font-weight:700">${FIMG[id]?'Replace':'Upload'}<input type="file" accept="image/*" data-fimg="${id}" hidden></label>${FIMG[id]?`<button class="btn sm ghost" data-fimgrm="${id}" aria-label="Remove photo">×</button>`:''}</span></div>`).join('')}</div>`}
  if(S.pseg==='lib'){const q=(S.lq||'').toLowerCase(),r=LIB.filter(([n,g,eq])=>(!S.lg||g===S.lg)&&(!q||n.toLowerCase().includes(q)||eq.toLowerCase().includes(q))),nv=Object.values(LIBV).filter(v=>v&&!v.off).length;
   return `<div class="hello"><h1>Exercise library</h1><p>${LIB.length} exercises · ${nv} with demo videos</p></div>${seg}
   <div class="card"><p class="muted" style="margin:0"><b>Adding videos:</b> tap <b>Find on YouTube</b> (it opens short videos only), copy the link of one you like and tap <b>Paste link</b>. Or upload your own clip. Each video shows in every workout that uses that exercise.</p></div>
@@ -1200,6 +1203,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.ytopen){S.ytFor=d.ytopen;render();const i=$('#ytin');if(i)i.focus();return}
  if('ytcancel' in d){S.ytFor=null;return render()}
  if(d.ytsave){const id=ytId($('#ytin').value);if(!id)return toast('That doesn\u2019t look like a YouTube link');LIBV[d.ytsave]={yt:id,type:'yt'};S.ytFor=null;toast('Video added to '+d.ytsave);return render()}
+ if(d.fimgrm){delete FIMG[d.fimgrm];toast('Photo removed');return render()}
  if(d.libvrm){LIBV[d.libvrm]={off:1};toast('Video removed');return render()}
  if(d.wsave!=null){const c=byId(ME),v=parseFloat($('#wq').value);if(!(v>=30&&v<=300))return toast('Enter your weight in kg');const td=iso(T0);let e=c.meas.find(m=>m.date===td);
   if(e){e.weight=v;e.src='client'}else{e={date:td,weight:v,waist:null,hips:null,chest:null,arm:null,thigh:null,bf:null,lean:null,src:'client'};c.meas.push(e)}c.meas.sort((a,b)=>a.date.localeCompare(b.date));c.w=c.meas.filter(m=>m.weight!=null).map(m=>m.weight);
@@ -1300,6 +1304,7 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
  if('cyday' in d&&t.value){S.cyDay=t.value;return render()}
  if(d.cynt!=null&&t.type==='checkbox'){const c=byId(ME),nt=c.cyl.nt=c.cyl.nt||{};nt[d.cynt]=t.checked;return render()}
  if(d.cyct){const c=byId(ME);c.cyl.contra=t.value;return render()}
+ if(d.fimg&&t.files[0]){const f=t.files[0],id=d.fimg;FIMG[id]=keepFile(f,u=>{FIMG[id]=u},'lib');toast('Photo added to '+FOODS[id][0]);return render()}
  if(d.libvid&&t.files[0]){const f=t.files[0];const nm=d.libvid;LIBV[nm]={url:keepFile(f,u=>{if(LIBV[nm])LIBV[nm].url=u},'lib'),type:f.type||'image/'};toast('Demo added to '+d.libvid);render()}
  if(d.vid&&t.files[0]){const f=t.files[0];const ex=S.edit.ex[+d.vid];ex.vid={url:keepFile(f,u=>{ex.vid.url=u},'lib'),type:f.type||'image/'};toast('Demo attached');render()}
 });
@@ -1360,8 +1365,8 @@ function hAdh(c,h,hh){if(!hh||!Object.keys(hh).length)return null;let tot=0,ok=0
 
 /* ---------- food pictures ---------- */
 const FEMO={chk:'🍗',beef:'🥩',turk:'🍗',lamb:'🍖',salm:'🐟',tuna:'🐟',egg:'🥚',eggw:'🥚',tofu:'🍢',whey:'🥤',rice:'🍚',brice:'🍚',pot:'🥔',swp:'🍠',pasta:'🍝',oat:'🥣',bread:'🍞',wrap:'🌯',yog:'🥛',cott:'🧀',milk:'🥛',ber:'🫐',ban:'🍌',app:'🍎',veg:'🥕',broc:'🥦',sal:'🥗',oil:'🫒',avo:'🥑',alm:'🌰',pb:'🥜'};
-const FIMG={};
-const fthumb=(id,sz)=>{sz=sz||32;const u=FIMG[id];return u?`<img class="fth" src="${u}" alt="" style="width:${sz}px;height:${sz}px">`:`<span class="fth" aria-hidden="true" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.6)}px">${FEMO[id]||(FOODS[id]&&{Protein:'🍗',Carbs:'🍚',Dairy:'🥛',Fruit:'🍎',Veg:'🥦',Fat:'🥑'}[FOODS[id][1]])||'🍽️'}</span>`};
+const FIMG={};const FIMG0=Object.fromEntries(["alm", "app", "avo", "ban", "beef", "ber", "bread", "brice", "broc", "chk", "cott", "egg", "eggw", "lamb", "oat", "oil", "pasta", "pb", "pot", "rice", "sal", "salm", "swp", "tofu", "tuna", "turk", "veg", "whey", "wrap", "yog"].map(k=>[k,'/food/'+k+'.jpg']));
+const fthumb=(id,sz)=>{sz=sz||32;const u=FIMG[id]||FIMG0[id];return u?`<img class="fth" src="${u}" alt="" style="width:${sz}px;height:${sz}px">`:`<span class="fth" aria-hidden="true" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.6)}px">${FEMO[id]||(FOODS[id]&&{Protein:'🍗',Carbs:'🍚',Dairy:'🥛',Fruit:'🍎',Veg:'🥦',Fat:'🥑'}[FOODS[id][1]])||'🍽️'}</span>`};
 
 /* ---------- exercise swaps ---------- */
 const libOf=n=>LIB.find(x=>x[0]===n);
