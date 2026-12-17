@@ -1,0 +1,3 @@
+-- Applied via Supabase: pg_net, push_config (server-only keys, RLS on, no policies), push_subs (each user manages their own),
+-- notify_push() trigger on messages -> calls the "push" Edge Function, which sends Web Push notifications.
+-- Keys are stored only in the database, not in this repo.

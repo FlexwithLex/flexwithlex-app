@@ -295,9 +295,32 @@ const FORMS={checkin:{title:'Check-in Form',intro:'Fill this in every Thursday. 
  Q('single','Do you need extra support this week?',{id:'support',opts:['No','Need A Follow Up Message','Need A Phone Call']}),
  Q('single','Mood well being',{id:'mood',opts:['😁 Very Positive','😊 Good','😐 Okay / Neutral','😔 Low','😣 Very Low']}),
  Q('text','What affected your mood this week and how did this affect your training?',{id:'moodwhy'})]},
- welcome:{title:'Welcome to FlexWithLex',intro:'A few questions so Lex can build your program and meal plan around you.',q:[
- Q('text','What\u2019s your main goal, and why now?',{req:true}),Q('text','What training have you done before?'),Q('text','Any injuries or medical conditions?',{req:true}),Q('scale','How confident do you feel in the gym?'),
- Q('number','How many days a week can you train?'),Q('text','Foods you don\u2019t eat or don\u2019t like'),Q('yesno','Do you meal prep or batch cook?'),Q('photo','Starting photos (front, side, back)')]},
+ welcome:{title:'Personalised Meal Plan & Training Intake',intro:'Welcome to FlexWithLex 💜 This tells Lex how your body uses energy (your TDEE: BMR, food digestion, everyday movement and exercise) so she can set your calories, macros, meal plan and program. Lex is not a dietitian or medical professional: if you have a medical condition, check with a qualified health professional before changing your diet or training.',q:[
+ Q('number','Age',{id:'ob_age',req:true}),Q('single','Biological sex assigned at birth',{id:'ob_sex',req:true,opts:['Female','Male']}),
+ Q('number','Height in cm',{id:'ob_ht',req:true}),Q('number','Weight in kg',{id:'ob_wt',req:true}),Q('number','Body fat % (if known)',{id:'ob_bf'}),
+ Q('number','Goal weight in kg',{id:'ob_gw',req:true}),Q('text','When would you like to achieve this by?',{id:'ob_when',req:true}),
+ Q('single','Occupation: how physically active is it?',{id:'ob_occ',req:true,opts:['Sedentary (desk job, mostly sitting)','Lightly active (mostly standing and walking)','Moderately active (regular walking and lifting)','Highly active (physically demanding, heavy lifting)']}),
+ Q('single','Primary goal',{id:'ob_goal',req:true,opts:['Mild Weight Loss','Moderate Weight Loss','Aggressive Weight Loss','Body Recomposition','Maintenance','Lean Muscle Gain','Performance/Athletic Goal']}),
+ Q('single','Current activity level',{id:'ob_lvl',req:true,opts:['None','Light (1–2x/week)','Moderate (3–4x/week)','Active (5–6x/week)','Very Active (6–7x/week)']}),
+ Q('multi','Medical conditions',{id:'ob_med',req:true,opts:['None','PCOS','Type 1 Diabetes','Type 2 Diabetes','Kidney dysfunction','High blood pressure','High cholesterol','Thyroid condition','Coeliac disease','Heart disease','Eating disorder'],other:true}),
+ Q('yesno','Are you pregnant or breastfeeding?',{id:'ob_preg',req:true}),Q('text','Supplements you\u2019re currently taking (write "none" if none)',{id:'ob_supp',req:true}),
+ Q('single','How many days a week can you train?',{id:'ob_days',req:true,opts:['2','3','4','5','6']}),
+ Q('single','Training experience',{id:'ob_exp',req:true,opts:['Beginner (new or under 6 months)','Intermediate (6 months – 2 years)','Advanced (2+ years)']}),
+ Q('single','Where will you train?',{id:'ob_where',req:true,opts:['Full gym','Home with dumbbells or bands']}),
+ Q('multi','What would you most like to focus on?',{id:'ob_focus',opts:['Glutes','Legs','Upper body','Back','Core','Strength','Conditioning']}),
+ Q('text','Any injuries or pain to work around? (write "none" if none)',{id:'ob_inj',req:true}),
+ Q('single','How many meals a day suits you?',{id:'ob_meals',req:true,opts:['3','4','5']}),
+ Q('multi','Dietary requirements',{id:'ob_diet',req:true,opts:['None','Vegetarian','Vegan','Pescatarian','Halal','Dairy-free','Gluten-free'],other:true}),
+ Q('text','Allergies or intolerances (write "none" if none)',{id:'ob_allergy',req:true}),
+ Q('text','Foods you LOVE and want included',{id:'ob_like',req:true}),Q('text','Foods you don\u2019t like or won\u2019t eat',{id:'ob_dislike',req:true}),
+ Q('text','Cultural foods or cuisines you\u2019d like in your plan',{id:'ob_culture'}),
+ Q('single','Time to cook on a weeknight',{id:'ob_time',opts:['Under 15 minutes','15–30 minutes','30–60 minutes','I love cooking']}),
+ Q('single','Do you meal prep or batch cook?',{id:'ob_prep',req:true,opts:['Yes, every week','Sometimes','Not yet, but I\u2019m willing','No']}),
+ Q('multi','Where do you shop?',{id:'ob_shop',opts:['Woolworths','Coles','Aldi','Costco','Local markets'],other:true}),
+ Q('single','How often do you eat out or order takeaway?',{id:'ob_out',opts:['Rarely','1–2 times a week','3+ times a week']}),
+ Q('single','Alcohol per week',{id:'ob_alc',opts:['None','1–3 drinks','4–7 drinks','8+ drinks']}),
+ Q('multi','Biggest struggles with nutrition',{id:'ob_struggle',opts:['Cravings','Hunger','Time','Eating out','Weekends','Emotional eating','Knowing what to eat','Tracking'],other:true}),
+ Q('photo','Starting photos (front, side, back)',{id:'ob_photo'})]},
  mealplan:{title:'Personalised Meal Plan Questionnaire',intro:'Answer as honestly as you can. The more Lex knows, the more your plan will fit your real life. Everything in your plan is weighed cooked.',q:[
  Q('number','Age',{id:'mp_age',req:true}),Q('number','Height (cm)',{id:'mp_ht',req:true}),Q('number','Current weight (kg)',{id:'mp_wt',req:true}),Q('number','Goal weight (kg), if you have one',{id:'mp_gw'}),
  Q('single','Main nutrition goal',{id:'mp_goal',req:true,opts:['Fat loss','Build muscle','Maintain and feel better','Performance / energy for training','Healthier eating habits']}),
@@ -497,7 +520,7 @@ function alerts(){ciRefresh();const a=[];
   else if(c.missed)a.push({id:c.id+'-miss',c,col:'var(--alert)',t:`Missed workout: ${f}`,d:`${c.missed} was scheduled yesterday and not logged.`,acts:[['Send nudge','msg',c.id,`Hey ${f}! Missed you yesterday. ${c.missed} is still waiting for you, even a shorter version counts. You've got this 💪`]]});
   {const wd=wDays(c),lw=lastW(c);if(S.auto.wtA!==false&&wd>=WTD&&c.type!=='One-off program'&&c.type!=='One-off meal plan')a.push({id:c.id+'-wt'+Math.floor(wd/WTD),c,col:'var(--warn)',t:`No weight logged: ${f}`,d:lw?`Last weigh-in ${wd} days ago (${lw.weight} kg).`:'No weigh-ins logged yet.',acts:[['Send reminder','msg',c.id,fillT('wt',c)]]})}
   if(S.auto.mp!==false){const sg=mpSuggest(c);if(sg)a.push({id:c.id+'-mp-'+(sg.to||sg.kind)+'-'+(c.ci?c.ci.date:''),c,col:'var(--info)',t:sg.kind==='kcal'?`Meal plan update suggested: ${f}`:sg.kind==='adherence'?`Meal plan adherence low: ${f}`:`Meal plan review due: ${f}`,d:(sg.kind==='kcal'?`${sg.d>0?'Increase':'Decrease'} ${c.kcal} → ${sg.to} kcal (${sg.d>0?'+':''}${sg.d}). Waiting for your approval. `:'')+sg.why.join(' · ')+'.',acts:[['Review','open',c.id,'nutrition']]})}
-  FKEYS.forEach(([k,l])=>{const fx=(c.fa||{})[k];if(fx&&(c.faSeen||{})[k]!==fx.date&&ddiff(fx.date,iso(T0))<=14)a.push({id:c.id+'-fa-'+k+'-'+fx.date,c,col:'var(--info)',t:`${l} in: ${f}`,d:k==='phase'?`Rated the phase ${fx.ans.ph_rate||'–'}/10. Next focus: ${fmtAns(fx.ans.ph_next)}.`:k==='mealplan'?'Ready to build their meal plan from their answers.':'Their answers are on their profile.',acts:[['Open answers','open',c.id,'forms']]})});
+  FKEYS.forEach(([k,l])=>{const fx=(c.fa||{})[k];if(fx&&(c.faSeen||{})[k]!==fx.date&&ddiff(fx.date,iso(T0))<=14)a.push({id:c.id+'-fa-'+k+'-'+fx.date,c,col:'var(--info)',t:`${l} in: ${f}`,d:k==='phase'?`Rated the phase ${fx.ans.ph_rate||'–'}/10. Next focus: ${fmtAns(fx.ans.ph_next)}.`:k==='mealplan'?'Ready to build their meal plan from their answers.':k==='welcome'?(obFlags(fx.ans).length?'⚠ '+obFlags(fx.ans).join(' '):'Ready to build their program, macros and meal plan.'):'Their answers are on their profile.',acts:k==='welcome'||k==='mealplan'?[['Build plan','build',c.id],['Open answers','open',c.id,'forms']]:[['Open answers','open',c.id,'forms']]})});
   if(isF(c)&&S.auto.cyF!==false){const cs=cycStats(c);if(cs&&cs.flags.length)a.push({id:c.id+'-cyf-'+cs.flags.length,c,col:'var(--warn)',t:`Cycle note: ${f}`,d:cs.flags[0]+'. Suggest she checks in with her GP if it continues.',acts:[['Open cycle','open',c.id,'cycle']]})}
   if(c.nut>=2)a.push({id:c.id+'-nut',c,col:'var(--warn)',t:`No food logged: ${f}`,d:`Nothing logged for ${c.nut} days.`,acts:[['Send reminder','msg',c.id,`Hi ${f}, quick reminder to log today's meals. Even a rough log helps us keep your plan on track 🍽️`]]});
   if(c.due){const ms=ciSt(c,ciMon(iso(T0)))==='miss';a.push({id:c.id+'-due',c,col:ms?'var(--alert)':'var(--warn)',t:ms?`Missed check-in: ${f}`:`Check-in due: ${f}`,d:ms?'No check-in this week, so no feedback to give yet.':'Weekly check-in form not submitted yet.',acts:[['Send reminder','msg',c.id,ms?fillT('cimiss',c):`Hey ${f}, your weekly check-in is due today. Pop in your weight, measurements and photos when you can 📸`]]})};
@@ -626,7 +649,7 @@ function cToday(){const a=alerts();
  <div class="card"><div class="row"><h2>Needs attention</h2>${S.afilt?`<button class="btn sm ghost" data-afilt="${S.afilt}">Show all</button>`:`<span class="tag">${a.length} item${a.length===1?'':'s'}</span>`}</div>
  ${af.length?af.map(x=>`<div class="alert sev ${SEV(x.col)}"><div class="bar" style="background:${x.col}"></div><div><b class="at">${esc(x.t)}</b><br><span class="muted">${esc(x.d)}</span>
  <div class="acts">${x.acts.map(([l],i)=>`<button class="btn sm" data-act="${x.id}|${i}">${l}</button>`).join('')}<button class="btn sm ghost" data-dismiss="${x.id}">Done</button></div></div></div>`).join(''):'<p class="muted">All clear. Everyone is on track today 🎉</p>'}</div>
- </div><div>${feedCard()}${compCards()}
+ </div><div>${pushCard()}${feedCard()}${compCards()}
  <div class="card"><h2>Automated messages</h2><p class="muted" style="margin:0 0 4px">Sent to clients for you. Edit the wording any time. {name} becomes their first name.</p>
  ${AUTOS.map(([k,l,h])=>{const m=autoMatch(k),sent=S.autolog.filter(x=>x.k===k).length;return `<div class="auto"><label class="toggle" style="border:0;padding:0"><span><b>${l}</b><br><span class="small">${h} · ${S.tpl[k][0]} · ${m.length} client${m.length===1?'':'s'} match today${sent?' · '+sent+' sent':''}</span></span><input type="checkbox" data-auto="${k}" ${S.auto[k]?'checked':''}></label>
  <div class="wrap" style="margin-top:6px"><button class="btn sm ghost" data-tplopen="${k}">${S.tplOpen===k?'Close':'Edit message'}</button>${S.auto[k]&&m.length?`<button class="btn sm ghost" data-autorun="${k}">Send now</button>`:''}</div>
@@ -678,30 +701,26 @@ function leadView(){const l=S.leads.find(x=>x.id===S.lead);const f=(id,lab,v,row
  ${l.status==='Converted'?`<button class="btn full" data-open="${l.cid}">Open client profile</button>`:`<button class="btn full" data-convert>Convert to client →</button><button class="btn full ghost" data-lost>Not proceeding</button>`}`}
 
 function onbView(){const o=S.onb;const ch=(k,opts)=>`<div class="wrap">${opts.map(v=>`<button type="button" class="chip" data-onb="${k}|${v}" aria-pressed="${String(o[k])===String(v)}">${v}</button>`).join('')}</div>`;
- const pat=PAT[o.days]||PAT[3],wk=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
- return `<div class="hello"><button class="btn sm ghost" data-back>‹ Back</button><h1 style="margin-top:10px">New client</h1><p>${o.from?'Filled in from the consult notes. Check and finish the rest.':'Set up their profile, program and plan.'}</p></div>
- <form class="card" id="onbf"><h3 class="sec" style="margin-top:0">Details</h3>
- <label for="on">Full name</label><input id="on" data-o="name" value="${esc(o.name)}" required>
- <div class="grid2"><div><label for="oe">Email</label><input id="oe" type="email" data-o="email" value="${esc(o.email)}"></div><div><label for="op">Phone</label><input id="op" type="tel" data-o="phone" value="${esc(o.phone)}"></div></div>
+ const app=o.type==='Online'||o.type==='Hybrid',f2f=o.type==='Face to Face';
+ return `<div class="hello"><button class="btn sm ghost" data-back>‹ Back</button><h1 style="margin-top:10px">New client</h1><p>${app?'Add their name and email. They get an app invite and fill in your intake form, then you build their plan from their answers.':f2f?'Face to Face clients don\u2019t get the app. Add their details from the consult.':'Add their details, then build their plan.'}</p></div>
+ <form class="card" id="onbf">
+ <label for="on">Full name</label><input id="on" data-o="name" value="${esc(o.name)}" required autocomplete="off">
+ <label for="oe">Email${app?'':' (optional)'}</label><input id="oe" type="email" data-o="email" value="${esc(o.email)}" autocomplete="off">
  <label>Service</label>${ch('type',SERV)}
- <label for="os">Start date</label><input id="os" type="date" data-o="start" value="${o.start}">
- <h3 class="sec">Goals & starting stats</h3>
- <label>Main goal</label>${ch('goal',['Fat loss','Muscle gain','Strength','General fitness'])}
- <label for="og">Goal notes</label><textarea id="og" data-o="gnote" rows="2">${esc(o.gnote)}</textarea>
- <div class="grid3"><div><label for="ow">Weight (kg)</label><input id="ow" type="number" step="0.1" data-o="weight" value="${esc(o.weight)}"></div><div><label for="oh">Height (cm)</label><input id="oh" type="number" data-o="height" value="${esc(o.height)}"></div><div><label for="ok">kcal / day</label><input id="ok" type="number" step="50" data-o="kcal" value="${esc(o.kcal)}"></div></div>
- <h3 class="sec">Training</h3>
- <label>Days per week</label>${ch('days',[2,3,4,5])}
- <p class="small">Weekly calendar: ${Object.entries(pat).map(([d,w])=>`${wk[d]} ${WO[w].name}`).join(' · ')}. You can change any day on their profile later.</p>
- <label>Sex</label>${ch('sex',['Female','Male','Prefer not to say'])}
- ${o.sex==='Female'?`<label>Menstrual cycle tracking</label>${ch('cyc',['Yes','Hormonal contraception','Not applicable'])}`:''}
- <h3 class="sec">Before they start</h3>
- ${[['screen','Pre-exercise screening (ESSA APSS) completed'],['terms','Terms, consent & cancellation policy signed'],['pay','Payment set up with Ezidebit'],['measure','Starting measurements & photos taken']].map(([k,l])=>`<label class="toggle"><span>${l}</span><input type="checkbox" data-oc="${k}" ${o[k]?'checked':''}></label>`).join('')}
- <p class="small">The rest of the onboarding checklist is on their profile once they're created.</p>
- <button class="btn full">Create client & send app invite</button></form>`}
+ <details${f2f||!app||o.from?' open':''} style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">${app?'More details (optional)':'Details'}</summary>
+ <div class="grid2"><div><label for="op">Phone</label><input id="op" type="tel" data-o="phone" value="${esc(o.phone)}"></div><div><label for="os">Start date</label><input id="os" type="date" data-o="start" value="${o.start}"></div></div>
+ <label>Sex</label>${ch('sex',['Female','Male'])}
+ ${app?'<p class="small" style="margin:8px 0 0">Goal, weight, height, training days and food preferences come from their intake form, so you don\u2019t need them here.</p>':`<label>Main goal</label>${ch('goal',['Fat loss','Muscle gain','Strength','General fitness'])}
+ <div class="grid2"><div><label for="ow">Weight (kg)</label><input id="ow" type="number" step="0.1" data-o="weight" value="${esc(o.weight)}"></div><div><label for="oh">Height (cm)</label><input id="oh" type="number" data-o="height" value="${esc(o.height)}"></div></div>
+ <label>Days per week</label>${ch('days',[2,3,4,5])}`}
+ <label for="og">Notes from the consult</label><textarea id="og" data-o="gnote" rows="2">${esc(o.gnote)}</textarea>
+ <h3 class="sec">Already done</h3>
+ ${[['screen','Pre-exercise screening (ESSA APSS)'],['terms','Agreement signed'],['pay','Ezidebit set up'],['measure','Starting measurements & photos']].map(([k,l])=>`<label class="toggle"><span>${l}</span><input type="checkbox" data-oc="${k}" ${o[k]?'checked':''}></label>`).join('')}</details>
+ <button class="btn full" style="margin-top:14px">${app?'Add client & create invite':'Add client & build plan'}</button></form>`}
 
 function profile(){const c=byId(S.sub),f=first(c.name);
  const tabs=['overview','measurements','onboarding','sessions','calendar','habits','training','nutrition','forms',...(isF(c)?['cycle']:[]),'details'];if(S.ptab==='cycle'&&!isF(c))S.ptab='overview';let body='';
- if(S.ptab==='overview'){const _bd=`<div class="card row" style="border-color:var(--brand)"><div><h2 style="margin:0">Program, macros & meal plan</h2><span class="small">${c.onb.program&&c.onb.meal?'Rebuild from their latest answers and your brief':'Build everything in one go, then approve'}</span></div><button class="btn sm" data-build="${c.id}">${c.onb.program&&c.onb.meal?'Rebuild':'Build plan'}</button></div>`;const avgS=c.steps.length?Math.round(c.steps.reduce((x,y)=>x+y)/c.steps.length):0,ch=c.w.length>1?+(c.w.at(-1)-c.w[0]).toFixed(1):0;
+ if(S.ptab==='overview'){const _bd=inviteCard(c)+`<div class="card row" style="border-color:var(--brand)"><div><h2 style="margin:0">Program, macros & meal plan</h2><span class="small">${c.onb.program&&c.onb.meal?'Rebuild from their latest answers and your brief':'Build everything in one go, then approve'}</span></div><button class="btn sm" data-build="${c.id}">${c.onb.program&&c.onb.meal?'Rebuild':'Build plan'}</button></div>`;const avgS=c.steps.length?Math.round(c.steps.reduce((x,y)=>x+y)/c.steps.length):0,ch=c.w.length>1?+(c.w.at(-1)-c.w[0]).toFixed(1):0;
   body=_bd+`<div class="card"><div class="row"><h2>Weight</h2>${c.w.length>1?`<span class="tag">${ch>0?'+':''}${ch} kg</span>`:''}</div>${chart('cw',c.w,W.slice(0,c.w.length),'var(--brand)','kg')}
   ${pl(c)?'<p class="small" style="color:var(--alert);font-weight:700">Plateau detected: last 4 check-ins within 0.3 kg.</p>':''}</div>
   <div class="card"><div class="row"><h2>Daily steps</h2><span class="tag">Apple Watch · sample</span></div>${c.steps.length?chart('cs',c.steps,['M','T','W','T','F','S','S'],'var(--fol)',''):'<p class="muted">No steps synced yet.</p>'}
@@ -833,7 +852,7 @@ function schForm(c){const o=S.sch,end=addD(parse(o.start),o.weeks*7-1);o.name=o.
 
 /* ---------- coach: programs ---------- */
 function cForms(seg){const fk=S.fkey;
- const chips=`<div class="tabs">${[['checkin','Check-in form'],['welcome','Welcome questionnaire'],['mealplan','Meal plan form'],['phase','End of phase'],['onb','Onboarding checklist']].map(([k,l])=>`<button data-fkey="${k}" aria-pressed="${fk===k}">${l}</button>`).join('')}</div>`;
+ const chips=`<div class="tabs">${[['checkin','Check-in form'],['welcome','Intake form'],['mealplan','Meal plan form'],['phase','End of phase'],['onb','Onboarding checklist']].map(([k,l])=>`<button data-fkey="${k}" aria-pressed="${fk===k}">${l}</button>`).join('')}</div>`;
  if(fk==='onb')return `<div class="hello"><h1>Forms</h1><p>Edit what clients fill in and your onboarding steps</p></div>${seg}${chips}
   <div class="card"><h2>Onboarding checklist</h2><p class="muted" style="margin:0">These steps show on every new client\u2019s Onboarding tab. Rename, reorder, add or remove them.</p>
   ${ONB.map(([k,l,h],i)=>`<div class="qcard"><div class="row"><span class="tag">${i+1}${AUTO_ONB.includes(k)?' · ticks itself':''}</span><span class="wrap" style="flex:none"><button class="btn x" data-omv="${i}|-1" aria-label="Move up">↑</button><button class="btn x" data-omv="${i}|1" aria-label="Move down">↓</button><button class="btn x" data-orm="${i}" aria-label="Remove">×</button></span></div>
@@ -891,7 +910,26 @@ function thread(id,asClient){const c=byId(id),m=S.msgs[id];
  return `<div class="hello">${asClient?'<h1>Chat with Lex</h1><p>Usually replies within a few hours</p>':`<button class="btn sm ghost" data-back>‹ Back</button><h1 style="margin-top:10px">${esc(c.name)}</h1>`}</div>
  <div class="card"><div class="msgs" id="msgs">${m.length?m.map(([w,t,tm])=>{const mine=asClient?w==='them':w==='me';return `<div class="bub ${mine?'me':'them'}">${esc(t)}<small>${esc(tm)}</small></div>`}).join(''):'<p class="muted">No messages yet.</p>'}</div>
  <form class="send" id="sendf"><input id="msgin" placeholder="Write a message" aria-label="Message" autocomplete="off"><button class="btn">Send</button></form></div>`}
-function cChat(){return `<div class="hello"><h1>Messages</h1></div><div class="card">${C.map(c=>{const l=S.msgs[c.id].at(-1);return `<button class="client" data-thread="${c.id}">${avHTML(c)}<span><b>${esc(c.name)}</b><br><span class="small">${l?esc(l[1].slice(0,48)):'No messages yet'}</span></span><span class="small">${l?esc(l[2]):''}</span></button>`}).join('')}</div>`}
+const VAPID='BKoXgYsvOdsk0qN0cEoVtd9DKCqrhOs9g7PadhJevhyn6P9mIadBnepK4g4M8SeZKwbHRsywXw21bG-jywU-fiA';
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let PUSH={st:'checking'};
+async function pushCheck(){try{if(!('serviceWorker' in navigator)){PUSH.st='none';return}
+ if(!('PushManager' in window)||!('Notification' in window)){PUSH.st=isIOS&&!isStandalone()?'ios':'none';return}
+ if(Notification.permission==='denied'){PUSH.st='denied';return}
+ const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();PUSH.st=sub&&Notification.permission==='granted'?'on':'off';if(sub&&window.REAL)pushSave(sub)}catch(e){PUSH.st='none'}}
+function pushSave(sub){const j=sub.toJSON();return REAL.sb.from('push_subs').upsert({endpoint:j.endpoint,user_id:REAL.uid,p256dh:j.keys.p256dh,auth:j.keys.auth,ua:navigator.userAgent.slice(0,200)})}
+async function pushOn(){try{const p=await Notification.requestPermission();if(p!=='granted'){PUSH.st=p==='denied'?'denied':'off';render();return toast('Notifications weren\u2019t allowed')}
+ const reg=await navigator.serviceWorker.ready;const key=Uint8Array.from(atob(VAPID.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-VAPID.length%4)%4)),c=>c.charCodeAt(0));
+ const sub=(await reg.pushManager.getSubscription())||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
+ const r=await pushSave(sub);if(r&&r.error)throw r.error;PUSH.st='on';toast('Notifications are on for this device');render()}catch(e){console.error(e);toast('Couldn\u2019t turn on notifications. Try again')}}
+async function pushOff(){try{const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();if(sub){await REAL.sb.from('push_subs').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}PUSH.st='off';toast('Notifications off for this device');render()}catch(e){toast('Couldn\u2019t turn them off. Try again')}}
+function pushCard(){if(!window.REAL||window.__MOCK_SB)return '';const st=PUSH.st,co=S.mode==='coach';if(st==='checking')return '';if(!co&&(st==='on'||S.pushHide))return '';
+ const what=co?'when a client messages you, finishes a workout or sends a check-in':'when Lex messages you';
+ const body=st==='on'?`<p class="muted" style="margin:0 0 6px">✓ On for this device.</p>`:st==='ios'?`<p class="muted" style="margin:0">On iPhone, add the app to your Home Screen first (Share → Add to Home Screen), then open it from there and come back here.</p>`:st==='denied'?`<p class="muted" style="margin:0">Notifications are blocked for this site. Allow them in your browser or phone settings, then reopen the app.</p>`:st==='none'?`<p class="muted" style="margin:0">This browser can\u2019t show notifications.</p>`:`<p class="muted" style="margin:0 0 8px">Get a notification ${what}, even when the app is closed.</p><button class="btn full" data-pushon>Turn on notifications</button>`;
+ return `<div class="card"${st==='off'&&!co?' style="border-color:var(--brand)"':''}><div class="row"><h2>🔔 Notifications</h2>${!co&&st!=='on'?'<button class="btn sm ghost" data-pushhide>Not now</button>':''}</div>${body}
+ ${co?`${[['pushMsg','Messages from clients'],['pushWo','Finished workouts'],['pushCi','Check-ins sent']].map(([k,l])=>`<label class="toggle"><span>${l}</span><input type="checkbox" data-auto="${k}" ${S.auto[k]!==false?'checked':''}></label>`).join('')}<p class="small" style="margin:6px 0 0">Turn it on separately on your laptop and your phone.${st==='on'?' <button class="lnk" data-pushoff style="color:var(--muted);text-decoration:underline">Turn off on this device</button>':''}</p>`:''}</div>`}
+function cChat(){return `<div class="hello"><h1>Messages</h1></div><div class="card">${C.map(c=>{const l=S.msgs[c.id].at(-1),u=(S.unread||{})[c.id];return `<button class="client" data-thread="${c.id}">${avHTML(c)}<span><b>${esc(c.name)}</b>${u?` <span class="badge" style="position:static;display:inline-block">${u}</span>`:''}<br><span class="small">${l?esc(l[1].slice(0,48)):'No messages yet'}</span></span><span class="small">${l?esc(l[2]):''}</span></button>`}).join('')}</div>`}
 const RULES='<ul class="tips"><li>Complete a workout: 10</li><li>Log all meals for the day: 5</li><li>Hit 10,000 steps: 5</li><li>Hit your water goal: 3</li><li>Submit your weekly check-in: 15</li><li>New PB: 10</li></ul>';
 function chWeek(ch){const d=Math.floor((T0-parse(ch.start))/864e5);return d<0?`Starts ${dshort(parse(ch.start))}`:`Week ${Math.min(ch.weeks,Math.floor(d/7)+1)} of ${ch.weeks}`}
 function lbHTML(ch,me){return ch.members.map(id=>byId(id)).filter(Boolean).map(c=>[c,S.pts[c.id]-(ch.base[c.id]||0)]).sort((a,b)=>b[1]-a[1]).map(([c,p],i)=>`<div class="lb${c.id===me?' you':''}"><span class="n">${i+1}</span>${avHTML(c,40)}<span><b>${c.id===me?'You':esc(c.name)}</b></span><span class="p">${p} pts</span></div>`).join('')}
@@ -951,7 +989,7 @@ function cyStrip(cs){let o='';for(let i=0;i<28;i++){const d=addD(T0,i),k=iso(d),
  return `<div style="display:flex;gap:2px;align-items:flex-end;margin:12px 0 4px">${o}</div><div class="row small" style="color:#e6dcff"><span>Today</span><span>4 weeks</span></div>`}
 function uToday(){const c=byId(ME),wid=wOn(c,T0),w=WO[wid],mon=addD(T0,-((T0.getDay()+6)%7));
  return `<div class="hello row"><div><h1>Hey ${esc(first(c.name))} 👋</h1><p>${dstr(T0)}</p></div><button class="avbtn" data-avedit aria-label="Change profile picture">${avHTML(c,60)}<span class="avcam">Edit</span></button></div>
- ${(()=>{const t=sumM(c.plan.flatMap(m=>m[1])),e=sumM(S.flog.flat().filter(x=>x.ok).map(x=>[x.f,x.g])),sh=c.habits.find(h=>h.goal&&h.goal.type==='steps'),items=[
+ ${pushCard()}${(()=>{const t=sumM(c.plan.flatMap(m=>m[1])),e=sumM(S.flog.flat().filter(x=>x.ok).map(x=>[x.f,x.g])),sh=c.habits.find(h=>h.goal&&h.goal.type==='steps'),items=[
   ['Hit your nutrition goal',`${r0(e.kcal)} / ${r0(t.kcal)} kcal`,e.kcal/t.kcal,e.kcal>=t.kcal*0.95,'food'],['Drink your water',`${S.water.toFixed(2)} / ${WG(c)} L`,S.water/WG(c),S.water>=WG(c),'today'],
   ...(w?[[w.name,S.sum&&S.sum.wid===wid?'Completed':'Your scheduled workout',S.sum&&S.sum.wid===wid?1:0,!!(S.sum&&S.sum.wid===wid),'workout']]:[]),
   ...(sh?[['Hit 10,000 steps',`${S.steps.toLocaleString()} steps`,S.steps/10000,S.steps>=10000,'today']]:[]),
@@ -1073,10 +1111,10 @@ function uProgress(){const c=byId(ME),k=S.umkey||'weight';
 
 /* ---------- render ---------- */
 const view=$('#view');
-function navItems(){return S.mode==='coach'?[['today','Today','home',alerts().length],['clients','Clients','users'],['programs','Programs','list'],['chat','Messages','chat'],['chal','Challenge','trophy']]
- :[['today','Today','home'],['workout','Workout','dumb'],['food','Food','food'],['progress','Progress','chart'],['chat','Chat','chat'],...(S.chals.some(x=>x.members.includes(ME))?[['chal','Challenge','trophy']]:[])]}
+function navItems(){return S.mode==='coach'?[['today','Today','home',alerts().length],['clients','Clients','users'],['programs','Programs','list'],['chat','Messages','chat',Object.values(S.unread||{}).reduce((a,b)=>a+b,0)],['chal','Challenge','trophy']]
+ :[['today','Today','home'],['workout','Workout','dumb'],['food','Food','food'],['progress','Progress','chart'],['chat','Chat','chat',Object.values(S.unread||{}).reduce((a,b)=>a+b,0)],...(S.chals.some(x=>x.members.includes(ME))?[['chal','Challenge','trophy']]:[])]}
 const sub=()=>S.thread||S.sub||S.lead||S.onb||S.edit||S.book||S.build;
-function render(){for(const k in charts)delete charts[k];document.body.className=S.mode;
+function render(){for(const k in charts)delete charts[k];document.body.className=S.mode;S.unread=S.unread||{};if(S.mode==='coach'&&S.thread)delete S.unread[S.thread];if(S.mode!=='coach'&&S.tab==='chat')S.unread={};
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));
  let h;
  if(S.mode!=='coach'&&S.tab==='chal'&&!S.chals.some(x=>x.members.includes(ME)))S.tab='today';
@@ -1115,6 +1153,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.dismiss){S.done[d.dismiss]=1;toast('Marked as done');return render()}
  if(d.act){const [aid,i]=d.act.split('|'),x=alerts().find(a=>a.id===aid),[l,k,id,extra]=x.acts[+i];
   if(k==='msg'){send(id,extra,true);S.done[aid]=1;toast(`Sent to ${first(byId(id).name)}`);return render()}
+  if(k==='build'){S.bd=null;(byId(id).faSeen=byId(id).faSeen||{});return go({...CLR,tab:'clients',sub:id,build:id})}
   if(k==='open')return go({...CLR,sub:id,ptab:extra});
   if(k==='thread')return go({thread:id});
   if(k==='lead')return go({...CLR,lead:id});
@@ -1184,6 +1223,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.orm){ONB.splice(+d.orm,1);return render()}
  if(d.omv){const [i,dir]=d.omv.split('|').map(Number),j=i+dir;if(j<0||j>=ONB.length)return;[ONB[i],ONB[j]]=[ONB[j],ONB[i]];return render()}
  if(d.ciopen){S.ciOpen=S.ciOpen===d.ciopen?null:d.ciopen;return render()}
+ if('invx' in d){S.invite=null;return render()}
+ if('invshare' in d){navigator.share({text:S.invite.text}).catch(()=>{});return}
+ if('invcopy' in d){navigator.clipboard.writeText(S.invite.text).then(()=>toast('Copied')).catch(()=>toast('Select the text and copy it'));return}
+ if('pushon' in d){pushOn();return}
+ if('pushoff' in d){pushOff();return}
+ if('pushhide' in d){S.pushHide=1;return render()}
  if('cigrid' in d){S.ciGrid=!S.ciGrid;return render()}
  if(d.cirem){const c=byId(d.cirem);send(c.id,fillT('cimiss',c),true);S.done[c.id+'-due']=1;toast(`Reminder sent to ${first(c.name)}`);return render()}
  if('ciremall' in d){const m=autoMatch('cimiss');m.forEach(c=>{send(c.id,fillT('cimiss',c),true);S.done[c.id+'-due']=1});toast(`Sent to ${m.length} client${m.length===1?'':'s'}`);return render()}
@@ -1355,7 +1400,7 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
 });
 document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
  if(id==='sendf'){const v=$('#msgin').value.trim();if(!v)return;const who=S.mode==='client'?ME:S.thread;send(who,v,S.mode==='coach');render();return}
- if(id==='genf'){const k=t.dataset.fk,def=S.forms[k],ans=readGen(def);if(!ans)return;const c=byId(ME);c.fa=c.fa||{};c.fa[k]={date:iso(T0),ans,ph:k==='phase'&&c.phase?c.phase.name:null};if(k==='welcome')c.onb.welcome=true;S.cis={};
+ if(id==='genf'){const k=e.target.dataset.fk,def=S.forms[k],ans=readGen(def);if(!ans)return;const c=byId(ME);c.fa=c.fa||{};c.fa[k]={date:iso(T0),ans,ph:k==='phase'&&c.phase?c.phase.name:null};if(k==='welcome')c.onb.welcome=true;S.cis={};
   send(ME,`📝 Sent: ${def.title}`,false);toast('Sent to Lex 💜');S.tab='today';return go({fView:null})}
  if(id==='cif'){const def=S.forms.checkin,c=byId(ME),e={date:iso(T0),bf:null,lean:null},ans={};
   for(const q of def.q){const el=$('#ci-'+q.id);let v=null;
@@ -1393,9 +1438,13 @@ document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
   C.push({...base,isNew:true,plan:[['Breakfast',[]],['Lunch',[]],['Snack',[]],['Dinner',[]]],meas:_wt?[{date:iso(T0),weight:_wt,waist:null,hips:null,chest:null,arm:null,thigh:null,bf:null,lean:null}]:[],id:cid,name:o.name.trim(),goal:o.goal,type:o.type,kcal:+o.kcal||0,w:wt?[wt]:[],sex:o.sex,cyc:null,cyl:o.sex==='Female'&&o.cyc!=='Not applicable'?{periods:[],contra:o.cyc==='Hormonal contraception'?'Pill':'',nt:{due:true,phase:true,tips:true},days:{}}:null,steps:[],water:0,nut:0,missed:null,rpe:null,pb:null,due:false,
    days:o.days,cal:{},email:o.email,phone:o.phone,start:o.start,height:o.height,habits:[],
    onb:{consult:!!o.from,screen:!!o.screen,terms:!!o.terms,pay:!!o.pay,measure:!!o.measure,program:true,habits:false,meal:false,app:false,first:LIVE.sess.some(x=>first(x.name).toLowerCase()===first(o.name).toLowerCase()&&x.date>=iso(T0)),checkin:false,welcome:true}});
-  S.msgs[cid]=[['me',`Welcome to FlexWithLex, ${first(o.name)}! 💜 I\u2019m building your program and meal plan now and they\u2019ll appear in the app shortly. Your first session is on ${dshort(parse(o.start))}. Any questions, message me here.`,tnow()]];S.pts[cid]=0;
+  const app=o.type==='Online'||o.type==='Hybrid';S.msgs[cid]=[['me',app?`Welcome to FlexWithLex, ${first(o.name)}! 💜 First step: fill in your intake form (it pops up when you open the app). It tells me everything I need to build your program, calories and meal plan. Any questions, message me here.`:`Welcome to FlexWithLex, ${first(o.name)}! 💜 Any questions, message me here.`,tnow()]];S.pts[cid]=0;
   if(o.from){const l=S.leads.find(x=>x.id===o.from);l.status='Converted';l.cid=cid}
-  toast(`${first(o.name)} added. Now build their plan`);S.bd=null;return go({...CLR,sub:cid,build:cid,ptab:'overview',tab:'clients',cseg:'clients'})}
+  S.bd=null;
+  if(app&&o.email&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.email.trim())&&window.REAL){const c=byId(cid);c.email=o.email.trim().toLowerCase();S._tpw=null;const pw=tempPw();go({...CLR,sub:cid,ptab:'overview',tab:'clients',cseg:'clients'});toast('Creating their login…');
+   (async()=>{await saveNow();const r=await REAL.admin('createClientLogin',{clientId:cid,email:c.email,password:pw});if(r.error){toast(r.error+' You can create the login under Details.');return render()}
+    c._userId='yes';S._tpw=null;S.invite={cid,text:inviteText(c,pw)};c.onb.app=true;render();scrollTo(0,0)})();return}
+  toast(app?`${first(o.name)} added. Add their email under Details to send the app invite`:`${first(o.name)} added. Now build their plan`);return go({...CLR,sub:cid,build:cid,ptab:'overview',tab:'clients',cseg:'clients'})}
 });
 
 /* ---------- habits: streaks ---------- */
@@ -1420,9 +1469,9 @@ function swapOpts(n){const L=libOf(n),mus=L?L[2].split(',')[0].trim().toLowerCas
  const by={};m.forEach(x=>{(by[x[1]]=by[x[1]]||[]).push(x[0])});const out=[];for(let r=0;out.length<8&&r<6;r++)for(const k in by){if(by[k][r]&&out.length<8)out.push(by[k][r])}return out}
 
 /* ---------- client forms (welcome, meal plan, end of phase) ---------- */
-const FKEYS=[['welcome','Welcome questionnaire'],['mealplan','Meal plan questionnaire'],['phase','End of phase feedback']];
+const FKEYS=[['welcome','Intake form'],['mealplan','Meal plan questionnaire'],['phase','End of phase feedback']];
 function formsDue(c){const fa=c.fa||{},fs=c.fsend||{},out=[];
- if(!fa.welcome&&!c.noWelcome&&c.type!=='One-off program')out.push('welcome');
+ if(!fa.welcome&&!c.noWelcome&&(c.type==='Online'||c.type==='Hybrid'))out.push('welcome');
  if(fs.mealplan&&(!fa.mealplan||fa.mealplan.date<fs.mealplan))out.push('mealplan');
  const dl=daysLeft(c);if(c.phase&&((dl!=null&&dl<=7)||(fs.phase&&fs.phase>=c.phase.start))&&!(fa.phase&&fa.phase.ph===c.phase.name))out.push('phase');return out}
 function formCard(c){const due=formsDue(c);if(!due.length)return '';
@@ -1502,17 +1551,28 @@ const DAYT={lowerG:['Lower · Glutes',['thrust','squat','hinge','lunge','abd','k
  full:['Full Body',['squat','hpush','hinge','hpull','lunge','core']],fullB:['Full Body B',['thrust','vpull','lunge','vpush','curl','core']],glute:['Glutes & Hamstrings',['thrust','hinge','abd','kick','curl','core']],
  push:['Push',['hpush','vpush','hpush','lat','tri','core']],pull:['Pull',['vpull','hpull','hpull','rear','bi','core']]};
 const DAYS_OF={2:[1,4],3:[1,3,5],4:[1,2,4,5],5:[1,2,3,5,6],6:[1,2,3,4,5,6]};
-function bdDefaults(c){const mp=faA(c,'mealplan'),w=c.meas&&c.meas.length?c.meas.at(-1).weight:(c.w||[]).at(-1);
- const diet=Array.isArray(mp.mp_diet)?mp.mp_diet.filter(x=>x!=='None'):[];
- const act=mp.mp_act?(/Desk/.test(mp.mp_act)?'Desk job / mostly sitting':/Very/.test(mp.mp_act)?'Very active job':'On my feet some of the day'):'On my feet some of the day';
- const g=mp.mp_goal?(/Fat/.test(mp.mp_goal)?'Fat loss':/muscle/i.test(mp.mp_goal)?'Muscle gain':/Perf/.test(mp.mp_goal)?'Strength':'General fitness'):c.goal;
- return {sex:c.sex||'Female',age:mp.mp_age||'',ht:mp.mp_ht||c.height||'',wt:mp.mp_wt||w||'',goal:g||'Fat loss',act,exp:'Intermediate',days:String(c.days||3),equip:'Full gym',focus:['Glutes'],inj:'',brief:'',meals:mp.mp_meals||'4',diet,dislike:[mp.mp_dislike,mp.mp_allergy&&!/^none$/i.test(mp.mp_allergy)?mp.mp_allergy:''].filter(Boolean).join(', '),like:mp.mp_like||''}}
-function macroCalc(i){const w=+i.wt,h=+i.ht,a=+i.age||30;if(!(w>0&&h>0))return null;
- const bmr=10*w+6.25*h-5*a+(i.sex==='Male'?5:i.sex==='Female'?-161:-78),af=/Desk/.test(i.act)?1.4:/Very/.test(i.act)?1.7:1.55,tdee=bmr*af;
- const adj={'Fat loss':-0.18,'Muscle gain':0.08,'Strength':0.04}[i.goal]||0,bmi=w/((h/100)**2);
- let kcal=Math.round(tdee*(1+adj)/50)*50;const floor=i.sex==='Male'?1500:1200;let flag='';if(kcal<floor){kcal=floor;flag='Raised to a safe minimum.'}
- const pg=bmi>30?1.6:i.goal==='Fat loss'?2.0:1.8,p=Math.round(w*pg),f=Math.round(kcal*0.27/9),c=Math.max(50,Math.round((kcal-p*4-f*9)/4));
- return {kcal,p,c,f,bmr:Math.round(bmr),tdee:Math.round(tdee),adj,flag}}
+const OCC=['Sedentary','Lightly active','Moderately active','Highly active'];
+const KGOAL={'Mild Weight Loss':-0.10,'Moderate Weight Loss':-0.18,'Aggressive Weight Loss':-0.25,'Body Recomposition':-0.05,'Maintenance':0,'Lean Muscle Gain':0.08,'Performance/Athletic Goal':0.05};
+function obFlags(a){const f=[],med=(Array.isArray(a.ob_med)?a.ob_med:[]).filter(x=>x!=='None');if(med.length)f.push(`Medical: ${med.join(', ')}. Check they\u2019ve got clearance from their GP or dietitian before setting calories.`);if(a.ob_preg==='Yes')f.push('Pregnant or breastfeeding: no calorie deficit without their GP or dietitian\u2019s guidance.');return f}
+function bdDefaults(c){const ob=faA(c,'welcome'),mp=faA(c,'mealplan'),w=c.meas&&c.meas.length?c.meas.at(-1).weight:(c.w||[]).at(-1),pk=(...v)=>v.find(x=>x!=null&&x!=='');
+ const dl=Array.isArray(ob.ob_diet)?ob.ob_diet:Array.isArray(mp.mp_diet)?mp.mp_diet:[],diet=dl.filter(x=>x!=='None');
+ const occ=ob.ob_occ?OCC.find(o=>ob.ob_occ.startsWith(o.split(' ')[0]))||'Lightly active':mp.mp_act?(/Desk/.test(mp.mp_act)?'Sedentary':/Very/.test(mp.mp_act)?'Highly active':'Lightly active'):'Lightly active';
+ const kg=ob.ob_goal&&KGOAL[ob.ob_goal]!=null?ob.ob_goal:null;
+ const g=kg?(/Loss|Recomp/.test(kg)?'Fat loss':/Muscle/.test(kg)?'Muscle gain':/Perf/.test(kg)?'Strength':'General fitness'):mp.mp_goal?(/Fat/.test(mp.mp_goal)?'Fat loss':/muscle/i.test(mp.mp_goal)?'Muscle gain':/Perf/.test(mp.mp_goal)?'Strength':'General fitness'):c.goal||'Fat loss';
+ const kgoal=kg||{'Fat loss':'Moderate Weight Loss','Muscle gain':'Lean Muscle Gain','Strength':'Performance/Athletic Goal'}[g]||'Maintenance';
+ const allergy=pk(ob.ob_allergy,mp.mp_allergy);
+ return {sex:pk(ob.ob_sex,c.sex==='Male'?'Male':'Female'),age:pk(ob.ob_age,mp.mp_age,''),ht:pk(ob.ob_ht,mp.mp_ht,c.height,''),wt:pk(ob.ob_wt,mp.mp_wt,w,''),bf:pk(ob.ob_bf,''),goal:g,kgoal,act:occ,
+  exp:ob.ob_exp?ob.ob_exp.split(' ')[0]:'Intermediate',days:String(pk(ob.ob_days,c.days,3)),equip:ob.ob_where&&/Home/.test(ob.ob_where)?'Home: dumbbells & bands':'Full gym',
+  focus:Array.isArray(ob.ob_focus)&&ob.ob_focus.length?ob.ob_focus:['Glutes'],inj:ob.ob_inj&&!/^none$/i.test(ob.ob_inj.trim())?ob.ob_inj:'',brief:'',meals:pk(ob.ob_meals,mp.mp_meals,'4'),diet,
+  dislike:[pk(ob.ob_dislike,mp.mp_dislike),allergy&&!/^none$/i.test(String(allergy).trim())?allergy:''].filter(Boolean).join(', '),like:pk(ob.ob_like,mp.mp_like,''),flags:obFlags(ob),preg:ob.ob_preg==='Yes'}}
+function macroCalc(i){const w=+i.wt,h=+i.ht,a=+i.age||30,bf=+i.bf;if(!(w>0&&h>0))return null;
+ const kat=bf>=5&&bf<=60,bmr=kat?370+21.6*w*(1-bf/100):10*w+6.25*h-5*a+(i.sex==='Male'?5:-161);
+ const base={'Sedentary':1.3,'Lightly active':1.4,'Moderately active':1.5,'Highly active':1.65}[i.act]||1.4,af=Math.round((base+0.04*(+i.days||3))*100)/100,tdee=bmr*af;
+ let adj=KGOAL[i.kgoal]!=null?KGOAL[i.kgoal]:({'Fat loss':-0.18,'Muscle gain':0.08,'Strength':0.04}[i.goal]||0);let flag='';
+ if(i.preg&&adj<0){adj=0;flag='Set to maintenance: pregnant or breastfeeding.'}
+ const bmi=w/((h/100)**2);let kcal=Math.round(tdee*(1+adj)/50)*50;const floor=i.sex==='Male'?1500:1200;if(kcal<floor){kcal=floor;flag+=' Raised to a safe minimum.'}
+ const pg=bmi>30?1.6:adj<0?2.0:1.8,p=Math.round(w*pg),f=Math.round(kcal*0.27/9),c=Math.max(50,Math.round((kcal-p*4-f*9)/4));
+ return {kcal,p,c,f,bmr:Math.round(bmr),tdee:Math.round(tdee),adj,af,kat,flag:flag.trim()}}
 function buildProgram(i,c){const b=(i.brief||'').toLowerCase(),home=i.equip!=='Full gym'||/\bhome\b/.test(b),eq=home?'home':'gym',n=Math.min(6,Math.max(2,+i.days||3));
  const glutes=(i.focus||[]).includes('Glutes')||/glute|booty/.test(b),strength=i.goal==='Strength'||/strength|heavy|powerlift/.test(b);
  let split;
@@ -1559,11 +1619,12 @@ function builderView(){const c=byId(S.build),f=first(c.name);if(!S.bd||S.bd.cid!
  const multi=(k,opts)=>`<div class="wrap">${opts.map(v=>`<button type="button" class="chip" data-bdm="${k}|${esc(v)}" aria-pressed="${(i[k]||[]).includes(v)}">${esc(v)}</button>`).join('')}</div>`;
  const inp=(k,l,type,ph)=>`<div><label for="bd-${k}">${l}</label><input id="bd-${k}" ${type?`type="${type}" inputmode="decimal"`:''} data-bd="${k}" value="${esc(i[k]??'')}" placeholder="${ph||''}"></div>`;
  return `<div class="hello"><button class="btn sm ghost" data-back>‹ Back</button><h1 style="margin-top:10px">Build ${esc(f)}\u2019s plan</h1><p>Program, macros and meal plan in one go. Nothing reaches ${esc(f)} until you approve it.</p></div>
- ${mp?`<div class="card" style="background:var(--okBg);border-color:var(--ok)"><b>✓ Filled in from ${esc(f)}\u2019s meal plan questionnaire</b> <span class="small">(${dshort(parse(mp.date))})</span></div>`:`<div class="card" style="background:var(--infoBg);border-color:var(--info)"><b>Tip:</b> send ${esc(f)} the meal plan questionnaire first and this fills itself in. <button class="btn sm" data-fsend="${c.id}|mealplan" style="margin-top:6px">Send meal plan questionnaire</button></div>`}
+ ${(i.flags||[]).length?`<div class="card" style="background:var(--alertBg);border-color:var(--alert)"><b>⚠ Before you build</b>${i.flags.map(x=>`<p style="margin:4px 0 0">${esc(x)}</p>`).join('')}</div>`:''}${(c.fa||{}).welcome?`<div class="card" style="background:var(--okBg);border-color:var(--ok)"><b>✓ Filled in from ${esc(f)}\u2019s intake form</b> <span class="small">(${dshort(parse(c.fa.welcome.date))}). Calories are worked out for you below.</span></div>`:mp?`<div class="card" style="background:var(--okBg);border-color:var(--ok)"><b>✓ Filled in from ${esc(f)}\u2019s meal plan questionnaire</b> <span class="small">(${dshort(parse(mp.date))})</span></div>`:(c.type==='Online'||c.type==='Hybrid')?`<div class="card" style="background:var(--infoBg);border-color:var(--info)"><b>Waiting for ${esc(f)}\u2019s intake form.</b> <span class="small">It\u2019s the first thing they see in the app. When it\u2019s in you\u2019ll get an alert and this page fills itself in, calories included. You can also fill it in yourself now.</span></div>`:`<div class="card" style="background:var(--infoBg);border-color:var(--info)"><b>Face to Face client:</b> <span class="small">fill in their details from the consult. Calories are worked out for you below.</span></div>`}
  <div class="card"><h2>1. About ${esc(f)}</h2><label>Sex</label>${chips('sex',['Female','Male'])}
- <div class="grid3">${inp('age','Age','number')}${inp('ht','Height (cm)','number')}${inp('wt','Weight (kg)','number')}</div>
- <label>Goal</label>${chips('goal',['Fat loss','Muscle gain','Strength','General fitness'])}
- <label>Activity outside training</label>${chips('act',['Desk job / mostly sitting','On my feet some of the day','Very active job'])}
+ <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(90px,1fr))">${inp('age','Age','number')}${inp('ht','Height (cm)','number')}${inp('wt','Weight (kg)','number')}${inp('bf','Body fat % (optional)','number')}</div>
+ <label>Calorie goal</label>${chips('kgoal',Object.keys(KGOAL))}
+ <label>Training goal</label>${chips('goal',['Fat loss','Muscle gain','Strength','General fitness'])}
+ <label>Occupation</label>${chips('act',OCC)}
  <label>Training experience</label>${chips('exp',['Beginner','Intermediate','Advanced'])}
  <label>Days per week</label>${chips('days',['2','3','4','5','6'])}
  <label>Equipment</label>${chips('equip',['Full gym','Home: dumbbells & bands'])}
@@ -1580,7 +1641,7 @@ function builderView(){const c=byId(S.build),f=first(c.name);if(!S.bd||S.bd.cid!
 function bdDraftHTML(c,dr){const f=first(c.name),m=dr.mac,t=sumM(dr.meals.flatMap(x=>x[1])),wk=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
  return `<div class="card" style="border:2px solid var(--brand)"><div class="row"><h2>Macros</h2><span class="tag info">Draft</span></div>
  <div class="mac">${[['kcal','Calories','kcal'],['p','Protein','g'],['c','Carbs','g'],['f','Fat','g']].map(([k,l,u])=>`<div><label for="mk-${k}" style="font-size:12px">${l} (${u})</label><input id="mk-${k}" type="number" data-bdmac="${k}" value="${m[k]}"></div>`).join('')}</div>
- <p class="small" style="margin:8px 0 0">Mifflin-St Jeor BMR ${m.bmr} kcal × activity = ${m.tdee} kcal maintenance, ${m.adj?Math.round(m.adj*100)+'% for '+esc(S.bd.inp.goal.toLowerCase()):'no change for maintenance'}. Protein ${Math.round(m.p/(+S.bd.inp.wt)*10)/10} g/kg. ${m.flag||''} Estimates only: adjust to your judgement, then tap Rebuild to re-fit the meal plan.</p></div>
+ <p class="small" style="margin:8px 0 0"><b>How this was worked out:</b> ${m.kat?'Katch-McArdle (uses body fat %)':'Mifflin-St Jeor'} BMR ${m.bmr} kcal × ${m.af} (${esc(S.bd.inp.act.toLowerCase())} job + ${esc(S.bd.inp.days)} training days) = ${m.tdee} kcal maintenance, ${m.adj?(m.adj>0?'+':'')+Math.round(m.adj*100)+'% for '+esc((S.bd.inp.kgoal||S.bd.inp.goal).toLowerCase()):'no change for maintenance'}. Protein ${Math.round(m.p/(+S.bd.inp.wt)*10)/10} g/kg. ${m.flag||''} Estimates only: adjust to your judgement, then tap Rebuild to re-fit the meal plan.</p></div>
  <div class="card"><h2>Program · ${dr.prog.wos.length} days a week</h2>${dr.prog.notes.length?`<p class="small" style="margin:0 0 6px">${dr.prog.notes.map(esc).join(' ')}</p>`:''}
  ${dr.prog.wos.map(w=>`<div class="bdx"><b>${wk[w.day]} · ${esc(w.name.split(' · ')[1])}</b><span class="small">${w.ex.map(e=>`${esc(e.n)} ${e.sets}×${e.reps}`).join(' · ')}</span></div>`).join('')}
  <p class="small" style="margin:8px 0 0">You can change any exercise, set or day in Programs and the client\u2019s calendar after approving.</p></div>
@@ -1697,6 +1758,7 @@ function mergeLogs(c,L){c._logs=L||{};if(!L)return c;addFoodsG(L.foods);
  c.meas.sort((a,b)=>a.date.localeCompare(b.date));c.w=c.meas.filter(m=>m.weight!=null).map(m=>m.weight);
  if(L.lastWorkout){c.lastWorkout=L.lastWorkout;c.last=Math.round((T0-parse(L.lastWorkout))/864e5)}
  if(L.cyl)c.cyl=L.cyl;if(L.fa)c.fa=L.fa;
+ {const ob=faA(c,'welcome');if(ob.ob_sex)c.sex=ob.ob_sex;if(ob.ob_ht&&!c.height)c.height=ob.ob_ht;if(ob.ob_days)c.days=+ob.ob_days;if(ob.ob_wt&&!c.meas.length){c.meas.push({date:c.fa.welcome.date,weight:+ob.ob_wt,waist:null,hips:null,chest:null,arm:null,thigh:null,bf:ob.ob_bf?+ob.ob_bf:null,lean:null,src:'client'});c.w=[+ob.ob_wt]}}
  if(L.rpe!=null)c.rpe=L.rpe;if(L.pb)c.pb=L.pb;if(L.lifts)c.lifts=L.lifts;return c}
 async function resolveFiles(obj){const paths=new Set();JSON.stringify(obj,(k,v)=>{if(typeof v==='string'&&v.startsWith('sb://'))paths.add(v.slice(5));return v});
  if(!paths.size)return obj;let map={};try{map=await REAL.sign([...paths])}catch(e){}
@@ -1731,6 +1793,11 @@ function loginCard(c){if(!window.REAL)return '';const has=!!c._userId,f=first(c.
   <label for="lg-pw">Temporary password</label><input id="lg-pw" value="${esc(tempPw())}" autocomplete="off">
   <button class="btn full" type="button" data-lgact="create">Create login</button>`}
  ${share?`<div class="addbox"><b>Send this to ${esc(f)}</b><p id="lgshare" style="white-space:pre-wrap;margin:6px 0 0">${esc(share.text)}</p><button class="btn sm" type="button" data-lgcopy style="margin-top:8px">Copy</button></div>`:''}</div>`}
+function inviteText(c,pw){return `Hi ${first(c.name)}! Welcome to FlexWithLex 💜\n\nHere\u2019s your coaching app:\n${location.origin}\nEmail: ${c.email}\nPassword: ${pw}\n\nOpen the link on your phone, sign in, and fill in the intake form that pops up. I\u2019ll use it to build your program and meal plan.\n\nTip: tap Share, then Add to Home Screen, so it opens like an app.`}
+function inviteCard(c){const v=S.invite;if(!v||v.cid!==c.id)return '';const t=encodeURIComponent(v.text);
+ return `<div class="card" style="border:2px solid var(--brand)"><div class="row"><h2>📨 Send ${esc(first(c.name))} their invite</h2><button class="btn sm ghost" data-invx>Done</button></div><p class="small" style="margin:0 0 6px">Their login is ready. Send this by text, email or DM. When they fill in the intake form you\u2019ll get an alert to build their plan.</p>
+ <p id="invtext" style="white-space:pre-wrap;margin:0;padding:10px;border-radius:12px;background:var(--glow)">${esc(v.text)}</p>
+ <div class="wrap" style="margin-top:8px">${navigator.share?'<button class="btn sm" data-invshare>Share…</button>':''}<a class="btn sm ghost" href="sms:${esc(c.phone||'')}${isIOS?'&':'?'}body=${t}">Text</a><a class="btn sm ghost" href="mailto:${esc(c.email||'')}?subject=${encodeURIComponent('Your FlexWithLex app')}&body=${t}">Email</a><button class="btn sm ghost" data-invcopy>Copy</button></div></div>`}
 function tempPw(){if(S._tpw)return S._tpw;const w=['Squat','Lunge','Plank','Glute','Flex','Power','Strong','Lift'];S._tpw=w[Math.floor(Math.random()*w.length)]+'-'+(1000+Math.floor(Math.random()*9000))+'-'+w[Math.floor(Math.random()*w.length)].toLowerCase();return S._tpw}
 async function loginAction(kind){const c=byId(S.sub),pw=($('#lg-pw')||{}).value||'';
  if(kind==='remove'&&!confirmBox(c))return;
@@ -1739,13 +1806,13 @@ async function loginAction(kind){const c=byId(S.sub),pw=($('#lg-pw')||{}).value|
  const r=await REAL.admin(kind==='create'?'createClientLogin':kind==='reset'?'resetClientPassword':'removeClientLogin',{clientId:c.id,email:c.email,password:pw});
  if(r.error)return toast(r.error);
  if(kind==='remove'){c._userId=null;S.lgShare=null;toast('App access removed');return render()}
- c._userId=c._userId||'yes';S._tpw=null;S.lgShare={id:c.id,text:`Hi ${first(c.name)}! Your FlexWithLex app is ready 💜\n\nOpen: ${location.origin}\nEmail: ${c.email}\nPassword: ${pw}\n\nOn your phone, open the link in Safari, tap Share, then Add to Home Screen. You can change your password after signing in (tap your avatar).`};
+ c._userId=c._userId||'yes';S._tpw=null;S.lgShare={id:c.id,text:inviteText(c,pw)};S.invite={cid:c.id,text:S.lgShare.text};
  toast(kind==='create'?'Login created':'Password reset');render()}
 function confirmBox(c){if(S._rmok===c.id){S._rmok=null;return true}S._rmok=c.id;toast('Tap Remove access again to confirm');return false}
 function applyBoot(B){
  if(window.__URLS)for(const p in window.__URLS)URLMAP[window.__URLS[p]]='sb://'+p;
  SESS.length=0;S.sched=[];S.leads=[];S.feed=[];S.autolog=[];S.done={};S.chals=[];S.msgs={};S.pts={};S.checkins=[];S.sum=null;S.steps=0;S.water=0;S.hdone={};S.recent=[];S.fbonus=false;S.ah=false;
- const sh=B.shared||{};if(sh.forms)S.forms=sh.forms;for(const k in FORMS)if(!S.forms[k])S.forms[k]=JSON.parse(JSON.stringify(FORMS[k]));if(sh.fimg)Object.assign(FIMG,sh.fimg);if(sh.wo){for(const k in WO)delete WO[k];Object.assign(WO,sh.wo)}addExtras();if(Array.isArray(sh.onb)&&sh.onb.length){ONB.length=0;sh.onb.forEach(x=>ONB.push(x))}
+ const sh=B.shared||{};if(sh.forms)S.forms=sh.forms;for(const k in FORMS)if(!S.forms[k])S.forms[k]=JSON.parse(JSON.stringify(FORMS[k]));if(!S.forms.welcome.q.some(q=>q.id==='ob_age'))S.forms.welcome=JSON.parse(JSON.stringify(FORMS.welcome));if(sh.fimg)Object.assign(FIMG,sh.fimg);if(sh.wo){for(const k in WO)delete WO[k];Object.assign(WO,sh.wo)}addExtras();if(Array.isArray(sh.onb)&&sh.onb.length){ONB.length=0;sh.onb.forEach(x=>ONB.push(x))}
  if(sh.libv)Object.assign(LIBV,sh.libv);if(sh.chals)S.chals=sh.chals;
  const addFoods=cf=>{for(const k in (cf||{})){const x=cf[k];FOODS[k]=x.f;if(x.br)BR[k]=x.br;if(x.sv)SV[k]=x.sv}};addFoods(sh.foods);
  C.length=0;const logsBy={};(B.logs||[]).forEach(l=>logsBy[l.client_id]=l.data||{});
@@ -1761,13 +1828,19 @@ function applyBoot(B){
   S.lb=sh.lb||{};
   board=function(me){const ch=S.chals.find(x=>x.members.includes(me));if(!ch)return '<p class="muted">No challenge right now.</p>';const rows=(S.lb[ch.id]||[]).map(x=>x.id===me?{...x,p:S.pts[me]-(ch.base[me]||0),you:true}:x).sort((a,b)=>b.p-a.p);
    return `<div class="hello"><h1>${esc(ch.name)}</h1><p>${chWeek(ch)}</p></div><div class="card"><h2>Leaderboard</h2>${rows.map((x,i)=>`<div class="lb${x.you?' you':''}"><span class="n">${i+1}</span>${avHTML({name:x.n,ava:x.ava,avc:x.avc},40)}<span><b>${x.you?'You':esc(x.n)}</b></span><span class="p">${x.p} pts</span></div>`).join('')}</div><div class="card"><h2>How to earn points</h2>${RULES}</div>`}}
- S.tab='today';S.sub=null;S.thread=null;
+ S.tab='today';S.sub=null;S.thread=null;S.fView=null;
+ if(B.role!=='coach'){const me=byId(ME);if(me&&formsDue(me).includes('welcome'))S.fView='welcome'}
  const who=document.getElementById('whoami');if(who)who.textContent=B.role==='coach'?'Coach':'';
  if(window.__MOCK_SB)window.__dbg=x=>eval(x);
+ if(window.REAL&&!window.__MOCK_SB)pushCheck().then(()=>render());setTimeout(()=>{openFromUrl(location.href);if(location.search.includes('chat='))history.replaceState(null,'','/')},0);
  LOADED=true;const d=buildDocs();for(const k in d)SAVED[k]=JSON.stringify(d[k]);setSave('All changes saved ✓')}
 window.__onMessage=(m)=>{if(!m||!m.client_id)return;if(S.mode==='coach'&&m.sender==='coach')return;if(S.mode==='client'&&m.sender==='client')return;
  (S.msgs[m.client_id]=S.msgs[m.client_id]||[]).push([m.sender==='coach'?'me':'them',m.body,new Date(m.created_at).toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'})]);
- const a=document.activeElement;if(!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))render();toast(S.mode==='coach'?'New message from '+((byId(m.client_id)||{}).name||'a client'):'New message from Lex')};
+ S.unread=S.unread||{};const viewing=S.mode==='coach'?S.thread===m.client_id:S.tab==='chat';if(!viewing)S.unread[m.client_id]=(S.unread[m.client_id]||0)+1;
+ const nm=first((byId(m.client_id)||{}).name||'A client'),b=String(m.body||'');
+ const a=document.activeElement;if(!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))render();toast(S.mode==='coach'?(/^✅ Finished /.test(b)?`💪 ${nm} finished ${b.split('\n')[0].replace(/^✅ Finished /,'').split(' · ')[0]}`:/^📋 Thursday check-in/.test(b)?`📋 ${nm} sent their check-in`:'💬 New message from '+nm):'💬 New message from Lex')};
+function openFromUrl(u){try{const q=new URL(u,location.href).searchParams.get('chat');if(!q)return;if(S.mode==='coach'&&byId(q))go({...CLR,tab:'clients',sub:q,thread:q});else go({...CLR,tab:'chat'})}catch(e){}}
+if('serviceWorker' in navigator&&!window.__MOCK_SB){navigator.serviceWorker.register('/sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.open)openFromUrl(e.data.open)})}
 if(BOOT)applyBoot(BOOT);
 
 render();
