@@ -22,7 +22,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#f7f3fd,#0a0710);--ink:light-dark(#1a0f2b,#f4efff);--mute:light-dark(#625775,#b2a6c6);
 --card:light-dark(#ffffff,#161021);--line:light-dark(#e5daf4,#2b2039);--brand:light-dark(#4b1d8f,#b086ff);
---on:light-dark(#fff,#12081f);--glow:light-dark(#d9c4ff,#4a1f8f);--alert:#e8336f;--ok:light-dark(#2f7d4f,#6fd69a);
+--on:light-dark(#fff,#12081f);--glow:light-dark(#d9c4ff,#4a1f8f);--alert:light-dark(#c8243a,#ff6b7a);--ok:light-dark(#1d7f46,#4fd18b);--warn:light-dark(#a8540a,#ffb44d);--info:light-dark(#1d64c8,#6aa9ff);--alertBg:light-dark(#fdecee,#3a1219);--okBg:light-dark(#e6f5ec,#0f2e1c);--warnBg:light-dark(#fff3e2,#33230b);--infoBg:light-dark(#e8f0fd,#0f2140);
 --men:#e8336f;--fol:#9a5cff;--ovu:#ff9ec4;--lut:light-dark(#4b1d8f,#6a3bd6)}
 :root[data-theme=light]{color-scheme:light}[hidden]{display:none!important}
 .authwrap{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(120% 420px at 50% -80px,var(--glow),transparent 70%)}
@@ -64,7 +64,13 @@ input[type=file]{padding:8px}
 .alert:first-of-type{border-top:0}.alert .bar{border-radius:9px}
 .alert .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--mute);white-space:nowrap}
-.tag.hot{background:var(--alert);color:#fff;border-color:var(--alert)}.tag.good{background:var(--ok);color:var(--on);border-color:var(--ok)}
+.tag.hot{background:var(--alert);color:#fff;border-color:var(--alert)}.tag.warn{background:var(--warnBg);color:var(--warn);border-color:var(--warn)}.tag.info{background:var(--infoBg);color:var(--info);border-color:var(--info)}.tag.okl{background:var(--okBg);color:var(--ok);border-color:var(--ok)}
+.alert.sev{border-top:0;border-radius:14px;padding:12px;margin-top:8px}.alert.red{background:var(--alertBg)}.alert.red .at{color:var(--alert)}.alert.amber{background:var(--warnBg)}.alert.amber .at{color:var(--warn)}.alert.green{background:var(--okBg)}.alert.green .at{color:var(--ok)}.alert.blue{background:var(--infoBg)}.alert.blue .at{color:var(--info)}
+.sbox.c-red b{color:var(--alert)}.sbox.c-amber b{color:var(--warn)}.sbox.c-green b{color:var(--ok)}.sbox.c-blue b{color:var(--info)}.sbox.c-red{border-top:4px solid var(--alert)}.sbox.c-amber{border-top:4px solid var(--warn)}.sbox.c-green{border-top:4px solid var(--ok)}.sbox.c-blue{border-top:4px solid var(--info)}
+.toggle input[type=checkbox]{appearance:none;-webkit-appearance:none;width:50px;height:30px;min-height:30px;border-radius:15px;background:light-dark(#cfc8da,#4a4156);position:relative;cursor:pointer;transition:background .15s;margin:0}
+.toggle input[type=checkbox]::before{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s}
+.toggle input[type=checkbox]:checked{background:var(--ok)}.toggle input[type=checkbox]:checked::before{left:23px}
+.toggle input[type=checkbox]:focus-visible{outline:3px solid var(--brand);outline-offset:2px}.tag.good{background:var(--ok);color:var(--on);border-color:var(--ok)}
 .client{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);width:100%;text-align:left;background:none;border-left:0;border-right:0;border-bottom:0}
 .client:first-of-type{border-top:0}
 .av{width:44px;height:44px;border-radius:50%;display:grid;place-content:center;font:20px "Bebas Neue",sans-serif;background:var(--glow);color:var(--ink)}
@@ -81,7 +87,7 @@ input[type=file]{padding:8px}
 .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .scale button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
 .scale button[aria-pressed=true]{background:var(--brand);color:var(--on);border-color:var(--brand)}
-.meter{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;border-radius:99px;background:var(--brand)}
+.meter{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;border-radius:99px;background:var(--brand)}.meter i[style*='width:100%']{background:var(--ok)}
 .meal{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.meal:first-child{border-top:0}
 .pb{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:linear-gradient(90deg,var(--glow),transparent);margin-top:8px}
 .pb b{font:28px/1 "Bebas Neue",sans-serif;font-weight:400}
@@ -101,7 +107,7 @@ input[type=file]{padding:8px}
 .lb:first-child{border-top:0}.lb.you{background:linear-gradient(90deg,var(--glow),transparent);border-radius:12px;padding-inline:8px}
 .lb .n{font:24px "Bebas Neue",sans-serif}.lb .p{font:24px "Bebas Neue",sans-serif;white-space:nowrap}
 .toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-weight:400;margin:0}.toggle:first-of-type{border-top:0}
-.toggle input{width:24px;height:24px;min-height:24px;accent-color:var(--brand);flex:none}
+.toggle input{flex:none}
 .day{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:center;padding:6px 0}
 .day b{font-size:15px}.day.today b{color:var(--brand)}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;margin-top:8px}
@@ -154,7 +160,7 @@ table.mt{border-collapse:collapse;font-size:14px;min-width:640px;width:100%}.mt 
 .grid2c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.grid2c .card{margin-top:14px}
 .ph{display:block;margin-top:4px}.ph .meter,.todo .meter{display:block;max-width:280px}.ph .small{display:block}
 .todo{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0}.todo:first-of-type{border-top:0}
-.ring{width:32px;height:32px;border-radius:50%;border:2.5px solid var(--fol);display:grid;place-items:center;font-weight:700;color:var(--on)}.ring.done{background:var(--ok);border-color:var(--ok)}
+.ring{width:32px;height:32px;border-radius:50%;border:2.5px solid var(--warn);display:grid;place-items:center;font-weight:700;color:var(--on)}.ring.done{background:var(--ok);border-color:var(--ok)}
 @media(max-width:420px){.grid2c{grid-template-columns:1fr}}
 @media(min-width:1000px){
  body.coach .app{max-width:1240px;padding-left:256px;padding-bottom:40px}
@@ -442,20 +448,20 @@ function alerts(){const a=[];
   if(S.auto.plat&&pl(c))a.push({id:c.id+'-plat',c,col:'var(--alert)',t:`Weight plateau: ${f}`,d:`Steady at ${c.w.at(-1)} kg for 4 weeks on ${c.kcal} kcal. Consider a small calorie drop or more daily steps.`,acts:[['Review nutrition','open',c.id,'nutrition']]});
   if(S.auto.gym&&c.last>=2)a.push({id:c.id+'-gym',c,col:'var(--alert)',t:`No gym in ${c.last} days: ${f}`,d:`Last workout logged ${c.last} days ago${c.missed?' (missed '+c.missed+' yesterday)':''}. ${S.auto.gymAuto?'Auto-nudge goes out at 8pm unless she trains.':''}`,acts:[['Send nudge now','msg',c.id,`Hey ${f}, I haven't seen a workout from you in ${c.last} days. Is everything okay? What's getting in the way this week? Tell me and we'll make a plan that fits. Even 20 minutes counts 💜`]]});
   else if(c.missed)a.push({id:c.id+'-miss',c,col:'var(--alert)',t:`Missed workout: ${f}`,d:`${c.missed} was scheduled yesterday and not logged.`,acts:[['Send nudge','msg',c.id,`Hey ${f}! Missed you yesterday. ${c.missed} is still waiting for you, even a shorter version counts. You've got this 💪`]]});
-  {const wd=wDays(c),lw=lastW(c);if(S.auto.wtA!==false&&wd>=WTD&&c.type!=='One-off program'&&c.type!=='One-off meal plan')a.push({id:c.id+'-wt'+Math.floor(wd/WTD),c,col:'var(--fol)',t:`No weight logged: ${f}`,d:lw?`Last weigh-in ${wd} days ago (${lw.weight} kg).`:'No weigh-ins logged yet.',acts:[['Send reminder','msg',c.id,fillT('wt',c)]]})}
-  if(S.auto.mp!==false){const sg=mpSuggest(c);if(sg)a.push({id:c.id+'-mp-'+(sg.to||sg.kind)+'-'+(c.ci?c.ci.date:''),c,col:'var(--brand)',t:sg.kind==='kcal'?`Meal plan update suggested: ${f}`:sg.kind==='adherence'?`Meal plan adherence low: ${f}`:`Meal plan review due: ${f}`,d:(sg.kind==='kcal'?`${sg.d>0?'Increase':'Decrease'} ${c.kcal} → ${sg.to} kcal (${sg.d>0?'+':''}${sg.d}). Waiting for your approval. `:'')+sg.why.join(' · ')+'.',acts:[['Review','open',c.id,'nutrition']]})}
-  if(isF(c)&&S.auto.cyF!==false){const cs=cycStats(c);if(cs&&cs.flags.length)a.push({id:c.id+'-cyf-'+cs.flags.length,c,col:'var(--fol)',t:`Cycle note: ${f}`,d:cs.flags[0]+'. Suggest she checks in with her GP if it continues.',acts:[['Open cycle','open',c.id,'cycle']]})}
-  if(c.nut>=2)a.push({id:c.id+'-nut',c,col:'var(--fol)',t:`No food logged: ${f}`,d:`Nothing logged for ${c.nut} days.`,acts:[['Send reminder','msg',c.id,`Hi ${f}, quick reminder to log today's meals. Even a rough log helps us keep your plan on track 🍽️`]]});
-  if(c.due)a.push({id:c.id+'-due',c,col:'var(--fol)',t:`Check-in due: ${f}`,d:'Weekly check-in form not submitted yet.',acts:[['Send reminder','msg',c.id,`Hey ${f}, your weekly check-in is due today. Pop in your weight, measurements and photos when you can 📸`]]});
-  if(c.rpe>=9)a.push({id:c.id+'-rpe',c,col:'var(--fol)',t:`Hard session: ${f}`,d:`Rated her last workout ${c.rpe}/10. Check recovery and sleep before progressing load.`,acts:[['Message','thread',c.id]]});
+  {const wd=wDays(c),lw=lastW(c);if(S.auto.wtA!==false&&wd>=WTD&&c.type!=='One-off program'&&c.type!=='One-off meal plan')a.push({id:c.id+'-wt'+Math.floor(wd/WTD),c,col:'var(--warn)',t:`No weight logged: ${f}`,d:lw?`Last weigh-in ${wd} days ago (${lw.weight} kg).`:'No weigh-ins logged yet.',acts:[['Send reminder','msg',c.id,fillT('wt',c)]]})}
+  if(S.auto.mp!==false){const sg=mpSuggest(c);if(sg)a.push({id:c.id+'-mp-'+(sg.to||sg.kind)+'-'+(c.ci?c.ci.date:''),c,col:'var(--info)',t:sg.kind==='kcal'?`Meal plan update suggested: ${f}`:sg.kind==='adherence'?`Meal plan adherence low: ${f}`:`Meal plan review due: ${f}`,d:(sg.kind==='kcal'?`${sg.d>0?'Increase':'Decrease'} ${c.kcal} → ${sg.to} kcal (${sg.d>0?'+':''}${sg.d}). Waiting for your approval. `:'')+sg.why.join(' · ')+'.',acts:[['Review','open',c.id,'nutrition']]})}
+  if(isF(c)&&S.auto.cyF!==false){const cs=cycStats(c);if(cs&&cs.flags.length)a.push({id:c.id+'-cyf-'+cs.flags.length,c,col:'var(--warn)',t:`Cycle note: ${f}`,d:cs.flags[0]+'. Suggest she checks in with her GP if it continues.',acts:[['Open cycle','open',c.id,'cycle']]})}
+  if(c.nut>=2)a.push({id:c.id+'-nut',c,col:'var(--warn)',t:`No food logged: ${f}`,d:`Nothing logged for ${c.nut} days.`,acts:[['Send reminder','msg',c.id,`Hi ${f}, quick reminder to log today's meals. Even a rough log helps us keep your plan on track 🍽️`]]});
+  if(c.due)a.push({id:c.id+'-due',c,col:'var(--warn)',t:`Check-in due: ${f}`,d:'Weekly check-in form not submitted yet.',acts:[['Send reminder','msg',c.id,`Hey ${f}, your weekly check-in is due today. Pop in your weight, measurements and photos when you can 📸`]]});
+  if(c.rpe>=9)a.push({id:c.id+'-rpe',c,col:'var(--warn)',t:`Hard session: ${f}`,d:`Rated her last workout ${c.rpe}/10. Check recovery and sleep before progressing load.`,acts:[['Message','thread',c.id]]});
   if(S.auto.pb&&c.pb)a.push({id:c.id+'-pb',c,col:'var(--ok)',t:`New PB: ${f}`,d:c.pb,acts:[['Send congrats','msg',c.id,`NEW PB!! ${c.pb} 🎉 So proud of you ${f}, all that consistency is paying off.`]]});
   if(c.ci&&!c.ci.fb&&c.ci.ans&&c.ci.ans.support&&c.ci.ans.support!=='No')a.push({id:c.id+'-sup',c,col:'var(--alert)',t:`${f} asked for ${/Phone/.test(c.ci.ans.support)?'a phone call':'a follow-up message'}`,d:`From her Thursday check-in.${c.phone?' Phone: '+c.phone:''}`,acts:[['Message','thread',c.id]]});
-  const dl=daysLeft(c);if(dl!=null&&dl<=7)a.push({id:c.id+'-ph'+(dl<0?'x':'e'),c,col:dl<0?'var(--alert)':'var(--fol)',t:dl<0?`Phase ended: ${f}`:`Phase ending: ${f}`,d:dl<0?`${c.phase.name} ended ${dshort(parse(c.phase.end))}. Build their next phase.`:`${c.phase.name} ends in ${dl} day${dl===1?'':'s'} (${dshort(parse(c.phase.end))}). Build the next phase.`,acts:[['Schedule next phase','open',c.id,'calendar']]});
-  const ol=onbLeft(c);if(ol.length)a.push({id:c.id+'-onb-'+ol.length,c,col:!c.onb.screen?'var(--alert)':'var(--fol)',t:`Onboarding: ${ol.length} step${ol.length>1?'s':''} left for ${f}`,d:`Next: ${ol[0][1]}.${!c.onb.screen?' Screening must be done before their first session.':''}`,acts:[['Open checklist','open',c.id,'onboarding']]});
+  const dl=daysLeft(c);if(dl!=null&&dl<=7)a.push({id:c.id+'-ph'+(dl<0?'x':'e'),c,col:dl<0?'var(--alert)':'var(--warn)',t:dl<0?`Phase ended: ${f}`:`Phase ending: ${f}`,d:dl<0?`${c.phase.name} ended ${dshort(parse(c.phase.end))}. Build their next phase.`:`${c.phase.name} ends in ${dl} day${dl===1?'':'s'} (${dshort(parse(c.phase.end))}). Build the next phase.`,acts:[['Schedule next phase','open',c.id,'calendar']]});
+  const ol=onbLeft(c);if(ol.length)a.push({id:c.id+'-onb-'+ol.length,c,col:!c.onb.screen?'var(--alert)':'var(--warn)',t:`Onboarding: ${ol.length} step${ol.length>1?'s':''} left for ${f}`,d:`Next: ${ol[0][1]}.${!c.onb.screen?' Screening must be done before their first session.':''}`,acts:[['Open checklist','open',c.id,'onboarding']]});
  });
  if(LIVE.state==='ok')LIVE.cons.filter(x=>x.date<iso(T0)).forEach(x=>{const l=S.leads.find(y=>y.id===x.id);if(l&&['Converted','Not proceeding'].includes(l.status))return;
-  a.push({id:'gcf-'+x.id,col:'var(--fol)',t:`Follow up: ${first(x.name)}`,d:`Consult on ${dshort(parse(x.date))}. Not signed up yet.`,acts:[['Open consult','gccons',x.id],...(x.phone?[]:[])]})});
- else S.leads.filter(l=>l.status==='Consult done').forEach(l=>a.push({id:'lead-'+l.id,col:'var(--fol)',t:`Follow up: ${first(l.name)}`,d:`Consult done, not signed up yet. ${l.notes}`,acts:[['Open consult','lead',l.id]]}));
+  a.push({id:'gcf-'+x.id,col:'var(--warn)',t:`Follow up: ${first(x.name)}`,d:`Consult on ${dshort(parse(x.date))}. Not signed up yet.`,acts:[['Open consult','gccons',x.id],...(x.phone?[]:[])]})});
+ else S.leads.filter(l=>l.status==='Consult done').forEach(l=>a.push({id:'lead-'+l.id,col:'var(--warn)',t:`Follow up: ${first(l.name)}`,d:`Consult done, not signed up yet. ${l.notes}`,acts:[['Open consult','lead',l.id]]}));
  return a.filter(x=>!S.done[x.id])}
 
 /* ---------- charts ---------- */
@@ -526,9 +532,11 @@ function ciReview(){const list=ACTIVE().filter(c=>c.ci&&!c.ci.fb),fri=T0.getDay(
   <button class="btn full" data-fbsend="${c.id}">Send feedback to ${esc(first(c.name))}</button></div>`:''}</div>`}).join(''):'<p class="muted" style="margin:0">All caught up. Every check-in has feedback 🎉</p>'}</div>`}
 const daysLeft=c=>c.phase?Math.round((parse(c.phase.end)-T0)/864e5):null;
 const phPct=c=>{if(!c.phase)return 0;const a=parse(c.phase.start),b=parse(c.phase.end);return Math.max(0,Math.min(100,Math.round((T0-a)/(b-a)*100)))};
-const catOf=x=>/-sup|-wt\d|-mp-/.test(x.id)?'checkin':/-onb-|-scr/.test(x.id)?'setup':/-due/.test(x.id)?'checkin':/-gym|-miss/.test(x.id)?'inactive':/^gcf-|^lead-/.test(x.id)?'follow':/-pb/.test(x.id)?'pb':/-ph/.test(x.id)?'phase':'other';
+const catOf=x=>/-mp-/.test(x.id)?'other':/-sup|-wt\d/.test(x.id)?'checkin':/-onb-|-scr/.test(x.id)?'setup':/-due/.test(x.id)?'checkin':/-gym|-miss/.test(x.id)?'inactive':/^gcf-|^lead-/.test(x.id)?'follow':/-pb/.test(x.id)?'pb':/-ph/.test(x.id)?'phase':'other';
+const SEV=c=>/alert/.test(c)?'red':/ok/.test(c)?'green':/info/.test(c)?'blue':'amber';
+const CATC={setup:'amber',checkin:'red',inactive:'red',follow:'blue',pb:'green',phase:'amber'};
 function statStrip(a){const n=k=>a.filter(x=>catOf(x)===k).length;
- return `<div class="strip">${[['setup','Incomplete setups'],['checkin','Missed check-ins'],['inactive','Inactive clients'],['follow','Follow-ups due'],['pb','New personal bests'],['phase','Phases ending']].map(([k,l])=>`<button class="sbox${S.afilt===k?' on':''}" data-afilt="${k}"><b>${n(k)}</b><span>${l}</span></button>`).join('')}</div>`}
+ return `<div class="strip">${[['setup','Incomplete setups'],['checkin','Check-ins & weigh-ins'],['inactive','Inactive clients'],['follow','Follow-ups due'],['pb','New personal bests'],['phase','Phases ending']].map(([k,l])=>`<button class="sbox c-${n(k)?CATC[k]:'none'}${S.afilt===k?' on':''}" data-afilt="${k}"><b>${n(k)}</b><span>${l}</span></button>`).join('')}</div>`}
 const avRow=list=>`<div class="avrow">${list.slice(0,4).map(c=>`<button data-open="${c.id}" aria-label="${esc(c.name)}">${avHTML(c,40)}</button>`).join('')}${list.length>4?`<span class="more">+${list.length-4}</span>`:''}</div>`;
 function feedCard(){return `<div class="card"><h2>Recent activity</h2>${S.feed.slice(0,7).map(([id,t,w])=>{const c=byId(id);return c?`<div class="feed">${avHTML(c,36)}<div><b>${esc(c.name)}</b> ${t}<br><span class="small">${esc(w)}</span></div></div>`:''}).join('')}</div>`}
 function compCards(){const A=ACTIVE(),nl=A.filter(c=>(c.ncomp??100)<30),nh=A.filter(c=>(c.ncomp??0)>=80),wl=A.filter(c=>(c.wcomp??100)<50),wh=A.filter(c=>(c.wcomp??0)>=80),pe=A.filter(c=>{const d=daysLeft(c);return d!=null&&d>=0&&d<=7}),px=A.filter(c=>{const d=daysLeft(c);return d!=null&&d<0});
@@ -545,7 +553,7 @@ function cToday(){const a=alerts();
  <button class="btn full ghost" data-book>+ Book a consult</button></div>
  ${ciReview()}
  <div class="card"><div class="row"><h2>Needs attention</h2>${S.afilt?`<button class="btn sm ghost" data-afilt="${S.afilt}">Show all</button>`:`<span class="tag">${a.length} item${a.length===1?'':'s'}</span>`}</div>
- ${af.length?af.map(x=>`<div class="alert"><div class="bar" style="background:${x.col}"></div><div><b>${esc(x.t)}</b><br><span class="muted">${esc(x.d)}</span>
+ ${af.length?af.map(x=>`<div class="alert sev ${SEV(x.col)}"><div class="bar" style="background:${x.col}"></div><div><b class="at">${esc(x.t)}</b><br><span class="muted">${esc(x.d)}</span>
  <div class="acts">${x.acts.map(([l],i)=>`<button class="btn sm" data-act="${x.id}|${i}">${l}</button>`).join('')}<button class="btn sm ghost" data-dismiss="${x.id}">Done</button></div></div></div>`).join(''):'<p class="muted">All clear. Everyone is on track today 🎉</p>'}</div>
  </div><div>${feedCard()}${compCards()}
  <div class="card"><h2>Automated messages</h2><p class="muted" style="margin:0 0 4px">Sent to clients for you. Edit the wording any time. {name} becomes their first name.</p>
@@ -824,7 +832,7 @@ function cChal(){const f=S.chform;
 
 /* ---------- client views (as Mia) ---------- */
 function wCard(c){const lw=lastW(c),wd=wDays(c),due=!lw||wd>=WTD,td=lw&&lw.date===iso(T0);
- return `<div class="card"${due?' style="border-color:var(--fol)"':''}><div class="row"><div><h2 style="margin:0">${due?'Time for a weigh-in ⚖️':'Weight'}</h2><span class="small">${lw?`${lw.weight} kg · ${td?'logged today':wd+' day'+(wd===1?'':'s')+' ago'}`:'No weigh-ins yet'}</span></div><button class="btn sm${due?'':' ghost'}" data-wq>${td?'Update':'Log weight'}</button></div>
+ return `<div class="card"${due?' style="border-color:var(--warn);background:var(--warnBg)"':''}><div class="row"><div><h2 style="margin:0">${due?'Time for a weigh-in ⚖️':'Weight'}</h2><span class="small">${lw?`${lw.weight} kg · ${td?'logged today':wd+' day'+(wd===1?'':'s')+' ago'}`:'No weigh-ins yet'}</span></div><button class="btn sm${due?'':' ghost'}" data-wq>${td?'Update':'Log weight'}</button></div>
  ${S.wq?`<div class="addbox"><label for="wq">Today\u2019s weight (kg)</label><input id="wq" type="number" inputmode="decimal" step="0.1" value="${td?lw.weight:''}" placeholder="${lw?lw.weight:'e.g. 68.5'}"><p class="small" style="margin:4px 0 8px">Best first thing in the morning, after the bathroom and before food or drink. Day-to-day changes are normal; Lex looks at the weekly trend.</p><button class="btn full" data-wsave>Save</button></div>`:''}</div>`}
 function cyToday(c){const cs=cycStats(c),cl=c.cyl||{};
  if(!cs&&!(cl.periods||[]).length&&!HORM.includes(cl.contra))return `<div class="card row"><div><h2 style="margin:0">Cycle tracking</h2><span class="small">Set it up in 30 seconds to get phase-based training tips</span></div><button class="btn sm" data-cyopen>Set up</button></div>`;
