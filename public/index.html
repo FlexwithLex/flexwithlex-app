@@ -146,7 +146,13 @@ table.mt{border-collapse:collapse;font-size:14px;min-width:640px;width:100%}.mt 
 .avpick{border:2px solid transparent;background:none;border-radius:16px;padding:4px;display:grid;justify-items:center;gap:4px;font-size:12px;color:var(--mute)}
 .avpick svg{width:100%;max-width:64px;aspect-ratio:1;border-radius:50%;display:block}.avpick[aria-pressed=true]{border-color:var(--brand);color:var(--ink);font-weight:700}
 .qty{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px;align-items:center}.qty input{text-align:center;padding:6px;min-height:44px}.qty select{padding:6px;min-height:44px;font-size:14px}.qty .small{grid-column:1/-1;text-align:right}
-.fi2{grid-template-columns:minmax(0,1fr) 148px 44px}.qty select{padding:6px 4px}
+.fi2{grid-template-columns:minmax(0,1fr) 148px 44px}
+.fth{display:inline-grid;place-items:center;border-radius:10px;background:var(--glow);object-fit:cover;flex:none;vertical-align:middle;margin-right:8px;line-height:1}
+.xnote{margin-top:8px;min-height:44px}.swapl{display:grid;gap:6px;margin-top:8px}.swapl button{text-align:left;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;font:inherit;color:inherit;cursor:pointer}
+.hemo{font-size:22px;margin-right:6px;vertical-align:-3px}.streak{display:inline-block;font-weight:700;color:var(--warn)}.streak.hot{color:var(--alert)}
+.habit.done b{color:var(--ok)}.bdx{display:grid;gap:4px;padding:8px 0;border-top:1px solid var(--line)}.bdx:first-of-type{border-top:0}
+.mac{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.mac input{text-align:center;font-weight:700}
+.fq{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px}.qty select{padding:6px 4px}
 .lh{font-size:12px;font-weight:700;color:var(--mute);margin:10px 0 2px;text-transform:none}
 .auto{padding:12px 0;border-top:1px solid var(--line)}.auto:first-of-type{border-top:0}
 .habit{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.habit .meter{margin-top:6px}
@@ -289,7 +295,42 @@ const FORMS={checkin:{title:'Check-in Form',intro:'Fill this in every Thursday. 
  Q('text','What affected your mood this week and how did this affect your training?',{id:'moodwhy'})]},
  welcome:{title:'Welcome to FlexWithLex',intro:'A few questions so Lex can build your program and meal plan around you.',q:[
  Q('text','What\u2019s your main goal, and why now?',{req:true}),Q('text','What training have you done before?'),Q('text','Any injuries or medical conditions?',{req:true}),Q('scale','How confident do you feel in the gym?'),
- Q('number','How many days a week can you train?'),Q('text','Foods you don\u2019t eat or don\u2019t like'),Q('yesno','Do you meal prep or batch cook?'),Q('photo','Starting photos (front, side, back)')]}};
+ Q('number','How many days a week can you train?'),Q('text','Foods you don\u2019t eat or don\u2019t like'),Q('yesno','Do you meal prep or batch cook?'),Q('photo','Starting photos (front, side, back)')]},
+ mealplan:{title:'Personalised Meal Plan Questionnaire',intro:'Answer as honestly as you can. The more Lex knows, the more your plan will fit your real life. Everything in your plan is weighed cooked.',q:[
+ Q('number','Age',{id:'mp_age',req:true}),Q('number','Height (cm)',{id:'mp_ht',req:true}),Q('number','Current weight (kg)',{id:'mp_wt',req:true}),Q('number','Goal weight (kg), if you have one',{id:'mp_gw'}),
+ Q('single','Main nutrition goal',{id:'mp_goal',req:true,opts:['Fat loss','Build muscle','Maintain and feel better','Performance / energy for training','Healthier eating habits']}),
+ Q('single','How active are you outside of training?',{id:'mp_act',req:true,opts:['Desk job / mostly sitting','On my feet some of the day','Very active job (on my feet all day)']}),
+ Q('single','Average daily steps',{id:'mp_steps',opts:['Under 5,000','5,000–8,000','8,000–12,000','12,000+','Not sure']}),
+ Q('single','How many meals a day suits you?',{id:'mp_meals',req:true,opts:['3','4','5']}),
+ Q('text','What times do you usually eat? (e.g. breakfast 7am, lunch 12:30)',{id:'mp_times'}),
+ Q('text','Foods you LOVE and want included',{id:'mp_like',req:true}),Q('text','Foods you don\u2019t like or won\u2019t eat',{id:'mp_dislike',req:true}),
+ Q('multi','Dietary requirements',{id:'mp_diet',req:true,opts:['None','Vegetarian','Vegan','Pescatarian','Halal','Dairy-free','Gluten-free'],other:true}),
+ Q('text','Allergies or intolerances (write "none" if none)',{id:'mp_allergy',req:true}),Q('text','Cultural foods or cuisines you\u2019d like in your plan',{id:'mp_culture'}),
+ Q('single','Time to cook on a weeknight',{id:'mp_time',opts:['Under 15 minutes','15–30 minutes','30–60 minutes','I love cooking']}),
+ Q('single','Do you meal prep or batch cook?',{id:'mp_prep',req:true,opts:['Yes, every week','Sometimes','Not yet, but I\u2019m willing','No']}),
+ Q('single','Who do you cook for?',{id:'mp_for',opts:['Just me','Me and my partner','My family (including kids)']}),
+ Q('multi','Kitchen equipment you have',{id:'mp_kit',opts:['Oven','Air fryer','Microwave','Slow cooker','Rice cooker','Ninja Creami','Only a microwave at work']}),
+ Q('single','Weekly food budget',{id:'mp_budget',opts:['Under $80','$80–$120','$120–$180','$180+']}),
+ Q('multi','Where do you shop?',{id:'mp_shop',opts:['Woolworths','Coles','Aldi','Costco','Local markets'],other:true}),
+ Q('single','How often do you eat out or order takeaway?',{id:'mp_out',opts:['Rarely','1–2 times a week','3+ times a week']}),
+ Q('single','Alcohol per week',{id:'mp_alc',opts:['None','1–3 drinks','4–7 drinks','8+ drinks']}),
+ Q('text','Coffee, drinks and snacks you have most days',{id:'mp_snacks'}),
+ Q('multi','Biggest struggles with nutrition',{id:'mp_struggle',opts:['Cravings','Hunger','Time','Eating out','Weekends','Emotional eating','Knowing what to eat','Tracking'],other:true}),
+ Q('text','Supplements you currently take',{id:'mp_supp'}),Q('text','Anything else Lex should know?',{id:'mp_more'})]},
+ phase:{title:'End of Phase Feedback',intro:'Your phase is wrapping up. Your answers shape your next phase, so be honest. Lex reads every one.',q:[
+ Q('scale10','Overall, how would you rate this phase?',{id:'ph_rate',req:true}),
+ Q('single','How did the training difficulty feel?',{id:'ph_diff',req:true,opts:['Too easy','About right','Too hard']}),
+ Q('single','How many sessions did you complete most weeks?',{id:'ph_sess',opts:['All of them','Most of them','About half','Less than half']}),
+ Q('text','Favourite exercises this phase',{id:'ph_fav'}),Q('text','Exercises you didn\u2019t enjoy or want swapped',{id:'ph_swap'}),
+ Q('text','Any pain, niggles or injuries? (write "none" if none)',{id:'ph_pain',req:true}),
+ Q('scale10','How well did you stick to your meal plan?',{id:'ph_nut',req:true}),
+ Q('text','Meals you want to keep or change',{id:'ph_meals'}),
+ Q('scale10','Energy levels this phase',{id:'ph_energy'}),
+ Q('text','Your biggest win this phase',{id:'ph_win',req:true}),
+ Q('multi','Main focus for your next phase',{id:'ph_next',req:true,opts:['Build muscle','Lose fat','Get stronger','Glutes','Fitness / cardio','Consistency','Learn new exercises'],other:true}),
+ Q('single','Days per week you can train next phase',{id:'ph_days',opts:['2','3','4','5','6']}),
+ Q('text','Anything you\u2019d like Lex to change?',{id:'ph_change'}),
+ Q('yesno','Happy for Lex to share your progress (anonymously) as a testimonial?',{id:'ph_share'})]}};
 function formFields(def,mode,c){let out='',grid=[];const dis=mode==='preview'?'disabled':'';
  const flush=()=>{if(grid.length){out+=`<div class="grid2">${grid.join('')}</div>`;grid=[]}};
  def.q.forEach(q=>{const L=`${esc(q.label)}${q.req?' <span style="color:var(--alert)">*</span>':''}`,id='ci-'+q.id;
@@ -360,8 +401,12 @@ const C=[
 ].map(c=>({...base,...c,cal:{},onb:Object.fromEntries(ONB.map(x=>[x[0],true]))}));
 let ME='mia';
 const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],ALL=[0,1,2,3,4,5,6],WKD=[1,2,3,4,5];
-const HPRE=['Drink 2.5 L of water','Hit 10,000 steps','Sleep 8 hours','Protein with every meal','2 serves of veg at dinner','10 minute walk after lunch','Log all meals','Stretch for 10 minutes','No phone 30 min before bed'];
-const hgoal=n=>/10,000 steps/.test(n)?{type:'steps',goal:10000}:/2\.5 L of water/.test(n)?{type:'water',goal:2.5}:null;
+const HPRE=['👟 Hit 10,000 steps','💧 Drink 2 L of water','💧 Drink 2.5 L of water','🗓️ Reset for the week ahead','🍽️ Log all my meals','🥩 Protein with every meal','🥦 2 serves of veg','😴 Sleep 8 hours','🚶 10 minute walk after a meal','🧘 Stretch for 10 minutes','📵 No phone 30 min before bed','🧺 Meal prep for the week','📸 Weekly progress photos','🙏 Write 3 things I\u2019m grateful for'];
+const HEMO=['💪','🔥','💧','👟','🥗','🍎','😴','🧘','📵','✨','🗓️','🏋️','🥊','📖','🙏','💜'];
+const HSUN=['Reset for the week','Meal prep for the week','Weekly progress photos'];
+const hgoal=n=>{if(/10,000 steps/.test(n))return {type:'steps',goal:10000};const m=String(n).match(/(\d+(?:\.\d+)?) ?L of water/);return m?{type:'water',goal:+m[1]}:null};
+const WG=c=>{const h=(c&&c.habits||[]).find(x=>x.goal&&x.goal.type==='water');return h?h.goal.goal:2.5};
+const hasEmo=n=>/^\p{Extended_Pictographic}/u.test(String(n).trim());
 const hb=(name,days,adh,streak)=>({id:'h'+Math.random().toString(36).slice(2,8),name,days,start:iso(addD(T0,-21)),adh,streak:streak||0,goal:hgoal(name)});
 C.forEach(c=>{c.plan=JSON.parse(JSON.stringify(PLAN0));c.planDoc=null});
 const _ciSeed=()=>C.forEach(c=>{const x=SAMPLECI[c.id];if(x){const m=c.meas.at(-1);c.ci={date:iso(T0),m,ans:{...x,photos:2}};c.ciDone=true}});
@@ -397,7 +442,7 @@ const SESS=[];
 [['mia',[1,4],360,'PT session','Anytime Fitness Ed.Square'],['hannah',[2,4],450,'Boxing session','Anytime Fitness Ed.Square'],['sophie',[1,4],1110,'PT session','Anytime Fitness Ed.Square'],['jade',[4],1050,'Weekly check-in call','Video call'],['priya',[3],1020,'Hybrid PT session','Anytime Fitness Ed.Square']]
  .forEach(([cid,days,m,what,where])=>{for(let i=-14;i<=35;i++){const d=addD(T0,i);if(days.includes(d.getDay()))SESS.push({cid,date:iso(d),m,what,where,att:i<0?!(cid==='sophie'&&i===-3):null})}});
 const sessOf=(cid)=>SESS.filter(x=>x.cid===cid).sort((a,b)=>a.date.localeCompare(b.date)||a.m-b.m);
-const wOn=(c,d)=>{const k=iso(d);if(k in c.cal)return c.cal[k];return (PAT[c.days]||PAT[3])[d.getDay()]||'rest'};
+const wOn=(c,d)=>{const k=iso(d);if(k in c.cal)return c.cal[k];const p=c.pat||PAT[c.days]||PAT[3],v=p[d.getDay()];return v&&WO[v]?v:'rest'};
 const lastW=c=>{const m=c.meas.filter(x=>x.weight!=null&&x.weight!=='').sort((a,b)=>a.date.localeCompare(b.date)).at(-1);return m||null};
 const wDays=c=>{const m=lastW(c);return m?ddiff(m.date,iso(T0)):(c.start&&c.start<=iso(T0)?ddiff(c.start,iso(T0)):0)};
 const WTD=7;
@@ -424,7 +469,7 @@ const pl=c=>{const l=c.w.slice(-4);return c.goal==='Fat loss'&&l.length>=4&&Math
 
 const SERV=['Online','Hybrid','Face to Face','One-off program','One-off meal plan'];
 
-let S={mode:'coach',tab:'today',sub:null,ptab:'overview',thread:null,lead:null,onb:null,edit:null,book:false,cseg:'clients',pseg:'w',lq:'',lg:'',calM:new Date(T0.getFullYear(),T0.getMonth(),1),calSel:null,sch:null,ah:true,hdraft:null,hdone:{},done:{},demo:{},
+let S={swaps:{},xnotes:{},hh:{},mode:'coach',tab:'today',sub:null,ptab:'overview',thread:null,lead:null,onb:null,edit:null,book:false,cseg:'clients',pseg:'w',lq:'',lg:'',calM:new Date(T0.getFullYear(),T0.getMonth(),1),calSel:null,sch:null,ah:true,hdraft:null,hdone:{},done:{},demo:{},
  auto:{gym:true,gymAuto:true,skip:true,nut:true,checkin:true,plat:true,pb:true,cyc:false},
  tpl:{gymAuto:['8:00pm','Hey {name}, I haven\u2019t seen a workout from you in {days} days. Is everything okay? What\u2019s getting in the way this week? Tell me and we\u2019ll make a plan that fits. Even 20 minutes counts 💜'],
   skip:['8:00pm','Hey {name}! {workout} was on your calendar today. There\u2019s still time, and even a shorter version counts 💪'],
@@ -450,6 +495,7 @@ function alerts(){const a=[];
   else if(c.missed)a.push({id:c.id+'-miss',c,col:'var(--alert)',t:`Missed workout: ${f}`,d:`${c.missed} was scheduled yesterday and not logged.`,acts:[['Send nudge','msg',c.id,`Hey ${f}! Missed you yesterday. ${c.missed} is still waiting for you, even a shorter version counts. You've got this 💪`]]});
   {const wd=wDays(c),lw=lastW(c);if(S.auto.wtA!==false&&wd>=WTD&&c.type!=='One-off program'&&c.type!=='One-off meal plan')a.push({id:c.id+'-wt'+Math.floor(wd/WTD),c,col:'var(--warn)',t:`No weight logged: ${f}`,d:lw?`Last weigh-in ${wd} days ago (${lw.weight} kg).`:'No weigh-ins logged yet.',acts:[['Send reminder','msg',c.id,fillT('wt',c)]]})}
   if(S.auto.mp!==false){const sg=mpSuggest(c);if(sg)a.push({id:c.id+'-mp-'+(sg.to||sg.kind)+'-'+(c.ci?c.ci.date:''),c,col:'var(--info)',t:sg.kind==='kcal'?`Meal plan update suggested: ${f}`:sg.kind==='adherence'?`Meal plan adherence low: ${f}`:`Meal plan review due: ${f}`,d:(sg.kind==='kcal'?`${sg.d>0?'Increase':'Decrease'} ${c.kcal} → ${sg.to} kcal (${sg.d>0?'+':''}${sg.d}). Waiting for your approval. `:'')+sg.why.join(' · ')+'.',acts:[['Review','open',c.id,'nutrition']]})}
+  FKEYS.forEach(([k,l])=>{const fx=(c.fa||{})[k];if(fx&&(c.faSeen||{})[k]!==fx.date&&ddiff(fx.date,iso(T0))<=14)a.push({id:c.id+'-fa-'+k+'-'+fx.date,c,col:'var(--info)',t:`${l} in: ${f}`,d:k==='phase'?`Rated the phase ${fx.ans.ph_rate||'–'}/10. Next focus: ${fmtAns(fx.ans.ph_next)}.`:k==='mealplan'?'Ready to build their meal plan from their answers.':'Their answers are on their profile.',acts:[['Open answers','open',c.id,'forms']]})});
   if(isF(c)&&S.auto.cyF!==false){const cs=cycStats(c);if(cs&&cs.flags.length)a.push({id:c.id+'-cyf-'+cs.flags.length,c,col:'var(--warn)',t:`Cycle note: ${f}`,d:cs.flags[0]+'. Suggest she checks in with her GP if it continues.',acts:[['Open cycle','open',c.id,'cycle']]})}
   if(c.nut>=2)a.push({id:c.id+'-nut',c,col:'var(--warn)',t:`No food logged: ${f}`,d:`Nothing logged for ${c.nut} days.`,acts:[['Send reminder','msg',c.id,`Hi ${f}, quick reminder to log today's meals. Even a rough log helps us keep your plan on track 🍽️`]]});
   if(c.due)a.push({id:c.id+'-due',c,col:'var(--warn)',t:`Check-in due: ${f}`,d:'Weekly check-in form not submitted yet.',acts:[['Send reminder','msg',c.id,`Hey ${f}, your weekly check-in is due today. Pop in your weight, measurements and photos when you can 📸`]]});
@@ -629,9 +675,9 @@ function onbView(){const o=S.onb;const ch=(k,opts)=>`<div class="wrap">${opts.ma
  <button class="btn full">Create client & send app invite</button></form>`}
 
 function profile(){const c=byId(S.sub),f=first(c.name);
- const tabs=['overview','measurements','onboarding','sessions','calendar','habits','training','nutrition',...(isF(c)?['cycle']:[]),'details'];if(S.ptab==='cycle'&&!isF(c))S.ptab='overview';let body='';
- if(S.ptab==='overview'){const avgS=c.steps.length?Math.round(c.steps.reduce((x,y)=>x+y)/c.steps.length):0,ch=c.w.length>1?+(c.w.at(-1)-c.w[0]).toFixed(1):0;
-  body=`<div class="card"><div class="row"><h2>Weight</h2>${c.w.length>1?`<span class="tag">${ch>0?'+':''}${ch} kg</span>`:''}</div>${chart('cw',c.w,W.slice(0,c.w.length),'var(--brand)','kg')}
+ const tabs=['overview','measurements','onboarding','sessions','calendar','habits','training','nutrition','forms',...(isF(c)?['cycle']:[]),'details'];if(S.ptab==='cycle'&&!isF(c))S.ptab='overview';let body='';
+ if(S.ptab==='overview'){const _bd=`<div class="card row" style="border-color:var(--brand)"><div><h2 style="margin:0">Program, macros & meal plan</h2><span class="small">${c.onb.program&&c.onb.meal?'Rebuild from their latest answers and your brief':'Build everything in one go, then approve'}</span></div><button class="btn sm" data-build="${c.id}">${c.onb.program&&c.onb.meal?'Rebuild':'Build plan'}</button></div>`;const avgS=c.steps.length?Math.round(c.steps.reduce((x,y)=>x+y)/c.steps.length):0,ch=c.w.length>1?+(c.w.at(-1)-c.w[0]).toFixed(1):0;
+  body=_bd+`<div class="card"><div class="row"><h2>Weight</h2>${c.w.length>1?`<span class="tag">${ch>0?'+':''}${ch} kg</span>`:''}</div>${chart('cw',c.w,W.slice(0,c.w.length),'var(--brand)','kg')}
   ${pl(c)?'<p class="small" style="color:var(--alert);font-weight:700">Plateau detected: last 4 check-ins within 0.3 kg.</p>':''}</div>
   <div class="card"><div class="row"><h2>Daily steps</h2><span class="tag">Apple Watch · sample</span></div>${c.steps.length?chart('cs',c.steps,['M','T','W','T','F','S','S'],'var(--fol)',''):'<p class="muted">No steps synced yet.</p>'}
   <div class="grid2" style="margin-top:10px"><div class="stat"><span>Avg steps</span><b>${avgS?avgS.toLocaleString():'–'}</b></div><div class="stat"><span>Avg water</span><b>${c.water?c.water+' L':'–'}</b></div>
@@ -667,10 +713,12 @@ function profile(){const c=byId(S.sub),f=first(c.name);
   ${past.length?`<div class="card"><div class="row"><h2>Past sessions</h2>${isLive?`<span class="tag">${past.length} in the last 2 weeks</span>`:`<span class="tag">${att}/${past.length} attended</span>`}</div>${past.slice(0,6).map(row).join('')}</div>`:''}`}
  if(S.ptab==='habits'){const hd=S.hdraft;
   body=`<div class="card"><h2>Habits</h2><p class="muted" style="margin:0">Shown on ${esc(f)}'s Today screen on the days you choose. Adherence is the last 4 weeks.</p>
-  ${c.habits.length?c.habits.map(h=>`<div class="ex"><div class="row"><div><b>${esc(h.name)}</b><br><span class="small">${daysTxt(h.days)} · from ${dshort(parse(h.start))}</span></div><button class="btn x" data-hrm="${h.id}" aria-label="Remove ${esc(h.name)}">×</button></div>
-  ${h.adh!=null?`<div class="row" style="margin-top:6px"><div class="meter" style="flex:1;margin:0"><i style="width:${h.adh}%;background:${h.adh>=70?'var(--ok)':h.adh>=50?'var(--fol)':'var(--alert)'}"></i></div><b style="font-size:14px;width:40px;text-align:right">${h.adh}%</b></div>`:'<span class="small">New: no data yet</span>'}</div>`).join(''):'<p class="muted">No habits yet.</p>'}</div>
+  ${c.habits.length?c.habits.map(h=>{const hh=c.id===ME?S.hh:(c._logs&&c._logs.hh)||{},st=hStreak(c,h,hh),ad=hAdh(c,h,hh);if(ad!=null)h.adh=ad;return `<div class="ex"><div class="row"><div><b>${hName(h)}</b><br><span class="small">${daysTxt(h.days)} · from ${dshort(parse(h.start))}${st?` · <span class="streak${st>=7?' hot':''}">🔥 ${st} day streak</span>`:''}</span></div><button class="btn x" data-hrm="${h.id}" aria-label="Remove ${esc(h.name)}">×</button></div>
+  ${h.adh!=null?`<div class="row" style="margin-top:6px"><div class="meter" style="flex:1;margin:0"><i style="width:${h.adh}%;background:${h.adh>=70?'var(--ok)':h.adh>=50?'var(--fol)':'var(--alert)'}"></i></div><b style="font-size:14px;width:40px;text-align:right">${h.adh}%</b></div>`:'<span class="small">New: no data yet</span>'}</div>`}).join(''):'<p class="muted">No habits yet.</p>'}</div>
   <div class="card"><h2>Add a habit</h2>
-  <label for="hn">Habit</label><input id="hn" data-hn value="${esc(hd.name)}" placeholder="e.g. Drink 2.5 L of water">
+  <label for="hn">Habit</label><input id="hn" data-hn value="${esc(hd.name)}" placeholder="e.g. Drink 2 L of water">
+  <label>Emoji</label><div class="wrap">${HEMO.map(e=>`<button class="chip" data-hemo="${e}" aria-pressed="${hd.emoji===e}" aria-label="Use ${e}" style="font-size:20px;min-width:44px">${e}</button>`).join('')}</div>
+  <p class="small" style="margin:10px 0 0"><b>Quick add</b></p>
   <div class="wrap" style="margin-top:8px">${HPRE.filter(p=>!c.habits.some(h=>h.name===p)).map(p=>`<button class="chip" data-hpre="${esc(p)}" aria-pressed="${hd.name===p}">${esc(p)}</button>`).join('')}</div>
   <label>Which days?</label><div class="wrap">${[['Every day',ALL],['Weekdays',WKD],['Weekends',[0,6]]].map(([l,a])=>`<button class="chip" data-hq="${a.join()}" aria-pressed="${hd.days.slice().sort().join()===a.slice().sort().join()}">${l}</button>`).join('')}</div>
   <div class="grid7">${[1,2,3,4,5,6,0].map(x=>`<button class="chip" data-hday="${x}" aria-pressed="${hd.days.includes(x)}">${DN[x][0]}</button>`).join('')}</div>
@@ -691,13 +739,17 @@ function profile(){const c=byId(S.sub),f=first(c.name);
   <div class="macros">${[['Protein',t.p],['Carbs',t.c],['Fat',t.f]].map(([l,v])=>`<div class="stat"><span>${l}</span><b>${r0(v)} g</b></div>`).join('')}</div>
   ${c.kcal?`<p class="small" style="margin:8px 0 0">${Math.abs(diff)<=50?'Matches':'Is '+Math.abs(diff)+' kcal '+(diff>0?'over':'under')} the ${c.kcal} kcal target.</p>`:''}
   ${c.plan.map(([mn,items],i)=>`<h3 class="sec">${esc(mn)} <span class="small" style="font-family:'DM Sans'">· ${r0(sumM(items).kcal)} kcal</span></h3>
-   ${items.map(([id,g],j)=>`<div class="fitem"><div><b>${esc(FOODS[id][0])}</b><br><span class="small">${r0(fm(id,g).kcal)} kcal · ${r0(fm(id,g).p)} g protein</span></div><div class="gin"><input type="number" inputmode="numeric" min="0" step="5" value="${g}" data-pg="${i}|${j}" aria-label="${esc(FOODS[id][0])} grams"><span>g</span></div><button class="btn x" data-prm="${i}|${j}" aria-label="Remove">×</button></div>`).join('')}
+   ${items.map(([id,g],j)=>`<div class="fitem"><div><b>${fthumb(id,30)}${esc(FOODS[id][0])}</b><br><span class="small">${r0(fm(id,g).kcal)} kcal · ${r0(fm(id,g).p)} g protein</span></div><div class="gin"><input type="number" inputmode="numeric" min="0" step="5" value="${g}" data-pg="${i}|${j}" aria-label="${esc(FOODS[id][0])} grams"><span>g</span></div><button class="btn x" data-prm="${i}|${j}" aria-label="Remove">×</button></div>`).join('')}
    ${S.paddTo===i?`<div class="addbox"><input data-pq placeholder="Search foods" aria-label="Search foods" autocomplete="off"><div class="lib" id="pres">${foodRes('','ppick')}</div></div>`:`<button class="btn sm ghost" data-padd="${i}" style="margin-top:6px">+ Add food</button>`}`).join('')}
   <button class="btn full" data-psave>Save and notify ${esc(f)}</button></div>
   ${lg?`<div class="card"><div class="row"><h2>Today's food log</h2><span class="tag">${lg.filter(x=>x.ok).length}/${lg.length} foods</span></div><p class="muted" style="margin:0">${r0(sumM(lg.filter(x=>x.ok).map(x=>[x.f,x.g])).kcal)} kcal logged so far${lg.some(x=>x.extra)?' · includes extra foods':''}${lg.some(x=>x.sw)?' · made swaps':''}.</p></div>`:''}
   <div class="card"><h2>Calorie target</h2><label for="kcal">Daily target (kcal)</label><input id="kcal" type="number" step="50" value="${c.kcal}">
   ${pl(c)?`<p class="small">Weight has stalled for 4 weeks. A common next step is 100–200 kcal less per day, or 2,000 more daily steps.</p>`:''}
   <button class="btn full" data-kcal="${c.id}">Save and notify ${esc(f)}</button></div>`}
+ if(S.ptab==='forms'){c.faSeen=c.faSeen||{};const fa=c.fa||{};
+  body=`<div class="card"><h2>Forms</h2><p class="muted" style="margin:0">Welcome shows in ${esc(f)}\u2019s app until it\u2019s filled in. End of phase shows by itself in the last week of a phase. Send any form again whenever you need fresh answers.</p></div>`+FKEYS.map(([k,l])=>{const a=fa[k],due=formsDue(c).includes(k);if(a)c.faSeen[k]=a.date;
+   return `<div class="card"><div class="row"><h2>${l}</h2><span class="tag ${a?'okl':due?'warn':''}">${a?'Answered':due?'Waiting for '+esc(f):'Not sent'}</span></div>${a?`<details${S.fOpen===k?' open':''}><summary class="small" style="cursor:pointer;font-weight:700;color:var(--brand)">See answers</summary>${ansHTML(k,a)}</details>`:''}
+   <div class="grid2" style="margin-top:8px"><button class="btn full ${a?'ghost':''}" data-fsend="${c.id}|${k}">${a?'Send again':due?'Remind them':'Send to '+esc(f)}</button>${k==='mealplan'&&a?`<button class="btn full" data-build="${c.id}">Build plan from answers</button>`:''}</div></div>`}).join('')}
  if(S.ptab==='cycle'){const cs=cycStats(c),cl=c.cyl||{};
   if(!cs&&!(cl.periods||[]).length&&!HORM.includes(cl.contra))body=`<div class="card"><h2>Cycle</h2><p class="muted">${esc(f)} hasn\u2019t set up cycle tracking yet. She\u2019ll be asked the first time she opens <b>My cycle</b> in the app.</p></div>`;
   else if(cs&&cs.horm||(!cs&&HORM.includes(cl.contra)))body=`<div class="card"><h2>Cycle</h2><p class="muted" style="margin:0">Uses hormonal contraception (${esc(cl.contra)}), so there are no natural cycle phases to predict. She can still log bleeding and symptoms.</p></div>${cySym(c)}`;
@@ -756,7 +808,7 @@ function schForm(c){const o=S.sch,end=addD(parse(o.start),o.weeks*7-1);o.name=o.
 
 /* ---------- coach: programs ---------- */
 function cForms(seg){const fk=S.fkey;
- const chips=`<div class="tabs">${[['checkin','Check-in form'],['welcome','Welcome questionnaire'],['onb','Onboarding checklist']].map(([k,l])=>`<button data-fkey="${k}" aria-pressed="${fk===k}">${l}</button>`).join('')}</div>`;
+ const chips=`<div class="tabs">${[['checkin','Check-in form'],['welcome','Welcome questionnaire'],['mealplan','Meal plan form'],['phase','End of phase'],['onb','Onboarding checklist']].map(([k,l])=>`<button data-fkey="${k}" aria-pressed="${fk===k}">${l}</button>`).join('')}</div>`;
  if(fk==='onb')return `<div class="hello"><h1>Forms</h1><p>Edit what clients fill in and your onboarding steps</p></div>${seg}${chips}
   <div class="card"><h2>Onboarding checklist</h2><p class="muted" style="margin:0">These steps show on every new client\u2019s Onboarding tab. Rename, reorder, add or remove them.</p>
   ${ONB.map(([k,l,h],i)=>`<div class="qcard"><div class="row"><span class="tag">${i+1}${AUTO_ONB.includes(k)?' · ticks itself':''}</span><span class="wrap" style="flex:none"><button class="btn x" data-omv="${i}|-1" aria-label="Move up">↑</button><button class="btn x" data-omv="${i}|1" aria-label="Move down">↓</button><button class="btn x" data-orm="${i}" aria-label="Remove">×</button></span></div>
@@ -764,7 +816,7 @@ function cForms(seg){const fk=S.fkey;
   <button class="btn full ghost" data-oadd>+ Add a step</button></div>`;
  const def=S.forms[fk];
  return `<div class="hello"><h1>Forms</h1><p>Edit what clients fill in and your onboarding steps</p></div>${seg}${chips}
- <div class="card"><h2>${fk==='checkin'?'Check-in form':'Welcome questionnaire'}</h2><p class="muted" style="margin:0">${fk==='checkin'?'Clients fill this in every Thursday. Changes show in their app straight away.':'New clients fill this in when they first open the app. Their answers save to their profile.'}</p>
+ <div class="card"><h2>${({checkin:'Check-in form',welcome:'Welcome questionnaire',mealplan:'Meal plan questionnaire',phase:'End of phase feedback'})[fk]}</h2><p class="muted" style="margin:0">${({checkin:'Clients fill this in every Thursday. Changes show in their app straight away.',welcome:'New clients fill this in when they first open the app. Their answers save to their profile.',mealplan:'Send it from a client\u2019s Forms tab. Their answers fill in the plan builder for you.',phase:'Shows in a client\u2019s app automatically in the last week of their phase. Answers appear on their Forms tab.'})[fk]}</p>
  <label for="ftt">Title</label><input id="ftt" data-ft="${fk}|title" value="${esc(def.title)}"><label for="fti">Intro</label><textarea id="fti" rows="2" data-ft="${fk}|intro">${esc(def.intro)}</textarea></div>
  <div class="row" style="margin-top:14px"><h2 style="margin:0">Questions (${def.q.length})</h2><button class="btn sm ${S.fprev?'':'ghost'}" data-fprev>${S.fprev?'Back to editing':'Preview'}</button></div>
  ${S.fprev?`<div class="card"><h2>${esc(def.title)}</h2><p class="small" style="margin:0 0 6px">${esc(def.intro)}</p>${formFields(def,'preview',byId(ME))}<button class="btn full" disabled>Submit</button><p class="small" style="margin:8px 0 0">This is what clients see.</p></div>`:
@@ -872,13 +924,14 @@ function cyStrip(cs){let o='';for(let i=0;i<28;i++){const d=addD(T0,i),k=iso(d),
 function uToday(){const c=byId(ME),wid=wOn(c,T0),w=WO[wid],mon=addD(T0,-((T0.getDay()+6)%7));
  return `<div class="hello row"><div><h1>Hey ${esc(first(c.name))} 👋</h1><p>${dstr(T0)}</p></div><button class="avbtn" data-avedit aria-label="Change profile picture">${avHTML(c,60)}<span class="avcam">Edit</span></button></div>
  ${(()=>{const t=sumM(c.plan.flatMap(m=>m[1])),e=sumM(S.flog.flat().filter(x=>x.ok).map(x=>[x.f,x.g])),sh=c.habits.find(h=>h.goal&&h.goal.type==='steps'),items=[
-  ['Hit your nutrition goal',`${r0(e.kcal)} / ${r0(t.kcal)} kcal`,e.kcal/t.kcal,e.kcal>=t.kcal*0.95,'food'],['Drink your water',`${S.water.toFixed(2)} / 2.5 L`,S.water/2.5,S.water>=2.5,'today'],
+  ['Hit your nutrition goal',`${r0(e.kcal)} / ${r0(t.kcal)} kcal`,e.kcal/t.kcal,e.kcal>=t.kcal*0.95,'food'],['Drink your water',`${S.water.toFixed(2)} / ${WG(c)} L`,S.water/WG(c),S.water>=WG(c),'today'],
   ...(w?[[w.name,S.sum&&S.sum.wid===wid?'Completed':'Your scheduled workout',S.sum&&S.sum.wid===wid?1:0,!!(S.sum&&S.sum.wid===wid),'workout']]:[]),
   ...(sh?[['Hit 10,000 steps',`${S.steps.toLocaleString()} steps`,S.steps/10000,S.steps>=10000,'today']]:[]),
   ...(wDays(c)>=WTD||!lastW(c)?[['Log your weight',lastW(c)?wDays(c)+' days since your last weigh-in':'No weigh-ins yet',0,false,'wq']]:[]),
   ...(T0.getDay()===4?[['Thursday check-in form',c.ciDone?'Sent':'Due today',c.ciDone?1:0,!!c.ciDone,'ciform']]:[])];
   return `<div class="card"><div class="row"><h2>Things to do today</h2><span class="tag">${items.filter(x=>x[3]).length}/${items.length}</span></div>${items.map(([l,sub,p,dn,tab])=>`<button class="todo" ${tab==='ciform'?'data-ciform':tab==='wq'?'data-wq':`data-tab="${tab}"`}><span class="ring${dn?' done':''}">${dn?'✓':''}</span><span><b>${esc(l)}</b><br><span class="small">${sub}</span>${!dn&&p>0?`<span class="meter" style="margin-top:4px"><i style="width:${Math.min(100,p*100)}%"></i></span>`:''}</span></button>`).join('')}</div>`})()}
  ${S.avedit?avEditor(c):''}
+ ${formCard(c)}${foodNudge(c)}
  <div class="card" style="background:linear-gradient(135deg,#4b1d8f,#22093f);color:#fff;border:0">
  <span class="small" style="color:#e6dcff">Today's workout</span><h1 style="color:#fff">${w?esc(w.name):'Rest day'}</h1><p style="margin:4px 0 0;color:#e6dcff">${w?w.ex.length+' exercises':'Recover well. A walk counts towards your steps.'}${(()=>{const n=sessOf(ME).find(x=>x.date>=iso(T0));return n?`<br><b style="color:#fff">Next PT session with Lex: ${n.date===iso(T0)?'today':dshort(parse(n.date))}, ${tfmt(n.m)}</b>`:''})()}</p>
  ${w?(S.sum&&S.sum.wid===wid?'<p style="font-weight:700">✓ Completed. Great work!</p>':'<button class="btn full" data-tab="workout" style="background:#fff;color:#22093f">Start workout</button>'):''}
@@ -889,14 +942,14 @@ function uToday(){const c=byId(ME),wid=wOn(c,T0),w=WO[wid],mon=addD(T0,-((T0.get
  ${T0.getDay()===4&&!c.ciDone?`<div class="card" style="border-color:var(--brand)"><div class="row"><div><h2 style="margin:0">Check-in day</h2><span class="small">Every Thursday · Lex sends feedback on Friday</span></div><button class="btn sm" data-ciform>Start</button></div></div>`:c.ciDone?`<div class="card"><b>✓ Check-in sent.</b> <span class="muted">Lex will send your feedback on Friday.</span></div>`:`<div class="card row"><span class="muted">Next check-in: Thursday ${dshort(addD(T0,(4-T0.getDay()+7)%7||7))}</span></div>`}
  ${wCard(c)}${isF(c)?cyToday(c):''}
  <div class="grid2" style="margin-top:14px">
- <div class="card" style="margin:0"><div class="small">Water</div><h2 style="margin:0">${S.water.toFixed(2)} / 2.5 L</h2><div class="meter"><i style="width:${Math.min(100,S.water/2.5*100)}%"></i></div><button class="btn sm full" data-water style="min-height:40px">+ 250 ml</button></div>
+ <div class="card" style="margin:0"><div class="small">Water</div><h2 style="margin:0">${S.water.toFixed(2)} / ${WG(c)} L</h2><div class="meter"><i style="width:${Math.min(100,S.water/WG(c)*100)}%"></i></div><button class="btn sm full" data-water style="min-height:40px">+ 250 ml</button></div>
  <div class="card" style="margin:0"><div class="small">Steps</div><h2 style="margin:0">${S.steps.toLocaleString()}</h2><div class="meter"><i style="width:${Math.min(100,S.steps/100)}%"></i></div><p class="small" style="margin:10px 0 0">${window.REAL?'Apple Health sync is coming soon':'Synced from Apple Health (sample)'}</p></div></div>
  ${(()=>{const t=sumM(c.plan.flatMap(m=>m[1])),e=sumM(S.flog.flat().filter(x=>x.ok).map(x=>[x.f,x.g])),done=S.flog.filter(m=>m.length&&m.every(x=>x.ok)).length;return `<div class="card"><div class="row"><h2>Today's food</h2><span class="tag">${done}/${S.flog.filter(m=>m.length).length} meals logged</span></div>
  <h2 style="margin:0">${r0(e.kcal)} <span class="small" style="font-family:'DM Sans'">/ ${r0(t.kcal)} kcal · ${r0(e.p)} g protein</span></h2><div class="meter"><i style="width:${Math.min(100,e.kcal/t.kcal*100)}%"></i></div>
  <button class="btn full" data-tab="food">Open food log</button></div>`})()}
- ${(()=>{const hs=habOn(c,T0),isDone=h=>h.goal?(h.goal.type==='steps'?S.steps>=h.goal.goal:S.water>=h.goal.goal):!!S.hdone[h.id];return `<div class="card"><div class="row"><h2>Today's habits</h2><span class="tag">${hs.filter(isDone).length}/${hs.length} done</span></div>
- ${hs.map(h=>{const dn=isDone(h),g=h.goal,cur=g?(g.type==='steps'?S.steps:S.water):0;return `<div class="habit${dn?' done':''}"><div><b>${esc(h.name)}</b><br><span class="small">${h.streak+(dn?1:0)?`${h.streak+(dn?1:0)} day streak · `:''}${g?(g.type==='steps'?`${cur.toLocaleString()} / ${g.goal.toLocaleString()} steps · from Apple Watch`:`${cur.toFixed(2)} / ${g.goal} L · tap + 250 ml above`):daysTxt(h.days)}</span>${g?`<div class="meter"><i style="width:${Math.min(100,cur/g.goal*100)}%;background:${dn?'var(--ok)':'var(--brand)'}"></i></div>`:''}</div>
- ${g?`<span class="tick" aria-pressed="${dn}" role="img" aria-label="${dn?'Done':'Not done yet'}" style="display:grid;place-items:center">${dn?'✓':''}</span>`:`<button class="tick" data-hdone2="${h.id}" aria-pressed="${dn}" aria-label="Tick off ${esc(h.name)}">✓</button>`}</div>`}).join('')||'<p class="muted">No habits today.</p>'}</div>`})()}`}
+ ${(()=>{habitSync(c);const hs=habOn(c,T0),isDone=h=>hDone(c,h);return `<div class="card"><div class="row"><h2>Today's habits</h2><span class="tag ${hs.length&&hs.every(isDone)?'okl':''}">${hs.filter(isDone).length}/${hs.length} done${hs.length&&hs.every(isDone)?' 🎉':''}</span></div>
+ ${hs.map(h=>{const dn=isDone(h),g=h.goal,cur=g?(g.type==='steps'?S.steps:S.water):0,st=hStreak(c,h,S.hh);return `<div class="habit${dn?' done':''}"><div><b>${hName(h)}</b><br><span class="small">${st?`<span class="streak${st>=7?' hot':''}">🔥 ${st} day streak</span> · `:''}${g?(g.type==='steps'?`${cur.toLocaleString()} / ${g.goal.toLocaleString()} steps`:`${cur.toFixed(2)} / ${g.goal} L · tap + 250 ml above`):(/Log all my meals/.test(h.name)?'Ticks itself when every meal is logged':daysTxt(h.days))}</span>${g?`<div class="meter"><i style="width:${Math.min(100,cur/g.goal*100)}%;background:${dn?'var(--ok)':'var(--brand)'}"></i></div>`:''}</div>
+ ${g||/Log all my meals/.test(h.name)?`<span class="tick" aria-pressed="${dn}" role="img" aria-label="${dn?'Done':'Not done yet'}" style="display:grid;place-items:center">${dn?'✓':''}</span>`:`<button class="tick" data-hdone2="${h.id}" aria-pressed="${dn}" aria-label="Tick off ${esc(h.name)}">${dn?'✓':''}</button>`}</div>`}).join('')||'<p class="muted">No habits today.</p>'}</div>`})()}`}
 
 function uWorkout(){const wid=wOn(byId(ME),T0),w=WO[wid];
  if(!w)return `<div class="hello"><h1>Rest day</h1><p>No workout scheduled today. Lex can change your calendar any time.</p></div>`;
@@ -907,13 +960,15 @@ function uWorkout(){const wid=wOn(byId(ME),T0),w=WO[wid];
  <div class="scale" style="margin-top:8px">${[1,2,3,4,5,6,7,8,9,10].map(v=>`<button data-rpe="${v}" aria-pressed="${S.rpe===v}">${v}</button>`).join('')}</div>
  <label for="wnote">Comment for Lex</label><textarea id="wnote" rows="2" placeholder="e.g. squats felt strong, left knee a bit tight on lunges"></textarea>
  <button class="btn full" data-finish>Save workout</button></div>`}`}
- if(!S.log||S.logW!==wid){S.logW=wid;S.log=w.ex.map(e=>Array.from({length:e.sets},()=>({kg:e.kg,r:e.reps,ok:false})))}
+ if(!S.log||S.logW!==wid){S.logW=wid;S.swaps={};S.xnotes={};S.swapOpen=null;S.log=w.ex.map(e=>Array.from({length:e.sets},()=>({kg:e.kg,r:e.reps,ok:false})))}
  return `<div class="hello"><h1>${esc(w.name)}</h1><p>Last session's weights are filled in. Tap ▶ to watch Lex's demo.</p></div>
- <div class="card">${w.ex.map((e,i)=>`<div class="ex"><div class="row"><b>${esc(e.n)}</b><button class="btn sm ghost" data-demo="${i}" aria-expanded="${!!S.demo[i]}">▶ Demo</button></div>
- <span class="small">${e.sets} × ${e.reps} · rest ${e.rest}s${e.best?' · best '+e.best[0]+' kg × '+e.best[1]:''}</span>
+ <div class="card">${w.ex.map((e0,i)=>{const sw=S.swaps[i],e=sw?{n:sw,sets:e0.sets,reps:e0.reps,rest:e0.rest,cue:'',best:(byId(ME).lifts||{})[sw]?.best||null}:e0;return `<div class="ex"><div class="row"><b>${esc(e.n)}</b><span class="wrap" style="flex:none;gap:6px"><button class="btn sm ghost" data-swapx="${i}" aria-expanded="${S.swapOpen===i}">⇄ Swap</button><button class="btn sm ghost" data-demo="${i}" aria-expanded="${!!S.demo[i]}">▶ Demo</button></span></div>
+ <span class="small">${e.sets} × ${e.reps} · rest ${e.rest}s${e.best?' · best '+e.best[0]+' kg × '+e.best[1]:''}${sw?` · <span class="tag warn">swapped from ${esc(e0.n)}</span>`:''}</span>
+ ${S.swapOpen===i?`<div class="addbox" style="margin:8px 0 0"><b>Swap ${esc(e0.n)} for…</b><p class="small" style="margin:2px 0 0">Machine taken or something doesn\u2019t feel right? Pick a similar exercise. Lex will see the swap.</p><div class="swapl">${swapOpts(e0.n).map(n=>`<button data-swpick="${i}|${esc(n)}">${esc(n)} <span class="small">· ${esc((libOf(n)||[])[1]||'')}</span></button>`).join('')}${sw?`<button data-swpick="${i}|">↩ Back to ${esc(e0.n)}</button>`:''}</div></div>`:''}
  ${S.demo[i]?`<div class="media">${vidOf(e)?media(e,true):`<div class="ph">${PLAY}Lex's demo video shows here<br><span style="opacity:.75">Upload one in Programs on the coach side</span></div>`}</div><p class="small" style="margin:6px 0 0"><b>Cues:</b> ${esc(e.cue)||'–'}</p>`:''}
  <div class="sets"><span class="h">Set</span><span class="h">kg</span><span class="h">Reps</span><span></span>
- ${S.log[i].map((s,j)=>`<span>${j+1}</span><input type="number" inputmode="decimal" step="0.5" value="${s.kg}" data-set="${i}|${j}|kg" aria-label="${esc(e.n)} set ${j+1} kg"><input type="number" inputmode="numeric" value="${s.r}" data-set="${i}|${j}|r" aria-label="${esc(e.n)} set ${j+1} reps"><button class="tick" data-ok="${i}|${j}" aria-pressed="${s.ok}" aria-label="Set done">✓</button>`).join('')}</div></div>`).join('')}
+ ${S.log[i].map((s,j)=>`<span>${j+1}</span><input type="number" inputmode="decimal" step="0.5" value="${s.kg}" data-set="${i}|${j}|kg" aria-label="${esc(e.n)} set ${j+1} kg"><input type="number" inputmode="numeric" value="${s.r}" data-set="${i}|${j}|r" aria-label="${esc(e.n)} set ${j+1} reps"><button class="tick" data-ok="${i}|${j}" aria-pressed="${s.ok}" aria-label="Set done">✓</button>`).join('')}</div>
+ <textarea class="xnote" rows="1" data-xnote="${i}" placeholder="Add a note for Lex (how it felt, form, pain…)" aria-label="Note for ${esc(e.n)}">${esc(S.xnotes[i]||'')}</textarea></div>`}).join('')}
  <button class="btn full" data-done>Finish workout</button></div>`}
 
 function foodRes(q,attr){q=q.trim().toLowerCase();const all=Object.entries(FOODS);
@@ -953,7 +1008,7 @@ function uFood(){const c=byId(ME),t=sumM(c.plan.flatMap(m=>m[1])),e=sumM(S.flog.
  <div class="tipbar"><b>Weigh food after cooking.</b> Every weight here is cooked (oats are dry), so nothing needs converting. Packaged foods: log by serving, like 1 tub or 1 scoop.</div>
  ${pd?`<div class="card row"><div><b>Your meal plan from Lex</b><br><span class="small">${esc(pd.name)}</span></div>${pd.type.startsWith('image')?'<button class="btn sm ghost" data-viewdoc>View</button>':`<a class="btn sm ghost" href="${pd.url}" target="_blank" rel="noopener">Open</a>`}</div>${S.viewdoc&&pd.type.startsWith('image')?`<img src="${pd.url}" alt="Meal plan" style="width:100%;border-radius:12px;margin-top:8px">`:''}`:''}
  ${c.plan.map(([mn],i)=>{const items=S.flog[i]||[],all=items.length&&items.every(x=>x.ok),mk=sumM(items.filter(x=>x.ok).map(x=>[x.f,x.g]));return `<div class="card"><div class="row"><div><h2 style="margin:0">${esc(mn)}</h2><span class="small">${r0(mk.kcal)} kcal logged</span></div><button class="btn sm ${all?'':'ghost'}" data-fmeal="${i}">${all?'✓ Logged':'Log as planned'}</button></div>
-  ${items.map((x,j)=>`<div class="fitem fi2"><div><b>${esc(fname(x.f))}</b>${BR[x.f]?`<br><span class="small">${esc(BR[x.f])}</span>`:''}${x.sw?' <span class="tag">swap</span>':''}${x.extra?' <span class="tag">extra</span>':''}<br><span class="small">${r0(fm(x.f,x.g).kcal)} kcal · ${r0(fm(x.f,x.g).p)} g protein · ${x.extra?`<button class="linkb" data-frm="${i}|${j}">remove</button>`:`<button class="linkb" data-fswap="${i}|${j}">swap</button>`}</span></div>
+  ${items.map((x,j)=>`<div class="fitem fi2"><div><b>${fthumb(x.f,30)}${esc(fname(x.f))}</b>${BR[x.f]?`<br><span class="small">${esc(BR[x.f])}</span>`:''}${x.sw?' <span class="tag">swap</span>':''}${x.extra?' <span class="tag">extra</span>':''}<br><span class="small">${r0(fm(x.f,x.g).kcal)} kcal · ${r0(fm(x.f,x.g).p)} g protein · ${x.extra?`<button class="linkb" data-frm="${i}|${j}">remove</button>`:`<button class="linkb" data-fswap="${i}|${j}">swap</button>`}</span></div>
    <div class="qty"><input type="number" inputmode="decimal" min="0" step="${x.u>=0?0.5:5}" value="${x.u>=0?x.q:x.g}" data-fqty="${i}|${j}" aria-label="${esc(fname(x.f))} amount"><select data-fu="${i}|${j}" aria-label="Unit"><option value="-1">g</option>${(SV[x.f]||[]).map((sv,k)=>`<option value="${k}" ${x.u===k?'selected':''}>${esc(sv[0])}</option>`).join('')}</select>${x.u>=0?`<span class="small">= ${r0(x.g)} g</span>`:''}</div><button class="tick" data-fok="${i}|${j}" aria-pressed="${x.ok}" aria-label="Logged">✓</button></div>
    ${S.swap===i+'|'+j?`<div class="addbox"><p class="small" style="margin:0 0 6px">Swap for something similar. Amounts are matched to give you the same ${({Protein:'protein',Carbs:'carbs',Fat:'fat'})[FOODS[x.f][1]]||'calories'}:</p><div class="wrap">${Object.entries(FOODS).filter(([id,y])=>y[1]===FOODS[x.f][1]&&id!==x.f).map(([id,y])=>`<button class="chip" data-fsw="${i}|${j}|${id}">${esc(y[0].split(' (')[0])} ${swapG(x.f,x.g,id)} g</button>`).join('')}</div></div>`:''}`).join('')}
   ${S.cform===i?customForm(i):S.addTo===i?`<div class="addbox"><input data-fq placeholder="Search foods or brands" aria-label="Search foods" autocomplete="off"><div class="lib" id="fres">${foodRes('','fpick')}</div></div>`:`<button class="btn sm ghost" data-fadd="${i}" style="margin-top:8px">+ Add something else</button>`}</div>`}).join('')}`}
@@ -980,22 +1035,23 @@ function uProgress(){const c=byId(ME),k=S.umkey||'weight';
 const view=$('#view');
 function navItems(){return S.mode==='coach'?[['today','Today','home',alerts().length],['clients','Clients','users'],['programs','Programs','list'],['chat','Messages','chat'],['chal','Challenge','trophy']]
  :[['today','Today','home'],['workout','Workout','dumb'],['food','Food','food'],['progress','Progress','chart'],['chat','Chat','chat'],...(S.chals.some(x=>x.members.includes(ME))?[['chal','Challenge','trophy']]:[])]}
-const sub=()=>S.thread||S.sub||S.lead||S.onb||S.edit||S.book;
+const sub=()=>S.thread||S.sub||S.lead||S.onb||S.edit||S.book||S.build;
 function render(){for(const k in charts)delete charts[k];document.body.className=S.mode;
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));
  let h;
  if(S.mode!=='coach'&&S.tab==='chal'&&!S.chals.some(x=>x.members.includes(ME)))S.tab='today';
- if(S.mode==='coach')h=S.thread?thread(S.thread,false):S.onb?onbView():S.edit?editView():S.book?bookForm():S.sub?profile():S.lead?leadView():{today:cToday,clients:cClients,programs:cPrograms,chat:cChat,chal:cChal}[S.tab]();
+ if(S.mode==='coach')h=S.thread?thread(S.thread,false):S.build?builderView():S.onb?onbView():S.edit?editView():S.book?bookForm():S.sub?profile():S.lead?leadView():{today:cToday,clients:cClients,programs:cPrograms,chat:cChat,chal:cChal}[S.tab]();
  else if(S.ciView)h=ciPage();
+ else if(S.fView)h=fPage();
  else if(S.cyView&&isF(byId(ME)))h=cyPage();
  else h={today:uToday,workout:uWorkout,food:uFood,progress:uProgress,chat:()=>thread(ME,true),chal:()=>board(ME)}[S.tab]();
  view.innerHTML=h;
  $('#nav').innerHTML=navItems().map(([k,l,ic,b])=>`<button data-tab="${k}" aria-current="${S.tab===k&&!(S.mode==='coach'&&sub())?'page':'false'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[ic]}</svg>${l}${b?`<span class="badge">${b}</span>`:''}</button>`).join('');
  drawCharts();const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight;if(typeof scheduleSave==='function')scheduleSave()}
-const CLR={sub:null,thread:null,lead:null,onb:null,edit:null,book:false};
+const CLR={sub:null,thread:null,lead:null,onb:null,edit:null,book:false,build:null};
 const go=o=>{Object.assign(S,o);render();scrollTo(0,0)};
 function send(id,text,fromCoach){(S.msgs[id]=S.msgs[id]||[]).push([fromCoach?'me':'them',text,tnow()]);if(window.REAL)REAL.msg(id,fromCoach?'coach':'client',text)}
-function back(){if(S.thread&&S.sub)return go({thread:null});if(S.edit&&S.sub)return go({edit:null});if(S.onb&&S.lead)return go({onb:null});if(S.book)return go({book:false});go({...CLR})}
+function back(){if(S.build)return go({build:null});if(S.thread&&S.sub)return go({thread:null});if(S.edit&&S.sub)return go({edit:null});if(S.onb&&S.lead)return go({onb:null});if(S.book)return go({book:false});go({...CLR})}
 function startOnb(l){S.onb={from:l&&l.id?l.id:null,name:l?l.name:'',email:l?l.email:'',phone:l?l.phone:'',type:l&&l.want?l.want:'Hybrid',start:iso(addD(T0,(8-T0.getDay())%7||7)),goal:'Fat loss',gnote:l?l.goal:'',weight:'',height:'',kcal:'',days:3,sex:'Female',cyc:'Yes',screen:false,terms:false,pay:false,measure:false};render();scrollTo(0,0)}
 function saveLeadFields(){const l=S.leads.find(x=>x.id===S.lead);document.querySelectorAll('[data-lf]').forEach(i=>l[i.dataset.lf]=i.value)}
 
@@ -1037,12 +1093,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.sw){S.sch.weeks=+d.sw;return render()}
  if('schapply' in d){const c=byId(S.sub);c.onb.program=true;const o=S.sch,st=parse(o.start);c.phase={name:o.name||'New phase',start:o.start,end:iso(addD(st,o.weeks*7-1))};for(let i=0;i<o.weeks*7;i++){const dd=addD(st,i);c.cal[iso(dd)]=o.pat[dd.getDay()]||'rest'}
   send(c.id,`Your new ${o.weeks}-week program starts ${dshort(st)}! Check your calendar in the app 💪`,true);S.calM=new Date(st.getFullYear(),st.getMonth(),1);S.sch=null;if(c.id===ME)S.log=null;toast(`${o.weeks} weeks added to the calendar`);return render()}
- if(d.hpre){S.hdraft.name=d.hpre;return render()}
+ if(d.hpre){S.hdraft.name=d.hpre;S.hdraft.emoji=null;if(HSUN.some(x=>d.hpre.includes(x)))S.hdraft.days=[0];return render()}
+ if(d.hemo){S.hdraft.emoji=S.hdraft.emoji===d.hemo?null:d.hemo;return render()}
  if(d.hq){S.hdraft.days=d.hq.split(',').map(Number);return render()}
  if(d.hday){const x=+d.hday,a=S.hdraft.days;S.hdraft.days=a.includes(x)?a.filter(y=>y!==x):[...a,x];return render()}
  if('hadd' in d){const c=byId(S.sub),h=S.hdraft;if(!h.name.trim())return toast('Name the habit');if(!h.days.length)return toast('Pick at least one day');
-  c.onb.habits=true;c.habits.push({goal:hgoal(h.name),streak:0,id:'h'+Date.now(),name:h.name.trim(),days:h.days.slice(),start:h.start,adh:null});
-  send(c.id,`New habit added: "${h.name.trim()}" (${daysTxt(h.days)}). Tick it off on your Today screen 💜`,true);S.hdraft={name:'',days:ALL.slice(),start:iso(T0)};toast('Habit added and client notified');return render()}
+  const nm=(h.emoji&&!hasEmo(h.name)?h.emoji+' ':'')+h.name.trim();c.onb.habits=true;c.habits.push({goal:hgoal(nm),streak:0,id:'h'+Date.now(),name:nm,days:h.days.slice(),start:h.start,adh:null});
+  send(c.id,`New habit added: "${nm}" (${daysTxt(h.days)}). Tick it off on your Today screen and build your streak 🔥`,true);S.hdraft={name:'',days:ALL.slice(),start:iso(T0)};toast('Habit added and client notified');return render()}
  if(d.hrm){const c=byId(S.sub);c.habits=c.habits.filter(h=>h.id!==d.hrm);toast('Habit removed');return render()}
  if('avedit' in d){S.avedit=!S.avedit;return render()}
  if(d.avtab){S.avtab=d.avtab;return render()}
@@ -1088,7 +1145,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.omv){const [i,dir]=d.omv.split('|').map(Number),j=i+dir;if(j<0||j>=ONB.length)return;[ONB[i],ONB[j]]=[ONB[j],ONB[i]];return render()}
  if(d.ciopen){S.ciOpen=S.ciOpen===d.ciopen?null:d.ciopen;return render()}
  if(d.fbsend){const c=byId(d.fbsend),v=($('#fb-'+c.id).value||'').trim();if(!v)return toast('Write your feedback first');c.ci.fb=v;c.fbk={text:v,date:dshort(T0),for:c.ci.date};send(c.id,'📝 Your check-in feedback: '+v,true);S.ciOpen=null;toast(`Feedback sent to ${first(c.name)}`);return render()}
- if(d.hdone2){S.hdone[d.hdone2]=!S.hdone[d.hdone2];if(S.hdone[d.hdone2])toast('Nice! Habit ticked off');return render()}
+ if(d.hdone2){const c=byId(ME),h=c.habits.find(x=>x.id===d.hdone2);S.hdone[d.hdone2]=!S.hdone[d.hdone2];habitSync(c);
+  if(S.hdone[d.hdone2]&&h){const st=hStreak(c,h,S.hh),CH=['🙌','💪','✨','🔥','🎉','💜','⭐'];toast([3,7,14,21,30,50,100].includes(st)?`🔥 ${st}-day streak on ${hName(h,1)}! Keep it going`:`${CH[Math.floor(Math.random()*CH.length)]} Nice! ${hName(h,1)} ticked off`)}return render()}
  if('ucal' in d){S.ucal=!S.ucal;return render()}
  if(d.uday){S.uday=S.uday===d.uday?null:d.uday;return render()}
  if(d.mkey){S.mkey=d.mkey;return render()}
@@ -1110,7 +1168,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if('savew' in d){const e=S.edit;if(!e.name.trim())return toast('Give the workout a name');if(!e.ex.length)return toast('Add at least one exercise');
   WO[e.id]={name:e.name.trim(),ex:e.ex,col:WO[e.id]?WO[e.id].col:PAL[Object.keys(WO).length%PAL.length]};if(S.logW===e.id)S.log=null;toast(e.isNew?'Workout saved. Add it to a client’s calendar':'Workout updated for every client using it');return go({edit:null})}
  /* client */
- if('water' in d){S.water=Math.min(5,S.water+.25);if(S.water===2.5){S.pts[ME]+=3;toast('Water goal hit! +3 points')}return render()}
+ if('water' in d){S.water=Math.min(5,S.water+.25);if(S.water===WG(byId(ME))){S.pts[ME]+=3;toast('💧 Water goal hit! +3 points')}return render()}
  const fbonus=()=>{if(!S.fbonus&&S.flog.every(m=>m.every(x=>x.ok))){S.fbonus=true;S.feed.unshift([ME,'logged all of today\u2019s meals.','Just now']);S.pts[ME]+=5;toast('All meals logged! +5 points')}};
  if(d.fmeal){const m=S.flog[+d.fmeal],v=!m.every(x=>x.ok);m.forEach(x=>x.ok=v);fbonus();return render()}
  if(d.fok){const [i,j]=d.fok.split('|').map(Number),x=S.flog[i][j];x.ok=!x.ok;fbonus();return render()}
@@ -1147,6 +1205,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(e){e.weight=v;e.src='client'}else{e={date:td,weight:v,waist:null,hips:null,chest:null,arm:null,thigh:null,bf:null,lean:null,src:'client'};c.meas.push(e)}c.meas.sort((a,b)=>a.date.localeCompare(b.date));c.w=c.meas.filter(m=>m.weight!=null).map(m=>m.weight);
   S.wq=false;toast('Weight saved ✓');return render()}
  if('wq' in d){S.wq=!S.wq;return render()}
+ if(d.build){S.bd=null;return go({build:d.build})}
+ if(d.bdc){const k=d.bdc.indexOf('|');S.bd.inp[d.bdc.slice(0,k)]=d.bdc.slice(k+1);return render()}
+ if(d.bdm){const k=d.bdm.indexOf('|'),key=d.bdm.slice(0,k),v=d.bdm.slice(k+1),a=S.bd.inp[key]=S.bd.inp[key]||[];const j=a.indexOf(v);j>=0?a.splice(j,1):a.push(v);return render()}
+ if('bdgo' in d){bdBuild();return}
+ if('bdok' in d)return bdApprove();
+ if(d.fopen){S.cis={};return go({fView:d.fopen})}
+ if('fclose' in d)return go({fView:null});
+ if(d.fsend){const [cid,k]=d.fsend.split('|'),c=byId(cid);c.fsend=c.fsend||{};c.fsend[k]=iso(T0);send(cid,`Hi ${first(c.name)}! I\u2019ve sent you the ${S.forms[k].title}. Open the app and tap Start on your Today screen 📝`,true);toast('Form sent');return render()}
  if('cyopen' in d)return go({cyView:true});
  if('cyclose' in d)return go({cyView:false});
  if(d.cyflow){const c=byId(ME),cl=c.cyl,k=S.cyDay||iso(T0),x=(cl.days[k]=cl.days[k]||{});x.flow=x.flow===d.cyflow?null:d.cyflow;return render()}
@@ -1164,20 +1230,23 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   c.cyl={periods:a?[{start:a,end:ddiff(a,iso(T0))>=pr?iso(addD(parse(a),pr-1)):null}]:[],len:L,per:pr,contra:ct,nt:{due:true,phase:true,tips:true},days:{}};c.cyc=null;toast('Cycle tracking set up 💜');return render()}
  if(d.cyday){S.cyDay=d.cyday;return render()}
  if(d.csex){const c=byId(S.sub);c.sex=d.csex;if(d.csex==='Female'&&!c.cyl)c.cyl={periods:[],nt:{}};if(c.sex!=='Female'&&S.ptab==='cycle')S.ptab='details';toast('Saved');return render()}
+ if(d.swapx!=null&&d.swapx!==''){const i=+d.swapx;S.swapOpen=S.swapOpen===i?null:i;return render()}
+ if(d.swpick!=null){const k=d.swpick.indexOf('|'),i=+d.swpick.slice(0,k),n=d.swpick.slice(k+1);if(n){S.swaps[i]=n;const lf=(byId(ME).lifts||{})[n];S.log[i]=S.log[i].map(x=>({...x,kg:lf?lf.kg:0,ok:false}));toast(`Swapped to ${n}`)}else{delete S.swaps[i];const e=WO[S.logW].ex[i];S.log[i]=S.log[i].map(x=>({...x,kg:e.kg,ok:false}))}S.swapOpen=null;return render()}
  if(d.demo){S.demo[d.demo]=!S.demo[d.demo];return render()}
  if(d.ok){const [i,j]=d.ok.split('|').map(Number);S.log[i][j].ok=!S.log[i][j].ok;b.setAttribute('aria-pressed',S.log[i][j].ok);return}
  if('done' in d){const w=WO[S.logW],pbs=[];let vol=0;
-  S.log.forEach((sets,i)=>{const e=w.ex[i];let top=null;sets.forEach(s=>{vol+=s.kg*s.r;if(e.best&&(s.kg>e.best[0]||(s.kg===e.best[0]&&s.r>e.best[1])))if(!top||s.kg>top.kg||(s.kg===top.kg&&s.r>top.r))top=s});
+  S.log.forEach((sets,i)=>{const e=w.ex[i];let top=null;sets.forEach(s=>{vol+=s.kg*s.r;if(!S.swaps[i]&&e.best&&(s.kg>e.best[0]||(s.kg===e.best[0]&&s.r>e.best[1])))if(!top||s.kg>top.kg||(s.kg===top.kg&&s.r>top.r))top=s});
    if(top)pbs.push({i,n:e.n,kg:top.kg,r:top.r,ob:[...e.best]})});
   S.sum={wid:S.logW,pbs,vol:Math.round(vol),min:48,saved:false};S.rpe=null;return go({})}
  if(d.rpe){S.rpe=+d.rpe;const n=$('#wnote').value;render();$('#wnote').value=n;return}
  if('finish' in d){if(!S.rpe)return toast('Pick how hard it felt (1–10)');const note=$('#wnote').value.trim(),w=WO[S.sum.wid];
-  Object.assign(S.sum,{saved:true,rpe:S.rpe,note});S.feed.unshift([ME,`completed <b>${esc(w.name)}</b> and rated it ${S.rpe}/10${S.sum.pbs.length?` and set ${S.sum.pbs.length} new PB${S.sum.pbs.length>1?'s':''}`:''}${note?' and added a comment':''}.`,'Just now']);const c=byId(ME);c.rpe=S.rpe;c.last=0;
+  const xn=Object.entries(S.xnotes||{}).filter(([,v])=>v&&v.trim()).map(([i,v])=>({n:S.swaps[i]||w.ex[+i].n,note:v.trim()})),swl=Object.entries(S.swaps||{}).map(([i,n])=>({from:w.ex[+i].n,to:n}));
+  Object.assign(S.sum,{saved:true,rpe:S.rpe,note,xn,swl});S.feed.unshift([ME,`completed <b>${esc(w.name)}</b> and rated it ${S.rpe}/10${S.sum.pbs.length?` and set ${S.sum.pbs.length} new PB${S.sum.pbs.length>1?'s':''}`:''}${note?' and added a comment':''}.`,'Just now']);const c=byId(ME);c.rpe=S.rpe;c.last=0;
   S.sum.pbs.forEach(p=>{w.ex[p.i].best=[p.kg,p.r]});
-  S.log.forEach((sets,i)=>{const e=w.ex[i];if(sets.length){e.kg=Math.max(...sets.map(s=>s.kg));if(!e.best&&e.kg)e.best=[e.kg,Math.max(...sets.filter(s=>s.kg===e.kg).map(s=>s.r))]}});
+  const c0=byId(ME);c0.lifts=c0.lifts||{};S.log.forEach((sets,i)=>{const e=w.ex[i];if(S.swaps[i]){if(sets.length){const mx=Math.max(...sets.map(s=>s.kg));c0.lifts[S.swaps[i]]={kg:mx,best:null}}return}if(sets.length){e.kg=Math.max(...sets.map(s=>s.kg));if(!e.best&&e.kg)e.best=[e.kg,Math.max(...sets.filter(s=>s.kg===e.kg).map(s=>s.r))]}});
   if(S.sum.pbs.length&&S.auto.pb){c.pb=S.sum.pbs.map(p=>`${p.n} ${p.kg} kg × ${p.r}`).join(', ');delete S.done['mia-pb']}
   S.pts[ME]+=10+S.sum.pbs.length*10;c.lastWorkout=iso(T0);c.lifts=c.lifts||{};w.ex.forEach(e=>{c.lifts[e.n]={kg:e.kg,best:e.best}});
-  send(ME,`✅ Finished ${w.name} · effort ${S.rpe}/10${S.sum.pbs.length?' · '+S.sum.pbs.length+' PB'+(S.sum.pbs.length>1?'s':''):''}${note?' · "'+note+'"':''}`,false);
+  send(ME,`✅ Finished ${w.name} · effort ${S.rpe}/10${S.sum.pbs.length?' · '+S.sum.pbs.length+' PB'+(S.sum.pbs.length>1?'s':''):''}${note?' · "'+note+'"':''}${swl.length?'\n⇄ Swapped: '+swl.map(x=>x.from+' → '+x.to).join(', '):''}${xn.length?'\n📝 '+xn.map(x=>x.n+': '+x.note).join('\n📝 '):''}`,false);
   toast('Saved and sent to Lex');return render()}
  if(d.cis){const i=d.cis.indexOf('|'),k=d.cis.slice(0,i),raw=d.cis.slice(i+1),v=/^\d+$/.test(raw)&&b.closest('.scale,.scale10')?+raw:raw;S.cis=S.cis||{};S.cis[k]=v;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
  if(d.cim){const i=d.cim.indexOf('|'),k=d.cim.slice(0,i),v=d.cim.slice(i+1);S.cis=S.cis||{};const a=S.cis[k]||[];S.cis[k]=a.includes(v)?a.filter(x=>x!==v):[...a,v];
@@ -1191,6 +1260,9 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
  if('ss' in d&&t.value){S.sch.start=t.value;render()}
  if(d.hdone){S.hdone[d.hdone]=t.checked;render()}
  if(d.set){const [i,j,k]=d.set.split('|');S.log[+i][+j][k]=Number(t.value)||0}
+ if(d.xnote!=null)S.xnotes[+d.xnote]=t.value;
+ if(d.bd&&S.bd)S.bd.inp[d.bd]=t.value;
+ if(d.bdmac&&S.bd&&S.bd.draft){S.bd.draft.mac[d.bdmac]=+t.value||0;S.bd.draft.macEdited=true}
  if(d.auto){S.auto[d.auto]=t.checked;render()}
  if(d.o)S.onb[d.o]=t.value;
  if(d.oc)S.onb[d.oc]=t.checked;
@@ -1226,12 +1298,15 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
  if(d.pg){const [i,j]=d.pg.split('|').map(Number);byId(S.sub).plan[i][1][j][1]=Math.max(0,+t.value||0);render()}
  if('plandoc' in d&&t.files[0]){const f=t.files[0],c=byId(S.sub);c.planDoc={name:f.name,url:keepFile(f,u=>{if(c.planDoc)c.planDoc.url=u},c.id),type:f.type||'application/pdf',at:dshort(T0)};c.onb.meal=true;send(c.id,`Your meal plan is ready 💜 Open the Food tab in the app to view it.`,true);toast('Meal plan uploaded and client notified');render()}
  if('cyday' in d&&t.value){S.cyDay=t.value;return render()}
+ if(d.cynt!=null&&t.type==='checkbox'){const c=byId(ME),nt=c.cyl.nt=c.cyl.nt||{};nt[d.cynt]=t.checked;return render()}
  if(d.cyct){const c=byId(ME);c.cyl.contra=t.value;return render()}
  if(d.libvid&&t.files[0]){const f=t.files[0];const nm=d.libvid;LIBV[nm]={url:keepFile(f,u=>{if(LIBV[nm])LIBV[nm].url=u},'lib'),type:f.type||'image/'};toast('Demo added to '+d.libvid);render()}
  if(d.vid&&t.files[0]){const f=t.files[0];const ex=S.edit.ex[+d.vid];ex.vid={url:keepFile(f,u=>{ex.vid.url=u},'lib'),type:f.type||'image/'};toast('Demo attached');render()}
 });
 document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
  if(id==='sendf'){const v=$('#msgin').value.trim();if(!v)return;const who=S.mode==='client'?ME:S.thread;send(who,v,S.mode==='coach');render();return}
+ if(id==='genf'){const k=t.dataset.fk,def=S.forms[k],ans=readGen(def);if(!ans)return;const c=byId(ME);c.fa=c.fa||{};c.fa[k]={date:iso(T0),ans,ph:k==='phase'&&c.phase?c.phase.name:null};if(k==='welcome')c.onb.welcome=true;S.cis={};
+  send(ME,`📝 Sent: ${def.title}`,false);toast('Sent to Lex 💜');S.tab='today';return go({fView:null})}
  if(id==='cif'){const def=S.forms.checkin,c=byId(ME),e={date:iso(T0),bf:null,lean:null},ans={};
   for(const q of def.q){const el=$('#ci-'+q.id);let v=null;
    if(q.type==='measure'){v=parseFloat(el.value);v=isNaN(v)?null:v;if(q.key)e[q.key]=v}
@@ -1268,10 +1343,179 @@ document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
   C.push({...base,isNew:true,plan:[['Breakfast',[]],['Lunch',[]],['Snack',[]],['Dinner',[]]],meas:_wt?[{date:iso(T0),weight:_wt,waist:null,hips:null,chest:null,arm:null,thigh:null,bf:null,lean:null}]:[],id:cid,name:o.name.trim(),goal:o.goal,type:o.type,kcal:+o.kcal||0,w:wt?[wt]:[],sex:o.sex,cyc:null,cyl:o.sex==='Female'&&o.cyc!=='Not applicable'?{periods:[],contra:o.cyc==='Hormonal contraception'?'Pill':'',nt:{due:true,phase:true,tips:true},days:{}}:null,steps:[],water:0,nut:0,missed:null,rpe:null,pb:null,due:false,
    days:o.days,cal:{},email:o.email,phone:o.phone,start:o.start,height:o.height,habits:[],
    onb:{consult:!!o.from,screen:!!o.screen,terms:!!o.terms,pay:!!o.pay,measure:!!o.measure,program:true,habits:false,meal:false,app:false,first:LIVE.sess.some(x=>first(x.name).toLowerCase()===first(o.name).toLowerCase()&&x.date>=iso(T0)),checkin:false,welcome:true}});
-  S.msgs[cid]=[['me',`Welcome to FlexWithLex, ${first(o.name)}! 💜 Your program and meal plan are ready in the app. Your first session is on ${dshort(parse(o.start))}. Any questions, message me here.`,tnow()]];S.pts[cid]=0;
+  S.msgs[cid]=[['me',`Welcome to FlexWithLex, ${first(o.name)}! 💜 I\u2019m building your program and meal plan now and they\u2019ll appear in the app shortly. Your first session is on ${dshort(parse(o.start))}. Any questions, message me here.`,tnow()]];S.pts[cid]=0;
   if(o.from){const l=S.leads.find(x=>x.id===o.from);l.status='Converted';l.cid=cid}
-  toast(`${first(o.name)} added · invite sent`);return go({...CLR,sub:cid,ptab:'overview',tab:'clients',cseg:'clients'})}
+  toast(`${first(o.name)} added. Now build their plan`);S.bd=null;return go({...CLR,sub:cid,build:cid,ptab:'overview',tab:'clients',cseg:'clients'})}
 });
+
+/* ---------- habits: streaks ---------- */
+const hName=(h,plain)=>{const n=String(h.name||'');if(hasEmo(n)){const m=n.match(/^(\S+)\s*(.*)$/);return plain?esc(m[2]):`<span class="hemo" aria-hidden="true">${m[1]}</span>${esc(m[2])}`}return esc(n)};
+function hDone(c,h){if(h.goal)return h.goal.type==='steps'?S.steps>=h.goal.goal:S.water>=h.goal.goal;if(/Log all my meals/.test(h.name))return S.flog.some(m=>m.length)&&S.flog.every(m=>m.every(x=>x.ok));return !!S.hdone[h.id]}
+function habitSync(c){if(!c||S.mode==='coach')return;S.hh=S.hh||{};const td=iso(T0),ids=habOn(c,T0).filter(h=>hDone(c,h)).map(h=>h.id);if(ids.length)S.hh[td]=ids;else delete S.hh[td];
+ const cut=iso(addD(T0,-90));for(const k in S.hh)if(k<cut)delete S.hh[k]}
+function hStreak(c,h,hh){hh=hh||{};if(!Object.keys(hh).length&&!window.REAL)return (h.streak||0)+(S.mode!=='coach'&&hDone(c,h)?1:0);let n=0,d=T0;const td=iso(T0);
+ if(!(hh[td]||[]).includes(h.id))d=addD(T0,-1);
+ for(let i=0;i<400;i++){const k=iso(d);if(k<h.start)break;if((h.days||ALL).includes(d.getDay())){if((hh[k]||[]).includes(h.id))n++;else break}d=addD(d,-1)}return n}
+function hAdh(c,h,hh){if(!hh||!Object.keys(hh).length)return null;let tot=0,ok=0;for(let i=1;i<=28;i++){const d=addD(T0,-i),k=iso(d);if(k<h.start)break;if((h.days||ALL).includes(d.getDay())){tot++;if((hh[k]||[]).includes(h.id))ok++}}return tot?Math.round(ok/tot*100):null}
+
+/* ---------- food pictures ---------- */
+const FEMO={chk:'🍗',beef:'🥩',turk:'🍗',lamb:'🍖',salm:'🐟',tuna:'🐟',egg:'🥚',eggw:'🥚',tofu:'🍢',whey:'🥤',rice:'🍚',brice:'🍚',pot:'🥔',swp:'🍠',pasta:'🍝',oat:'🥣',bread:'🍞',wrap:'🌯',yog:'🥛',cott:'🧀',milk:'🥛',ber:'🫐',ban:'🍌',app:'🍎',veg:'🥕',broc:'🥦',sal:'🥗',oil:'🫒',avo:'🥑',alm:'🌰',pb:'🥜'};
+const FIMG={};
+const fthumb=(id,sz)=>{sz=sz||32;const u=FIMG[id];return u?`<img class="fth" src="${u}" alt="" style="width:${sz}px;height:${sz}px">`:`<span class="fth" aria-hidden="true" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.6)}px">${FEMO[id]||(FOODS[id]&&{Protein:'🍗',Carbs:'🍚',Dairy:'🥛',Fruit:'🍎',Veg:'🥦',Fat:'🥑'}[FOODS[id][1]])||'🍽️'}</span>`};
+
+/* ---------- exercise swaps ---------- */
+const libOf=n=>LIB.find(x=>x[0]===n);
+function swapOpts(n){const L=libOf(n),mus=L?L[2].split(',')[0].trim().toLowerCase():'',cat=L?L[1]:'';if(!mus)return LIB.filter(x=>x[0]!==n&&x[1]===cat).slice(0,6).map(x=>x[0]);
+ const m=LIB.filter(x=>x[0]!==n&&x[2].toLowerCase().split(',').map(y=>y.trim()).includes(mus)&&!['Stretching','Foam rolling','Warm-up'].includes(x[1]));
+ const by={};m.forEach(x=>{(by[x[1]]=by[x[1]]||[]).push(x[0])});const out=[];for(let r=0;out.length<8&&r<6;r++)for(const k in by){if(by[k][r]&&out.length<8)out.push(by[k][r])}return out}
+
+/* ---------- client forms (welcome, meal plan, end of phase) ---------- */
+const FKEYS=[['welcome','Welcome questionnaire'],['mealplan','Meal plan questionnaire'],['phase','End of phase feedback']];
+function formsDue(c){const fa=c.fa||{},fs=c.fsend||{},out=[];
+ if(!fa.welcome&&!c.noWelcome&&c.type!=='One-off program')out.push('welcome');
+ if(fs.mealplan&&(!fa.mealplan||fa.mealplan.date<fs.mealplan))out.push('mealplan');
+ const dl=daysLeft(c);if(c.phase&&((dl!=null&&dl<=7)||(fs.phase&&fs.phase>=c.phase.start))&&!(fa.phase&&fa.phase.ph===c.phase.name))out.push('phase');return out}
+function formCard(c){const due=formsDue(c);if(!due.length)return '';
+ return `<div class="card" style="border-color:var(--info);background:var(--infoBg)"><h2>📝 ${due.length>1?due.length+' forms':'A form'} for you</h2>${due.map(k=>`<div class="row ex"><div><b>${esc(S.forms[k].title)}</b><br><span class="small">${k==='phase'?'Your phase is ending. Tell Lex how it went so your next phase is even better':k==='mealplan'?'So Lex can build a meal plan around you':'Helps Lex tailor your program and meal plan'}</span></div><button class="btn sm" data-fopen="${k}">Start</button></div>`).join('')}</div>`}
+function fPage(){const k=S.fView,def=S.forms[k],c=byId(ME);return `<div class="hello"><button class="btn sm ghost" data-fclose>‹ Back</button></div>
+<div class="card"><h2>${esc(def.title)}</h2><p class="small" style="margin:0 0 6px">${esc(def.intro)}</p><form id="genf" data-fk="${k}">${formFields(def,'live',c)}<button class="btn full">Send to Lex</button></form></div>`}
+function readGen(def){const ans={};for(const q of def.q){const el=$('#ci-'+q.id);let v=null;
+  if(q.type==='measure'||q.type==='number'){v=el?parseFloat(el.value):NaN;v=isNaN(v)?null:v}
+  else if(['scale','scale10','yesno','single'].includes(q.type))v=(S.cis||{})[q.id]??null;
+  else if(q.type==='multi'){const a=((S.cis||{})[q.id]||[]).slice();if(a.includes('Other')){const o=$('#ci-'+q.id+'-other');const t=o&&o.value.trim();a.splice(a.indexOf('Other'),1,t?'Other: '+t:'Other')}v=a.length?a:null}
+  else if(q.type==='photo')v=el&&el.files.length||null;else v=el?el.value.trim()||null:null;
+  if(q.req&&v==null){toast(`Please answer: ${q.label}`);return null}ans[q.id]=v}return ans}
+const fmtAns=v=>v==null||v===''?'–':Array.isArray(v)?v.join(', '):String(v);
+function ansHTML(k,a){const def=S.forms[k];if(!a)return '<p class="muted" style="margin:0">Not filled in yet.</p>';
+ return `<p class="small" style="margin:0 0 6px">Sent ${dshort(parse(a.date))}${a.ph?' · '+esc(a.ph):''}</p>`+def.q.map(q=>`<div class="bdx"><span class="small">${esc(q.label)}</span><b style="font-weight:500">${esc(fmtAns(a.ans[q.id]))}</b></div>`).join('')}
+function foodNudge(c){const h=new Date().getHours(),fl=S.flog||[],nm=(c.plan||[]).map(m=>m[0]);let due=-1;
+ if(h>=10)due=0;if(h>=14)due=1;if(h>=20)due=Math.max(0,fl.length-1);if(due<0||!fl[due]||!fl[due].length||fl[due].every(x=>x.ok))return '';
+ return `<button class="card todo" data-tab="food" style="display:block;width:100%;text-align:left;padding:14px 16px;border:1px solid var(--warn);border-radius:18px;background:var(--warnBg);color:inherit;font:inherit;cursor:pointer"><b>🍽️ Don\u2019t forget to log ${esc((nm[due]||'your meal').toLowerCase())}</b><br><span class="small">Tap to tick it off. It takes 10 seconds.</span></button>`}
+const faA=(c,k)=>(c.fa||{})[k]?((c.fa||{})[k].ans||{}):{};
+
+
+/* ---------- plan builder: program + macros + meal plan ---------- */
+const PL={
+ squat:{gym:['Plate Loaded Hack Squat','Iso-Lateral Leg Press','Plate Loaded V-Squat','Back squat','Goblet squat'],home:['Goblet squat','DB sumo squat','Bodyweight squat'],cue:'Brace first, sit down between your hips, drive up through your whole foot.'},
+ hinge:{gym:['Romanian deadlift','DB Romanian deadlift','45° back extension'],home:['DB Romanian deadlift','B-stance RDL','Single-leg RDL (DB)'],cue:'Soft knees, push your hips back, keep the weight close. Feel the hamstring stretch.'},
+ thrust:{gym:['Plate Loaded Glute Drive','Hip thrust','Smith machine hip thrust'],home:['DB hip thrust','Glute bridge','Single-leg glute bridge'],cue:'Chin tucked, ribs down, drive through your heels and squeeze at the top.'},
+ lunge:{gym:['Bulgarian split squat','Walking lunge (DBs, each)','Reverse lunge','Step-up'],home:['Bulgarian split squat','Reverse lunge','Step-up (bodyweight)'],cue:'Long stance, control the way down, push through the front heel.'},
+ abd:{gym:['Hip abduction machine','Cable hip abduction','Banded lateral walk'],home:['Banded lateral walk','Banded clamshell','Fire hydrant'],cue:'Slow and controlled, pause where you feel the side of your glutes.'},
+ kick:{gym:['Cable kickback','Glute kickback machine'],home:['Donkey kick','Frog pump'],cue:'Hips square, squeeze the glute, don\u2019t arch your lower back.'},
+ curl:{gym:['Iso-Lateral Leg Curl','Seated leg curl','Lying leg curl'],home:['Nordic curl','Single-leg glute bridge'],cue:'Control the lowering, 2 seconds on the way back.'},
+ ext:{gym:['Iso-Lateral Leg Extension','Leg extension'],home:['Split squat'],cue:'Pause at the top and squeeze your quads.'},
+ calf:{gym:['Plate Loaded Seated Calf Raise','Standing calf raise'],home:['Single-leg calf raise','DB calf raise'],cue:'Full stretch at the bottom, pause at the top.'},
+ hpush:{gym:['Iso-Lateral Bench Press','Iso-Lateral Incline Press','Incline DB press','DB bench press'],home:['Push-up','DB bench press','Incline push-up'],cue:'Shoulder blades back and down, elbows about 45 degrees.'},
+ vpush:{gym:['Iso-Lateral Shoulder Press','Shoulder press (DB)','Machine shoulder press'],home:['Shoulder press (DB)','Arnold press','Pike push-up'],cue:'Ribs down, press straight overhead.'},
+ vpull:{gym:['Iso-Lateral Front Lat Pulldown','Lat pulldown','Assisted pull-up'],home:['Band-assisted pull-up','DB pullover','Inverted row'],cue:'Lead with your elbows, pull to your upper chest.'},
+ hpull:{gym:['Iso-Lateral Row','Iso-Lateral Low Row','Seated cable row','T-Bar Row'],home:['Single-arm DB row','Chest-supported row','Renegade row'],cue:'Tall chest, squeeze your shoulder blades together.'},
+ lat:{gym:['Plate Loaded Lateral Raise','Cable lateral raise','Lateral raise'],home:['Lateral raise'],cue:'Lead with your elbows, stop at shoulder height.'},
+ rear:{gym:['Face pull','Reverse pec deck','Rear delt fly'],home:['Rear delt fly','Band face pull'],cue:'Pull wide, thumbs back.'},
+ bi:{gym:['Cable curl','DB bicep curl','Hammer curl'],home:['DB bicep curl','Hammer curl'],cue:'Elbows still, control the lowering.'},
+ tri:{gym:['Tricep rope pushdown','Overhead tricep extension','DB skull crusher'],home:['Overhead DB extension','DB kickback','Bench dip'],cue:'Elbows still, fully straighten your arm.'},
+ core:{gym:['Cable crunch','Dead bug','Pallof press','Hanging knee raise'],home:['Dead bug','Plank (seconds)','Bird dog'],cue:'Ribs down, breathe out as you brace.'}};
+const DAYT={lowerG:['Lower · Glutes',['thrust','squat','hinge','lunge','abd','kick']],lowerQ:['Lower · Quads & Hamstrings',['squat','hinge','lunge','ext','curl','calf']],
+ upper:['Upper Body',['vpull','hpush','hpull','vpush','lat','tri']],upperB:['Upper Body B',['hpull','vpush','vpull','hpush','rear','bi']],
+ full:['Full Body',['squat','hpush','hinge','hpull','lunge','core']],fullB:['Full Body B',['thrust','vpull','lunge','vpush','curl','core']],glute:['Glutes & Hamstrings',['thrust','hinge','abd','kick','curl','core']],
+ push:['Push',['hpush','vpush','hpush','lat','tri','core']],pull:['Pull',['vpull','hpull','hpull','rear','bi','core']]};
+const DAYS_OF={2:[1,4],3:[1,3,5],4:[1,2,4,5],5:[1,2,3,5,6],6:[1,2,3,4,5,6]};
+function bdDefaults(c){const mp=faA(c,'mealplan'),w=c.meas&&c.meas.length?c.meas.at(-1).weight:(c.w||[]).at(-1);
+ const diet=Array.isArray(mp.mp_diet)?mp.mp_diet.filter(x=>x!=='None'):[];
+ const act=mp.mp_act?(/Desk/.test(mp.mp_act)?'Desk job / mostly sitting':/Very/.test(mp.mp_act)?'Very active job':'On my feet some of the day'):'On my feet some of the day';
+ const g=mp.mp_goal?(/Fat/.test(mp.mp_goal)?'Fat loss':/muscle/i.test(mp.mp_goal)?'Muscle gain':/Perf/.test(mp.mp_goal)?'Strength':'General fitness'):c.goal;
+ return {sex:c.sex||'Female',age:mp.mp_age||'',ht:mp.mp_ht||c.height||'',wt:mp.mp_wt||w||'',goal:g||'Fat loss',act,exp:'Intermediate',days:String(c.days||3),equip:'Full gym',focus:['Glutes'],inj:'',brief:'',meals:mp.mp_meals||'4',diet,dislike:[mp.mp_dislike,mp.mp_allergy&&!/^none$/i.test(mp.mp_allergy)?mp.mp_allergy:''].filter(Boolean).join(', '),like:mp.mp_like||''}}
+function macroCalc(i){const w=+i.wt,h=+i.ht,a=+i.age||30;if(!(w>0&&h>0))return null;
+ const bmr=10*w+6.25*h-5*a+(i.sex==='Male'?5:i.sex==='Female'?-161:-78),af=/Desk/.test(i.act)?1.4:/Very/.test(i.act)?1.7:1.55,tdee=bmr*af;
+ const adj={'Fat loss':-0.18,'Muscle gain':0.08,'Strength':0.04}[i.goal]||0,bmi=w/((h/100)**2);
+ let kcal=Math.round(tdee*(1+adj)/50)*50;const floor=i.sex==='Male'?1500:1200;let flag='';if(kcal<floor){kcal=floor;flag='Raised to a safe minimum.'}
+ const pg=bmi>30?1.6:i.goal==='Fat loss'?2.0:1.8,p=Math.round(w*pg),f=Math.round(kcal*0.27/9),c=Math.max(50,Math.round((kcal-p*4-f*9)/4));
+ return {kcal,p,c,f,bmr:Math.round(bmr),tdee:Math.round(tdee),adj,flag}}
+function buildProgram(i,c){const b=(i.brief||'').toLowerCase(),home=i.equip!=='Full gym'||/\bhome\b/.test(b),eq=home?'home':'gym',n=Math.min(6,Math.max(2,+i.days||3));
+ const glutes=(i.focus||[]).includes('Glutes')||/glute|booty/.test(b),strength=i.goal==='Strength'||/strength|heavy|powerlift/.test(b);
+ let split;
+ if(/full.?body/.test(b))split=['full','fullB','full','fullB','full','fullB'].slice(0,n);
+ else if(/push.?pull/.test(b))split=['push','pull',glutes?'lowerG':'lowerQ','upper','lowerQ','glute'].slice(0,n);
+ else if(/upper.?lower|upper\/lower/.test(b))split=['upper',glutes?'lowerG':'lowerQ','upperB','lowerQ','upper','glute'].slice(0,n);
+ else split={2:['full','fullB'],3:glutes?['lowerG','upper','lowerQ']:['full','upper','lowerQ'],4:['upper',glutes?'lowerG':'lowerQ','upperB','lowerQ'],5:glutes?['lowerG','upper','glute','upperB','lowerQ']:['upper','lowerQ','push','pull','lowerG'],6:['push','pull','lowerG','upper','lowerQ','glute']}[n];
+ const ex=i.exp,inj=(i.inj||'').toLowerCase(),avoid=n=>(/knee/.test(inj)&&/lunge|split squat|jump/i.test(n))||(/back/.test(inj)&&/^(Back squat|Romanian deadlift|Conventional deadlift|Good morning)/i.test(n))||(/shoulder/.test(inj)&&/overhead|shoulder press|dip/i.test(n));
+ const used={};const days=DAYS_OF[n];
+ const wos=split.map((k,di)=>{const [nm,pats]=DAYT[k],seen=new Set();
+  const exs=pats.map((p,pi)=>{const list=PL[p][eq].filter(x=>!avoid(x)&&libOf(x));let pick=null;const off=(used[p]||0);
+   for(let t=0;t<list.length;t++){const cand=list[(off+t)%list.length];if(!seen.has(cand)){pick=cand;break}}used[p]=off+1;if(!pick)return null;seen.add(pick);
+   const comp=pi<2&&!['abd','kick','lat','rear','bi','tri','core','calf'].includes(p);
+   const sets=ex==='Beginner'?(comp?3:2):ex==='Advanced'?(comp?4:3):3,reps=/seconds/.test(pick)?40:strength&&comp?(ex==='Beginner'?8:6):comp?(ex==='Beginner'?12:ex==='Advanced'?8:10):12;
+   return {n:pick,sets,reps,kg:0,best:null,rest:comp?(strength?150:120):75,cue:PL[p].cue,vid:null}}).filter(Boolean);
+  return {name:`${first(c.name)} · ${nm}`,short:nm.split(' ')[0].slice(0,6),ex:exs,day:days[di]}});
+ const notes=[];if(/deload/.test(b))notes.push('Deload: drop to 2 sets at the same weights in week 4.');if(strength)notes.push('Heavier compounds with longer rest.');if(inj)notes.push('Swapped out moves that commonly aggravate the injury noted. Check the list.');
+ return {wos,notes,split}}
+const FX={meat:['chk','beef','turk','lamb'],fish:['salm','tuna'],eggs:['egg','eggw'],dairy:['yog','cott','milk','whey'],gluten:['bread','wrap','pasta']};
+function bdExcl(i){const x=new Set(),d=(i.diet||[]).join(' ').toLowerCase(),add=a=>a.forEach(k=>x.add(k));
+ if(/vegetarian/.test(d)){add(FX.meat);add(FX.fish)}if(/vegan/.test(d)){add(FX.meat);add(FX.fish);add(FX.eggs);add(FX.dairy)}if(/pescatarian/.test(d))add(FX.meat);if(/dairy/.test(d))add(FX.dairy);if(/gluten/.test(d))add(FX.gluten);
+ const words=String(i.dislike||'').toLowerCase().split(/[,;\n]| and /).map(w=>w.trim()).filter(w=>w.length>2);
+ for(const id in FOODS){const nm=FOODS[id][0].toLowerCase();if(words.some(w=>nm.includes(w)||(w.length>3&&w.includes(nm.split(' ')[0]))))x.add(id)}
+ if(words.some(w=>/fish|seafood/.test(w)))add(FX.fish);if(words.some(w=>/meat|beef|red meat/.test(w)))x.add('beef');if(words.some(w=>/nut/.test(w))){x.add('alm');x.add('pb')}if(words.some(w=>/egg/.test(w)))add(FX.eggs);return x}
+function buildMeals(i,m){const ex=bdExcl(i),ok=id=>FOODS[id]&&!ex.has(id),pick=(...ids)=>ids.find(ok)||null;const n=Math.min(5,Math.max(3,+i.meals||4));
+ const P1=pick('chk','turk','tofu','salm','beef','eggw'),P2=pick('salm','beef','lamb','turk','chk','tofu','tuna','egg','cott'),P3=pick('tuna','chk','turk','tofu','eggw');
+ const C1=pick('rice','brice','swp','pot','pasta','wrap'),C2=pick('pot','swp','pasta','rice','brice'),V=pick('veg','broc','sal'),V2=pick('sal','broc','veg');
+ const BK=ok('yog')?[['yog',200],[pick('ber','ban','app'),100],[pick('oat','bread'),40]]:ok('egg')?[['egg',100],[pick('bread','wrap','oat'),80],[pick('avo','alm'),30]]:[[pick('oat','bread'),60],[pick('ber','ban','app'),100],[pick('pb','alm'),15]];
+ const meals=[['Breakfast',BK],['Lunch',[[P1,130],[C1,150],[V,150],[pick('avo','oil','alm'),30]]],['Dinner',[[P2,130],[C2,200],[V2,100],[pick('oil','avo'),5]]]];
+ if(n>=4)meals.splice(2,0,['Snack',ok('whey')?[['whey',30],[pick('ban','app','ber'),120]]:[[pick('cott','yog','tofu'),150],[pick('app','ber','ban'),120]]]);
+ if(n>=5)meals.push(['Supper',[[pick('cott','yog','eggw'),150],[pick('ber','app'),80],[pick('alm','pb'),15]]]);
+ meals.forEach(me=>{me[1]=me[1].filter(x=>x[0])});
+ const UNIT={egg:50,whey:15,bread:40,wrap:60,ban:60,oil:5},isP=id=>{const x=FOODS[id];return x[3]*4/x[2]>=0.4},isF=id=>FOODS[id][1]==='Fat';
+ const tot=()=>sumM(meals.flatMap(x=>x[1]));
+ const MAXG={whey:45,oat:100,egg:200,eggw:250,ber:150,ban:180,app:200,yog:300,cott:250,oil:15,avo:100,alm:40,pb:30,bread:120,wrap:120,rice:300,brice:300,pot:400,swp:350,pasta:300,chk:250,beef:250,turk:250,lamb:250,salm:220,tuna:200,tofu:300,milk:400};
+ const MING={chk:100,beef:100,turk:100,lamb:100,salm:100,tofu:100,tuna:80,yog:150};
+ const cap=()=>meals.forEach(me=>me[1].forEach(x=>{if(MAXG[x[0]])x[1]=Math.min(MAXG[x[0]],x[1]);if(MING[x[0]])x[1]=Math.max(MING[x[0]],x[1])}));
+ for(let it=0;it<5;it++){let t=tot();const pItems=meals.flatMap(x=>x[1]).filter(x=>isP(x[0])),pp=sumM(pItems).p;if(pp>0){const fct=Math.max(0.5,Math.min(2.5,1+(m.p-t.p)/pp));pItems.forEach(x=>x[1]*=fct)}cap();
+  t=tot();const fItems=meals.flatMap(x=>x[1]).filter(x=>isF(x[0])),ff=sumM(fItems).f;if(ff>0){const fct=Math.max(0.3,Math.min(4,1+(m.f-t.f)/ff));fItems.forEach(x=>x[1]*=fct)}cap();
+  t=tot();const cItems=meals.flatMap(x=>x[1]).filter(x=>!isP(x[0])&&!isF(x[0])&&FOODS[x[0]][1]!=='Veg'),ck=sumM(cItems).kcal;if(ck>0){const fct=Math.max(0.4,Math.min(3,1+(m.kcal-t.kcal)/ck));cItems.forEach(x=>x[1]*=fct)}cap()}
+ meals.forEach(me=>me[1].forEach(x=>{const u=UNIT[x[0]]||5;x[1]=Math.max(u,Math.round(x[1]/u)*u)}));return meals}
+function builderView(){const c=byId(S.build),f=first(c.name);if(!S.bd||S.bd.cid!==c.id)S.bd={cid:c.id,inp:bdDefaults(c),draft:null};const i=S.bd.inp,dr=S.bd.draft,mp=(c.fa||{}).mealplan;
+ const chips=(k,opts)=>`<div class="wrap">${opts.map(v=>`<button type="button" class="chip" data-bdc="${k}|${esc(v)}" aria-pressed="${String(i[k])===String(v)}">${esc(v)}</button>`).join('')}</div>`;
+ const multi=(k,opts)=>`<div class="wrap">${opts.map(v=>`<button type="button" class="chip" data-bdm="${k}|${esc(v)}" aria-pressed="${(i[k]||[]).includes(v)}">${esc(v)}</button>`).join('')}</div>`;
+ const inp=(k,l,type,ph)=>`<div><label for="bd-${k}">${l}</label><input id="bd-${k}" ${type?`type="${type}" inputmode="decimal"`:''} data-bd="${k}" value="${esc(i[k]??'')}" placeholder="${ph||''}"></div>`;
+ return `<div class="hello"><button class="btn sm ghost" data-back>‹ Back</button><h1 style="margin-top:10px">Build ${esc(f)}\u2019s plan</h1><p>Program, macros and meal plan in one go. Nothing reaches ${esc(f)} until you approve it.</p></div>
+ ${mp?`<div class="card" style="background:var(--okBg);border-color:var(--ok)"><b>✓ Filled in from ${esc(f)}\u2019s meal plan questionnaire</b> <span class="small">(${dshort(parse(mp.date))})</span></div>`:`<div class="card" style="background:var(--infoBg);border-color:var(--info)"><b>Tip:</b> send ${esc(f)} the meal plan questionnaire first and this fills itself in. <button class="btn sm" data-fsend="${c.id}|mealplan" style="margin-top:6px">Send meal plan questionnaire</button></div>`}
+ <div class="card"><h2>1. About ${esc(f)}</h2><label>Sex</label>${chips('sex',['Female','Male'])}
+ <div class="grid3">${inp('age','Age','number')}${inp('ht','Height (cm)','number')}${inp('wt','Weight (kg)','number')}</div>
+ <label>Goal</label>${chips('goal',['Fat loss','Muscle gain','Strength','General fitness'])}
+ <label>Activity outside training</label>${chips('act',['Desk job / mostly sitting','On my feet some of the day','Very active job'])}
+ <label>Training experience</label>${chips('exp',['Beginner','Intermediate','Advanced'])}
+ <label>Days per week</label>${chips('days',['2','3','4','5','6'])}
+ <label>Equipment</label>${chips('equip',['Full gym','Home: dumbbells & bands'])}
+ <label>Focus</label>${multi('focus',['Glutes','Legs','Upper body','Back','Core','Strength','Conditioning'])}
+ <label for="bd-inj">Injuries or things to avoid</label><input id="bd-inj" data-bd="inj" value="${esc(i.inj)}" placeholder="e.g. sore left knee, no overhead pressing"></div>
+ <div class="card"><h2>2. Your brief</h2><p class="small" style="margin:0 0 6px">Explain how you want the program, like you would to another coach. Words like <b>upper/lower</b>, <b>full body</b>, <b>push pull</b>, <b>glutes</b>, <b>strength</b>, <b>home</b> and <b>deload</b> shape the draft.</p>
+ <textarea id="bd-brief" rows="4" data-bd="brief" placeholder="e.g. 4 days upper/lower with a glute focus. Progressive overload, add a deload in week 4. Hammer Strength machines where possible.">${esc(i.brief)}</textarea></div>
+ <div class="card"><h2>3. Food</h2><label>Meals a day</label>${chips('meals',['3','4','5'])}
+ <label>Dietary requirements</label>${multi('diet',['Vegetarian','Vegan','Pescatarian','Halal','Dairy-free','Gluten-free'])}
+ <label for="bd-dislike">Doesn\u2019t eat / allergies</label><input id="bd-dislike" data-bd="dislike" value="${esc(i.dislike)}" placeholder="e.g. salmon, mushrooms, nuts">
+ <label for="bd-like">Loves</label><input id="bd-like" data-bd="like" value="${esc(i.like)}" placeholder="e.g. rice bowls, Greek yoghurt"></div>
+ <button class="btn full" data-bdgo>${dr?'Rebuild draft':'Build draft'}</button>
+ ${dr?bdDraftHTML(c,dr):''}`}
+function bdDraftHTML(c,dr){const f=first(c.name),m=dr.mac,t=sumM(dr.meals.flatMap(x=>x[1])),wk=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+ return `<div class="card" style="border:2px solid var(--brand)"><div class="row"><h2>Macros</h2><span class="tag info">Draft</span></div>
+ <div class="mac">${[['kcal','Calories','kcal'],['p','Protein','g'],['c','Carbs','g'],['f','Fat','g']].map(([k,l,u])=>`<div><label for="mk-${k}" style="font-size:12px">${l} (${u})</label><input id="mk-${k}" type="number" data-bdmac="${k}" value="${m[k]}"></div>`).join('')}</div>
+ <p class="small" style="margin:8px 0 0">Mifflin-St Jeor BMR ${m.bmr} kcal × activity = ${m.tdee} kcal maintenance, ${m.adj?Math.round(m.adj*100)+'% for '+esc(S.bd.inp.goal.toLowerCase()):'no change for maintenance'}. Protein ${Math.round(m.p/(+S.bd.inp.wt)*10)/10} g/kg. ${m.flag||''} Estimates only: adjust to your judgement, then tap Rebuild to re-fit the meal plan.</p></div>
+ <div class="card"><h2>Program · ${dr.prog.wos.length} days a week</h2>${dr.prog.notes.length?`<p class="small" style="margin:0 0 6px">${dr.prog.notes.map(esc).join(' ')}</p>`:''}
+ ${dr.prog.wos.map(w=>`<div class="bdx"><b>${wk[w.day]} · ${esc(w.name.split(' · ')[1])}</b><span class="small">${w.ex.map(e=>`${esc(e.n)} ${e.sets}×${e.reps}`).join(' · ')}</span></div>`).join('')}
+ <p class="small" style="margin:8px 0 0">You can change any exercise, set or day in Programs and the client\u2019s calendar after approving.</p></div>
+ <div class="card"><div class="row"><h2>Meal plan</h2><span class="tag">${r0(t.kcal)} kcal · ${r0(t.p)} P · ${r0(t.c)} C · ${r0(t.f)} F</span></div>
+ ${dr.meals.map(([mn,it])=>`<h3 class="sec">${esc(mn)} <span class="small" style="font-family:'DM Sans'">· ${r0(sumM(it).kcal)} kcal</span></h3>${it.map(([id,g])=>`<div class="bdx" style="grid-template-columns:minmax(0,1fr) auto;display:grid;align-items:center"><span>${fthumb(id,30)}${esc(FOODS[id][0])}</span><b>${g} g</b></div>`).join('')}`).join('')}
+ <p class="small" style="margin:8px 0 0">All weights cooked (except oats). Fine-tune grams on the Nutrition tab after approving.</p></div>
+ <button class="btn full" data-bdok>Approve & send to ${esc(f)}</button><p class="small" style="text-align:center">Replaces ${esc(f)}\u2019s current workouts, calendar pattern, calorie target and in-app meal plan.</p>`}
+function bdBuild(){const c=byId(S.build),i=S.bd.inp,keep=S.bd.draft&&S.bd.draft.macEdited?S.bd.draft.mac:null,m=keep||macroCalc(i);if(!m)return toast('Add their height and weight');
+ S.bd.draft={mac:m,macEdited:!!keep,prog:buildProgram(i,c),meals:buildMeals(i,m)};render();setTimeout(()=>{const el=document.querySelector('[data-bdok]');if(el)el.scrollIntoView({behavior:'smooth',block:'center'})},50)}
+function bdApprove(){const c=byId(S.build),dr=S.bd.draft,i=S.bd.inp,f=first(c.name);if(!dr)return;
+ Object.keys(WO).filter(k=>k.startsWith('p_'+c.id+'_')).forEach(k=>delete WO[k]);const pat={};
+ dr.prog.wos.forEach((w,j)=>{const id='p_'+c.id+'_'+j;WO[id]={name:w.name,short:w.short,col:PAL[j%PAL.length],ex:w.ex.map(e=>({...e}))};pat[w.day]=id});
+ c.pat=pat;c.days=dr.prog.wos.length;c.kcal=dr.mac.kcal;c.macros={p:dr.mac.p,c:dr.mac.c,f:dr.mac.f};c.plan=dr.meals.map(([n,it])=>[n,it.map(x=>[x[0],x[1]])]);c.planAt=iso(T0);
+ if(i.sex)c.sex=i.sex;if(i.ht)c.height=i.ht;c.goal=i.goal==='Strength'||i.goal==='General fitness'||i.goal==='Fat loss'||i.goal==='Muscle gain'?i.goal:c.goal;c.onb.program=true;c.onb.meal=true;
+ c.phase=c.phase&&daysLeft(c)>7?c.phase:{name:'Phase 1',start:iso(T0),end:iso(addD(T0,56))};
+ send(c.id,`Hi ${f}! 💜 Your new program and meal plan are ready in the app.\n\n🏋️ ${dr.prog.wos.length} sessions a week: ${dr.prog.wos.map(w=>w.name.split(' · ')[1]).join(', ')}\n🍽️ ${dr.mac.kcal} kcal a day · ${dr.mac.p} g protein\n\nCheck your calendar on the Today screen and your meals in the Food tab. Everything is weighed cooked. Any questions, message me here.`,true);
+ S.bd=null;toast(`Plan approved and sent to ${f}`);return go({build:null,sub:c.id,ptab:'overview'})}
+
 /* ---------- live Google Calendar (read-only) ---------- */
 function findClient(nm){const f=first(String(nm||'')).toLowerCase();return f?C.find(c=>first(c.name).toLowerCase()===f):null}
 function liveSess(c){if(LIVE.state!=='ok')return [];const f=first(c.name).toLowerCase();return LIVE.sess.filter(x=>first(x.name).toLowerCase()===f).map(x=>({...x,att:null})).sort((a,b)=>a.date.localeCompare(b.date)||a.m-b.m)}
@@ -1359,7 +1603,7 @@ function keepFile(file,onUrl,scope){const tmp=URL.createObjectURL(file);if(!wind
  setSave('Uploading…');REAL.upload(path,file).then(u=>{URLMAP[u]='sb://'+path;onUrl(u);setSave('Uploaded ✓');scheduleSave();render()}).catch(e=>{setSave('Upload failed');toast('Couldn\u2019t upload that file. Try again')});return tmp}
 const clean=o=>JSON.parse(JSON.stringify(o,(k,v)=>typeof v==='string'?(URLMAP[v]||(v.startsWith('blob:')?null:v)):v));
 const isThisWeek=d=>{const mon=addD(T0,-((T0.getDay()+6)%7));return !!d&&parse(d)>=mon};
-const LOGK=['ci','ciDone','_logs','lifts','lastWorkout','cyl'];
+const LOGK=['ci','ciDone','_logs','lifts','lastWorkout','cyl','fa'];
 function normC(c){if(c.sex==null)c.sex=c.cyc||c.cyl?'Female':'';const d={w:[],meas:[],steps:[],habits:[],cal:{},onb:{},cyc:null,days:3,type:'Online',goal:'General fitness',kcal:0,water:0,nut:0,missed:null,rpe:null,pb:null,due:false,email:'',phone:'',start:'',height:''};
  for(const k in d)if(c[k]==null)c[k]=JSON.parse(JSON.stringify(d[k]));if(!c.plan)c.plan=[['Breakfast',[]],['Lunch',[]],['Snack',[]],['Dinner',[]]];return c}
 function mergeLogs(c,L){c._logs=L||{};if(!L)return c;
@@ -1368,7 +1612,7 @@ function mergeLogs(c,L){c._logs=L||{};if(!L)return c;
  (L.meas||[]).forEach(e=>{const ex=c.meas.find(m=>m.date===e.date);if(ex){for(const k in e)if(ex[k]==null)ex[k]=e[k]}else c.meas.push({...e,src:'client'})});
  c.meas.sort((a,b)=>a.date.localeCompare(b.date));c.w=c.meas.filter(m=>m.weight!=null).map(m=>m.weight);
  if(L.lastWorkout){c.lastWorkout=L.lastWorkout;c.last=Math.round((T0-parse(L.lastWorkout))/864e5)}
- if(L.cyl)c.cyl=L.cyl;
+ if(L.cyl)c.cyl=L.cyl;if(L.fa)c.fa=L.fa;
  if(L.rpe!=null)c.rpe=L.rpe;if(L.pb)c.pb=L.pb;if(L.lifts)c.lifts=L.lifts;return c}
 async function resolveFiles(obj){const paths=new Set();JSON.stringify(obj,(k,v)=>{if(typeof v==='string'&&v.startsWith('sb://'))paths.add(v.slice(5));return v});
  if(!paths.size)return obj;let map={};try{map=await REAL.sign([...paths])}catch(e){}
@@ -1378,10 +1622,10 @@ function buildDocs(){const d={};
   d.state=clean({leads:S.leads,sched:S.sched,tpl:S.tpl,auto:S.auto,autolog:S.autolog,done:S.done,ah:S.ah});
   const lb={};S.chals.forEach(ch=>{lb[ch.id]=ch.members.map(id=>byId(id)).filter(Boolean).map(c=>({id:c.id,n:first(c.name)+' '+((c.name.split(' ')[1]||'')[0]||'')+'.',p:(S.pts[c.id]||0)-(ch.base[c.id]||0),ava:c.ava||null,avc:c.avc||null}))});
   const cf={};Object.keys(FOODS).filter(k=>/^c\d/.test(k)).forEach(k=>cf[k]={f:FOODS[k],br:BR[k]||null,sv:SV[k]||null});
-  d.shared=clean({forms:S.forms,wo:WO,chals:S.chals,onb:ONB,libv:LIBV,foods:cf,lb});
+  d.shared=clean({fimg:FIMG,forms:S.forms,wo:WO,chals:S.chals,onb:ONB,libv:LIBV,foods:cf,lb});
   C.forEach(c=>{const o={};for(const k in c)if(!LOGK.includes(k))o[k]=c[k];d['c:'+c.id]={email:c.email||null,data:clean(o)}});
  }else{const c=byId(ME);const cf={};Object.keys(FOODS).filter(k=>/^c\d/.test(k)).forEach(k=>cf[k]={f:FOODS[k],br:BR[k]||null,sv:SV[k]||null});
-  d.logs=clean({cyl:c.cyl||null,sex:c.sex||null,ci:c.ci||null,photo:c.photo||null,ava:c.ava||null,avc:c.avc||null,avSet:true,meas:c.meas.filter(m=>m.src==='client'),lastWorkout:c.lastWorkout||null,rpe:c.rpe,pb:c.pb||null,lifts:c.lifts||{},pts:S.pts[ME]||0,
+  d.logs=clean({fa:c.fa||null,hh:S.hh||{},cyl:c.cyl||null,sex:c.sex||null,ci:c.ci||null,photo:c.photo||null,ava:c.ava||null,avc:c.avc||null,avSet:true,meas:c.meas.filter(m=>m.src==='client'),lastWorkout:c.lastWorkout||null,rpe:c.rpe,pb:c.pb||null,lifts:c.lifts||{},pts:S.pts[ME]||0,
    flog:{date:iso(T0),items:S.flog},water:{date:iso(T0),v:S.water},hdone:{date:iso(T0),map:S.hdone},recent:S.recent,foods:cf,sum:S.sum?{...S.sum,date:iso(T0)}:null});}
  return d}
 function scheduleSave(){if(!LOADED||!window.REAL)return;clearTimeout(saveT);saveT=setTimeout(saveNow,1200)}
@@ -1417,7 +1661,7 @@ function confirmBox(c){if(S._rmok===c.id){S._rmok=null;return true}S._rmok=c.id;
 function applyBoot(B){
  if(window.__URLS)for(const p in window.__URLS)URLMAP[window.__URLS[p]]='sb://'+p;
  SESS.length=0;S.sched=[];S.leads=[];S.feed=[];S.autolog=[];S.done={};S.chals=[];S.msgs={};S.pts={};S.checkins=[];S.sum=null;S.steps=0;S.water=0;S.hdone={};S.recent=[];S.fbonus=false;S.ah=false;
- const sh=B.shared||{};if(sh.forms)S.forms=sh.forms;if(sh.wo){for(const k in WO)delete WO[k];Object.assign(WO,sh.wo)}if(Array.isArray(sh.onb)&&sh.onb.length){ONB.length=0;sh.onb.forEach(x=>ONB.push(x))}
+ const sh=B.shared||{};if(sh.forms)S.forms=sh.forms;for(const k in FORMS)if(!S.forms[k])S.forms[k]=JSON.parse(JSON.stringify(FORMS[k]));if(sh.fimg)Object.assign(FIMG,sh.fimg);if(sh.wo){for(const k in WO)delete WO[k];Object.assign(WO,sh.wo)}if(Array.isArray(sh.onb)&&sh.onb.length){ONB.length=0;sh.onb.forEach(x=>ONB.push(x))}
  if(sh.libv)Object.assign(LIBV,sh.libv);if(sh.chals)S.chals=sh.chals;
  const addFoods=cf=>{for(const k in (cf||{})){const x=cf[k];FOODS[k]=x.f;if(x.br)BR[k]=x.br;if(x.sv)SV[k]=x.sv}};addFoods(sh.foods);
  C.length=0;const logsBy={};(B.logs||[]).forEach(l=>logsBy[l.client_id]=l.data||{});
@@ -1429,7 +1673,7 @@ function applyBoot(B){
  }else{const r=B.client;const c=normC({...r.data,id:r.id});c._userId=r.user_id;const L=B.logs&&B.logs[0]?B.logs[0].data||{}:{};mergeLogs(c,L);C.push(c);ME=c.id;S.mode='client';S.msgs[ME]=S.msgs[ME]||[];
   S.pts[ME]=L.pts||0;addFoods(L.foods);if(L.recent)S.recent=L.recent;const td=iso(T0);
   S.flog=L.flog&&L.flog.date===td?L.flog.items:c.plan.map(m=>m[1].map(([f,g])=>({f,g,ok:false})));S.water=L.water&&L.water.date===td?L.water.v:0;S.hdone=L.hdone&&L.hdone.date===td?L.hdone.map:{};
-  S.sum=L.sum&&L.sum.date===td?L.sum:null;if(c.lifts)Object.values(WO).forEach(w=>w.ex.forEach(e=>{const x=c.lifts[e.n];if(x){e.kg=x.kg;e.best=x.best}}));
+  S.sum=L.sum&&L.sum.date===td?L.sum:null;S.hh=L.hh||{};if(c.lifts)Object.values(WO).forEach(w=>w.ex.forEach(e=>{const x=c.lifts[e.n];if(x){e.kg=x.kg;e.best=x.best}}));
   S.lb=sh.lb||{};
   board=function(me){const ch=S.chals.find(x=>x.members.includes(me));if(!ch)return '<p class="muted">No challenge right now.</p>';const rows=(S.lb[ch.id]||[]).map(x=>x.id===me?{...x,p:S.pts[me]-(ch.base[me]||0),you:true}:x).sort((a,b)=>b.p-a.p);
    return `<div class="hello"><h1>${esc(ch.name)}</h1><p>${chWeek(ch)}</p></div><div class="card"><h2>Leaderboard</h2>${rows.map((x,i)=>`<div class="lb${x.you?' you':''}"><span class="n">${i+1}</span>${avHTML({name:x.n,ava:x.ava,avc:x.avc},40)}<span><b>${x.you?'You':esc(x.n)}</b></span><span class="p">${x.p} pts</span></div>`).join('')}</div><div class="card"><h2>How to earn points</h2>${RULES}</div>`}}
