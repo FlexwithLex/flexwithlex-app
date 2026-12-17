@@ -16,7 +16,7 @@ const admin = createClient(url, key, { auth: { persistSession: false, autoRefres
 
 // ---------- Google Calendar (secret iCal address) ----------
 const TZ = 'Australia/Sydney';
-const pad = (n: number) => String(n).padStart(2, '0');
+
 function wallFromUTC(d: Date) {
   const f = new Intl.DateTimeFormat('en-AU', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
   const p: Record<string, string> = {}; f.formatToParts(d).forEach((x) => (p[x.type] = x.value));
@@ -92,6 +92,68 @@ function calendarEvents(text: string, from: string, to: string) {
 }
 const okIcal = (u: string) => /^https:\/\/calendar\.google\.com\/calendar\/ical\/[^\s]+\.ics$/.test(u);
 
+
+// ---------- Food search: FatSecret (if keys are set) + Open Food Facts (Australia) ----------
+const UA = 'FlexWithLex/1.0 (flexwithlex_syd@yahoo.com.au)';
+const enc3986 = (x: string) => encodeURIComponent(x).replace(/[!'()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase());
+async function hmacSha1(key: string, msg: string) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(key), { name: 'HMAC', hash: 'SHA-1' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(msg));
+  return btoa(String.fromCharCode(...new Uint8Array(sig)));
+}
+async function fatsecret(q: string, key: string, secret: string, region: boolean) {
+  const url = 'https://platform.fatsecret.com/rest/server.api';
+  const p: Record<string, string> = { method: 'foods.search', search_expression: q, format: 'json', max_results: '20',
+    oauth_consumer_key: key, oauth_nonce: crypto.randomUUID().replace(/-/g, ''), oauth_signature_method: 'HMAC-SHA1', oauth_timestamp: String(Math.floor(Date.now() / 1000)), oauth_version: '1.0' };
+  if (region) { p.region = 'AU'; p.language = 'en'; }
+  const norm = Object.keys(p).sort().map((k) => enc3986(k) + '=' + enc3986(p[k])).join('&');
+  p.oauth_signature = await hmacSha1(enc3986(secret) + '&', 'GET&' + enc3986(url) + '&' + enc3986(norm));
+  const r = await fetch(url + '?' + Object.keys(p).map((k) => enc3986(k) + '=' + enc3986(p[k])).join('&'));
+  const j = await r.json();
+  if (j.error) throw new Error(j.error.message || 'fatsecret');
+  let list = j.foods && j.foods.food ? j.foods.food : [];
+  if (!Array.isArray(list)) list = [list];
+  const out: any[] = [];
+  for (const f of list) {
+    const d = String(f.food_description || '');
+    const m = d.match(/^Per\s+(.+?)\s+-\s+Calories:\s*([\d.]+)kcal\s*\|\s*Fat:\s*([\d.]+)g\s*\|\s*Carbs:\s*([\d.]+)g\s*\|\s*Protein:\s*([\d.]+)g/i);
+    if (!m) continue;
+    const per = m[1], kc = +m[2], fat = +m[3], carb = +m[4], pro = +m[5];
+    const g100 = /^100\s*g$/i.test(per), gm = per.match(/^([\d.]+)\s*g$/i);
+    if (g100) out.push({ name: f.food_name, brand: f.brand_name || '', kcal: kc, p: pro, c: carb, f: fat, serve: null, src: 'fatsecret' });
+    else if (gm && +gm[1] > 0) { const k = 100 / +gm[1]; out.push({ name: f.food_name, brand: f.brand_name || '', kcal: kc * k, p: pro * k, c: carb * k, f: fat * k, serve: [per, +gm[1]], src: 'fatsecret' }); }
+    else out.push({ name: f.food_name, brand: f.brand_name || '', kcal: kc, p: pro, c: carb, f: fat, serve: [per.replace(/^1\s+/, ''), 100], src: 'fatsecret' });
+  }
+  return out;
+}
+function offMap(x: any) {
+  const n = x.nutriments || {};
+  let kc = n['energy-kcal_100g'];
+  if (kc == null && n['energy_100g'] != null) kc = n['energy_100g'] / 4.184;
+  if (kc == null || !x.product_name) return null;
+  const brand = Array.isArray(x.brands) ? x.brands.join(', ') : (x.brands || '');
+  const sq = +x.serving_quantity;
+  return { name: String(x.product_name).trim(), brand, kcal: +kc, p: +(n.proteins_100g || 0), c: +(n.carbohydrates_100g || 0), f: +(n.fat_100g || 0), serve: sq > 0 && x.serving_size ? [String(x.serving_size), sq] : null, src: 'off' };
+}
+async function offSearch(q: string) {
+  const fields = 'code,product_name,brands,nutriments,serving_size,serving_quantity';
+  try {
+    const u = 'https://search.openfoodfacts.org/search?page_size=24&fields=' + fields + '&q=' + encodeURIComponent(q + ' AND countries_tags:"en:australia"');
+    const r = await fetch(u, { headers: { 'User-Agent': UA } });
+    if (r.ok) { const j = await r.json(); const hits = (j.hits || j.products || []).map(offMap).filter(Boolean); if (hits.length) return hits; }
+  } catch (_e) { /* fall through */ }
+  const u2 = 'https://world.openfoodfacts.org/cgi/search.pl?search_simple=1&action=process&json=1&page_size=24&tagtype_0=countries&tag_contains_0=contains&tag_0=australia&fields=' + fields + '&search_terms=' + encodeURIComponent(q);
+  const r2 = await fetch(u2, { headers: { 'User-Agent': UA } });
+  const j2 = await r2.json();
+  return (j2.products || []).map(offMap).filter(Boolean);
+}
+async function anyUser(req: Request) {
+  const token = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
+  if (!token) return null;
+  const { data, error } = await admin.auth.getUser(token);
+  return error || !data.user ? null : data.user;
+}
+
 async function callerCoach(req: Request) {
   const token = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
   if (!token) return null;
@@ -125,6 +187,16 @@ Deno.serve(async (req) => {
       return json({ ok: true });
     }
 
+    if (action === 'foodSearch') {
+      if (!(await anyUser(req))) return json({ error: 'Sign in again to search foods.' }, 401);
+      const q = String(body.q || '').trim().slice(0, 80);
+      if (q.length < 2) return json({ items: [] });
+      const items: any[] = []; const key = Deno.env.get('FATSECRET_KEY'), secret = Deno.env.get('FATSECRET_SECRET');
+      if (key && secret) { try { items.push(...await fatsecret(q, key, secret, true)); } catch (_e) { try { items.push(...await fatsecret(q, key, secret, false)); } catch (_e2) { /* ignore */ } } }
+      if (items.length < 12) { try { items.push(...await offSearch(q)); } catch (_e) { /* ignore */ } }
+      const seen = new Set<string>(); const out = items.filter((x) => { const k = (x.brand + '|' + x.name).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+      return json({ items: out.slice(0, 25) });
+    }
     const coach = await callerCoach(req);
     if (!coach) return json({ error: 'Only the coach can do this.' }, 401);
     if (action === 'setCalendar') {
