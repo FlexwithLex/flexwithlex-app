@@ -1303,7 +1303,8 @@ function rebuild(){const seen=new Set(),sess=[],cons=[];
  parts.forEach(list=>(list||[]).forEach(e=>{if(!e||seen.has(e.id)||e.status==='cancelled'||!e.start||!e.start.dateTime)return;seen.add(e.id);
   const t=String(e.summary||'').trim(),dt=new Date(e.start.dateTime),date=iso(dt),m=dt.getHours()*60+dt.getMinutes(),where=String(e.location||'').trim();
   if(/consult/i.test(t)){const pm=t.match(/\(([^)]+)\)/),d=strip(e.description),em=d.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/),ph=d.match(/(\+?61\s?|0)4\d{2}\s?\d{3}\s?\d{3}/);
-   cons.push({id:'gc-'+String(e.id).replace(/[^\w-]/g,'-'),name:tcase(pm?pm[1]:'New lead'),date,m,where:where||'Consult',email:em?em[0]:'',phone:ph?ph[0].replace(/\s/g,''):''});return}
+   const bare=t.replace(/flex\s*with\s*lex|free|pt|personal training|consultation|consult|session|call|online|[-–:|]/gi,' ').trim();
+   cons.push({id:'gc-'+String(e.id).replace(/[^\w-]/g,'-'),name:tcase(pm?pm[1]:(bare||'New lead')),date,m,where:where||'Consult',email:em?em[0]:'',phone:ph?ph[0].replace(/\s/g,''):''});return}
   const sm=t.match(/^(.*?)\s*\b(PT|boxing)\s+session\b/i);
   if(sm)sess.push({name:tcase(sm[1]||''),date,m,what:/boxing/i.test(sm[2])?'Boxing session':'PT session',where:where||'Anytime Fitness Ed.Square'})}));
  LIVE.sess=sess;LIVE.cons=cons;cons.forEach(ensureLead)}

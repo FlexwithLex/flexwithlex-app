@@ -47,6 +47,7 @@ function parseICS(text: string) {
     else if (name === 'DTSTART') cur.start = icsTime(val);
     else if (name === 'RRULE') cur.rrule = val;
     else if (name === 'RECURRENCE-ID') cur.rid = icsTime(val);
+    else if (name === 'ATTENDEE' || name === 'ORGANIZER') { const em = val.replace(/^mailto:/i, '').trim(); if (name === 'ORGANIZER') cur.org = em; else (cur.att = cur.att || []).push(em); }
     else if (name === 'EXDATE') val.split(',').forEach((x) => { const t = icsTime(x); if (t) cur.ex.push(t); });
   }
   return evs;
@@ -86,7 +87,7 @@ function calendarEvents(text: string, from: string, to: string) {
     for (const t of expand(e, from, to)) { if (overrides.has(e.uid + '|' + t)) continue; if (e.status !== 'cancelled') list.push({ ...e, at: t }); }
   }
   return list.sort((a, b) => a.at.localeCompare(b.at)).slice(0, 1500).map((e) => ({
-    id: `${e.uid}|${e.at}`, summary: e.summary || '', description: e.description || '', location: e.location || '', status: 'confirmed', start: { dateTime: e.at },
+    id: `${e.uid}|${e.at}`, summary: e.summary || '', description: (e.description || '') + ((e.att || []).filter((x: string) => x && x !== e.org).length ? '\n' + (e.att || []).filter((x: string) => x !== e.org).join(' ') : ''), location: e.location || '', status: 'confirmed', start: { dateTime: e.at },
   }));
 }
 const okIcal = (u: string) => /^https:\/\/calendar\.google\.com\/calendar\/ical\/[^\s]+\.ics$/.test(u);
