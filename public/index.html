@@ -157,6 +157,7 @@ table.mt{border-collapse:collapse;font-size:14px;min-width:640px;width:100%}.mt 
 .lh{font-size:12px;font-weight:700;color:var(--mute);margin:10px 0 2px;text-transform:none}
 .auto{padding:12px 0;border-top:1px solid var(--line)}.auto:first-of-type{border-top:0}
 .habit{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.habit .meter{margin-top:6px}
+.citab{border-collapse:collapse;font-size:13px;width:100%}.citab th,.citab td{padding:5px 6px;text-align:center;border-bottom:1px solid var(--line)}.citab td:first-child{text-align:left;white-space:nowrap}.citab th{font-weight:600;color:var(--muted);font-size:12px}.lnk{background:none;border:0;padding:0;color:var(--ink);font:inherit;cursor:pointer;text-align:left}
 .fbk{border-color:var(--brand);background:linear-gradient(180deg,var(--glow),var(--card) 70%)}
 .qcard{padding:12px 0;border-top:1px solid var(--line)}.card.qcard{padding:14px 16px;border-top:1px solid var(--line)}
 .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
@@ -489,7 +490,7 @@ let S={swaps:{},xnotes:{},hh:{},mode:'coach',tab:'today',sub:null,ptab:'overview
 const tfmt=m=>{const h=Math.floor(m/60),mm=m%60;return `${(h%12)||12}:${String(mm).padStart(2,'0')}${h<12?'am':'pm'}`};
 
 /* ---------- attention rules ---------- */
-function alerts(){const a=[];
+function alerts(){ciRefresh();const a=[];
  ACTIVE().forEach(c=>{const f=first(c.name);
   if(S.auto.plat&&pl(c))a.push({id:c.id+'-plat',c,col:'var(--alert)',t:`Weight plateau: ${f}`,d:`Steady at ${c.w.at(-1)} kg for 4 weeks on ${c.kcal} kcal. Consider a small calorie drop or more daily steps.`,acts:[['Review nutrition','open',c.id,'nutrition']]});
   if(S.auto.gym&&c.last>=2)a.push({id:c.id+'-gym',c,col:'var(--alert)',t:`No gym in ${c.last} days: ${f}`,d:`Last workout logged ${c.last} days ago${c.missed?' (missed '+c.missed+' yesterday)':''}. ${S.auto.gymAuto?'Auto-nudge goes out at 8pm unless she trains.':''}`,acts:[['Send nudge now','msg',c.id,`Hey ${f}, I haven't seen a workout from you in ${c.last} days. Is everything okay? What's getting in the way this week? Tell me and we'll make a plan that fits. Even 20 minutes counts 💜`]]});
@@ -499,7 +500,7 @@ function alerts(){const a=[];
   FKEYS.forEach(([k,l])=>{const fx=(c.fa||{})[k];if(fx&&(c.faSeen||{})[k]!==fx.date&&ddiff(fx.date,iso(T0))<=14)a.push({id:c.id+'-fa-'+k+'-'+fx.date,c,col:'var(--info)',t:`${l} in: ${f}`,d:k==='phase'?`Rated the phase ${fx.ans.ph_rate||'–'}/10. Next focus: ${fmtAns(fx.ans.ph_next)}.`:k==='mealplan'?'Ready to build their meal plan from their answers.':'Their answers are on their profile.',acts:[['Open answers','open',c.id,'forms']]})});
   if(isF(c)&&S.auto.cyF!==false){const cs=cycStats(c);if(cs&&cs.flags.length)a.push({id:c.id+'-cyf-'+cs.flags.length,c,col:'var(--warn)',t:`Cycle note: ${f}`,d:cs.flags[0]+'. Suggest she checks in with her GP if it continues.',acts:[['Open cycle','open',c.id,'cycle']]})}
   if(c.nut>=2)a.push({id:c.id+'-nut',c,col:'var(--warn)',t:`No food logged: ${f}`,d:`Nothing logged for ${c.nut} days.`,acts:[['Send reminder','msg',c.id,`Hi ${f}, quick reminder to log today's meals. Even a rough log helps us keep your plan on track 🍽️`]]});
-  if(c.due)a.push({id:c.id+'-due',c,col:'var(--warn)',t:`Check-in due: ${f}`,d:'Weekly check-in form not submitted yet.',acts:[['Send reminder','msg',c.id,`Hey ${f}, your weekly check-in is due today. Pop in your weight, measurements and photos when you can 📸`]]});
+  if(c.due){const ms=ciSt(c,ciMon(iso(T0)))==='miss';a.push({id:c.id+'-due',c,col:ms?'var(--alert)':'var(--warn)',t:ms?`Missed check-in: ${f}`:`Check-in due: ${f}`,d:ms?'No check-in this week, so no feedback to give yet.':'Weekly check-in form not submitted yet.',acts:[['Send reminder','msg',c.id,ms?fillT('cimiss',c):`Hey ${f}, your weekly check-in is due today. Pop in your weight, measurements and photos when you can 📸`]]})};
   if(c.rpe>=9)a.push({id:c.id+'-rpe',c,col:'var(--warn)',t:`Hard session: ${f}`,d:`Rated her last workout ${c.rpe}/10. Check recovery and sleep before progressing load.`,acts:[['Message','thread',c.id]]});
   if(S.auto.pb&&c.pb)a.push({id:c.id+'-pb',c,col:'var(--ok)',t:`New PB: ${f}`,d:c.pb,acts:[['Send congrats','msg',c.id,`NEW PB!! ${c.pb} 🎉 So proud of you ${f}, all that consistency is paying off.`]]});
   if(c.ci&&!c.ci.fb&&c.ci.ans&&c.ci.ans.support&&c.ci.ans.support!=='No')a.push({id:c.id+'-sup',c,col:'var(--alert)',t:`${f} asked for ${/Phone/.test(c.ci.ans.support)?'a phone call':'a follow-up message'}`,d:`From her Thursday check-in.${c.phone?' Phone: '+c.phone:''}`,acts:[['Message','thread',c.id]]});
@@ -563,14 +564,37 @@ function autoMatch(k){const A=ACTIVE();for(const x in TPLX)if(!S.tpl[x])S.tpl[x]
  if(k==='gymAuto')return A.filter(c=>c.last>=2);
  if(k==='skip')return A.filter(c=>c.missed&&!(c.last>=2));
  if(k==='nut')return A.filter(c=>c.id===ME?S.flog.flat().every(x=>!x.ok||false)&&false||c.nut>=1:c.nut>=1);
- if(k==='checkin')return A.filter(c=>c.due);if(k==='wt')return A.filter(c=>wDays(c)>=WTD&&!/One-off/.test(c.type));return []}
+ if(k==='checkin')return T0.getDay()===4?A.filter(c=>ciOn(c)&&ciSt(c,ciMon(iso(T0)))==='due'):[];if(k==='cimiss')return A.filter(c=>ciOn(c)&&ciSt(c,ciMon(iso(T0)))==='miss');if(k==='wt')return A.filter(c=>wDays(c)>=WTD&&!/One-off/.test(c.type));return []}
 const fillT=(k,c)=>(S.tpl[k]||TPLX[k]||['',''])[1].replace(/\{wdays\}/g,lastW(c)?wDays(c):'a few').replace(/\{name\}/g,first(c.name)).replace(/\{days\}/g,c.last).replace(/\{workout\}/g,c.missed||'Your workout');
-function runAuto(k){const m=autoMatch(k).filter(c=>!S.autolog.some(x=>x.k===k&&x.cid===c.id));m.forEach(c=>{send(c.id,fillT(k,c)+' (auto)',true);S.autolog.unshift({k,cid:c.id,t:tnow()});if(k==='gymAuto')S.done[c.id+'-gym']=1;if(k==='skip')S.done[c.id+'-miss']=1;if(k==='nut')S.done[c.id+'-nut']=1;if(k==='checkin')S.done[c.id+'-due']=1;if(k==='wt')S.done[c.id+'-wt'+Math.floor(wDays(c)/WTD)]=1});return m.length}
+function runAuto(k){const m=autoMatch(k).filter(c=>!S.autolog.some(x=>x.k===k&&x.cid===c.id));m.forEach(c=>{send(c.id,fillT(k,c)+' (auto)',true);S.autolog.unshift({k,cid:c.id,t:tnow()});if(k==='gymAuto')S.done[c.id+'-gym']=1;if(k==='skip')S.done[c.id+'-miss']=1;if(k==='nut')S.done[c.id+'-nut']=1;if(k==='checkin'||k==='cimiss')S.done[c.id+'-due']=1;if(k==='wt')S.done[c.id+'-wt'+Math.floor(wDays(c)/WTD)]=1});return m.length}
 const CIQ=[['energy','Energy'],['train','Training'],['food','Sticking to my meal plan'],['sleep','Sleep'],['stress','Stress (5 = calm)']];
-const AUTOS=[['gymAuto','No workout in 2 days','Asks what\u2019s getting in the way'],['skip','Scheduled workout not done','Sent the evening of a missed workout'],['nut','No food logged','Sent if nothing is logged by the evening'],['checkin','Thursday check-in reminder','Sent Thursday morning to anyone who hasn\u2019t checked in'],['wt','No weight logged','Sent when a client hasn\u2019t logged their weight for 7+ days']];
-const TPLX={wt:['9:00am','Hi {name}! Quick one: you haven\u2019t logged your weight in {wdays} days. Hop on the scales tomorrow morning (after the bathroom, before food) and pop it in the app on your Today screen \u2696\ufe0f']};
-function ciReview(){const list=ACTIVE().filter(c=>c.ci&&!c.ci.fb),fri=T0.getDay()===5;if(!list.length&&!ACTIVE().some(c=>c.ci))return '';
- return `<div class="card"><div class="row"><h2>Check-ins to review</h2><span class="tag ${fri?'hot':''}">${list.length} · ${fri?'due today':'due Fri'}</span></div>
+const AUTOS=[['gymAuto','No workout in 2 days','Asks what\u2019s getting in the way'],['skip','Scheduled workout not done','Sent the evening of a missed workout'],['nut','No food logged','Sent if nothing is logged by the evening'],['checkin','Thursday check-in reminder','Sent Thursday morning to anyone who hasn\u2019t checked in'],['wt','No weight logged','Sent when a client hasn\u2019t logged their weight for 7+ days'],['cimiss','Missed check-in','Sent 9am Friday to anyone who didn\u2019t check in Thursday']];
+const TPLX={cimiss:['9:00am Fri','Hey {name}, I didn\u2019t get your check-in yesterday so I can\u2019t send your feedback today. Can you fill it in today (Progress tab) and I\u2019ll get your feedback to you as soon as it\u2019s in? 💜'],wt:['9:00am','Hi {name}! Quick one: you haven\u2019t logged your weight in {wdays} days. Hop on the scales tomorrow morning (after the bathroom, before food) and pop it in the app on your Today screen \u2696\ufe0f']};
+const ciMon=d=>{const x=parse(d);return iso(addD(x,-((x.getDay()+6)%7)))};
+const ciOn=c=>!/One-off/.test(c.type||'')&&c.type!=='Face to Face'&&!c.ciOff;
+function ciSent(c,mon){const end=iso(addD(parse(mon),7));const h=[...(c.cih||[]),...(c.ci&&c.ci.date?[c.ci.date]:[])];return h.find(d=>d>=mon&&d<end)||null}
+function ciSt(c,mon){if(!ciOn(c))return 'off';if(c.start&&c.start>iso(addD(parse(mon),3)))return 'pre';
+ const sent=ciSent(c,mon),thisMon=ciMon(iso(T0));if(sent)return (c.fbh&&c.fbh[mon])||(c.fbk&&c.fbk.for&&ciMon(c.fbk.for)===mon)?'fb':'sent';
+ if(mon<thisMon)return 'miss';const dw=T0.getDay();return dw===4?'due':(dw===5||dw===6||dw===0)?'miss':'soon'}
+function ciRefresh(){if(S.auto.cimiss==null)S.auto.cimiss=true;const m=ciMon(iso(T0)),dw=T0.getDay();ACTIVE().forEach(c=>{const st=ciSt(c,m);c.due=(dw===4||dw===5||dw===6||dw===0)&&(st==='due'||st==='miss')})}
+const CIST={fb:['✓💬','var(--ok)','Sent · feedback given'],sent:['✓','var(--info)','Sent · waiting on your feedback'],miss:['✗','var(--alert)','Missed'],due:['•','var(--warn)','Due today'],soon:['–','var(--muted)','Not due yet'],pre:['','var(--muted)','Before they started'],off:['','var(--muted)','No check-ins']};
+function ciReview(){const A=ACTIVE().filter(ciOn);if(!A.length)return '';const mon=ciMon(iso(T0)),dw=T0.getDay();
+ const lastMon=iso(addD(parse(mon),-7)),showMon=(dw>=1&&dw<=3)?lastMon:mon;
+ const g=k=>A.filter(c=>ciSt(c,showMon)===k),fb=g('fb'),wait=g('sent'),miss=g('miss'),due=g('due'),soon=g('soon');
+ const chip=(n,l,col)=>`<div class="stat" style="border-left:3px solid ${col}"><span>${l}</span><b style="color:${col}">${n}</b></div>`;
+ const names=(list,act)=>list.map(c=>`<div class="ex row"><button class="client" data-open="${c.id}" style="padding:0">${avHTML(c,32)}<span><b>${esc(c.name)}</b>${act==='miss'?`<br><span class="small">${(()=>{let n=0,w=showMon;while(n<12&&ciSt(c,w)==='miss'){n++;w=iso(addD(parse(w),-7))}return n>1?n+' weeks in a row':'This week'})()}</span>`:''}</span></button>${act==='miss'?`<button class="btn sm" data-cirem="${c.id}">Send reminder</button>`:''}</div>`).join('');
+ const weeks=[...Array(8)].map((_,i)=>iso(addD(parse(mon),-7*(7-i))));
+ return `<div class="card"><div class="row"><h2>Weekly check-ins</h2><span class="tag">${showMon===mon?'This week':'Last week'} · Thu ${dsh(iso(addD(parse(showMon),3)))}</span></div>
+ <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr))">${chip(fb.length,'Feedback given','var(--ok)')}${chip(wait.length,'Need your feedback','var(--info)')}${chip(miss.length,'Missed','var(--alert)')}${due.length?chip(due.length,'Due today','var(--warn)'):''}${soon.length?chip(soon.length,'Not due yet','var(--muted)'):''}</div>
+ ${miss.length?`<h3 class="sec" style="color:var(--alert)">Missed: no check-in, so no feedback</h3>${names(miss,'miss')}${miss.length>1?`<button class="btn sm ghost" data-ciremall style="margin-top:6px">Remind all ${miss.length}</button>`:''}`:''}
+ ${due.length?`<h3 class="sec" style="color:var(--warn)">Not in yet today</h3>${names(due)}`:''}
+ ${fb.length?`<h3 class="sec" style="color:var(--ok)">Feedback given</h3>${names(fb)}`:''}
+ <p class="small" style="margin:8px 0 0">Clients who haven\u2019t checked in get a reminder at 9am Thursday and a missed check-in message at 9am Friday automatically. Face to Face and one-off clients aren\u2019t included.</p>
+ <button class="btn sm ghost" data-cigrid style="margin-top:6px">${S.ciGrid?'Hide':'Show'} last 8 weeks</button>
+ ${S.ciGrid?`<div style="overflow-x:auto;margin-top:8px"><table class="citab"><tr><th></th>${weeks.map(w=>`<th>${dsh(iso(addD(parse(w),3)))}</th>`).join('')}<th>Rate</th></tr>${A.map(c=>{const ss=weeks.map(w=>ciSt(c,w)),cnt=ss.filter(x=>x==='fb'||x==='sent').length,tot=ss.filter(x=>['fb','sent','miss'].includes(x)).length;return `<tr><td><button class="lnk" data-open="${c.id}">${esc(c.name)}</button></td>${ss.map((x,i)=>`<td title="${CIST[x][2]}" style="color:${CIST[x][1]};font-weight:700">${CIST[x][0]}</td>`).join('')}<td><b>${tot?Math.round(cnt/tot*100)+'%':'–'}</b></td></tr>`}).join('')}</table><p class="small" style="margin:6px 0 0">✓💬 sent + feedback given · ✓ sent, no feedback yet · ✗ missed · – not due yet</p></div>`:''}
+ </div>${ciReviewList()}`}
+function ciReviewList(){const lm=iso(addD(parse(ciMon(iso(T0))),-7));const list=ACTIVE().filter(c=>c.ci&&c.ci.date&&ciMon(c.ci.date)>=lm&&!c.ci.fb&&!(c.fbh&&c.fbh[ciMon(c.ci.date)])&&!(c.fbk&&c.fbk.for===c.ci.date)),fri=T0.getDay()===5;if(!list.length&&!ACTIVE().some(c=>c.ci))return '';
+ return `<div class="card"><div class="row"><h2>Check-ins needing feedback</h2><span class="tag ${fri?'hot':''}">${list.length} · ${fri?'due today':'due Fri'}</span></div>
  ${list.length?list.map(c=>{const x=c.ci,mm=mSeries(c,'weight'),pw=mm.length>1?Math.round((mm.at(-1).weight-mm.at(-2).weight)*10)/10:null,open=S.ciOpen===c.id;return `<div class="ex"><button class="client" data-ciopen="${c.id}" style="padding:0">${avHTML(c)}<span><b>${esc(c.name)}</b><br><span class="small">Sent ${dsh(x.date)}${pw!=null?` · ${pw>0?'+':''}${pw} kg this week`:''}${x.ans&&x.ans.photos?' · '+x.ans.photos+' photos':''}</span></span>${x.ans&&x.ans.support&&x.ans.support!=='No'?`<span class="tag hot">${esc(x.ans.support.replace('Need A ',''))}</span>`:`<span class="tag">${open?'Close':'Review'}</span>`}</button>
   ${open?`<div class="addbox">${(()=>{const qs=S.forms.checkin.q,A=x.ans||{},st=qs.filter(q=>['scale','scale10','yesno','number'].includes(q.type)),tx=qs.filter(q=>['text','single','multi'].includes(q.type)&&A[q.id]!=null&&A[q.id]!==''),ms=qs.filter(q=>q.type==='measure'&&x.m&&x.m[q.key]!=null);
    return `${ms.length?`<p class="small" style="margin:0 0 6px">${ms.map(q=>`${esc(q.label.split(' (')[0])} ${x.m[q.key]}`).join(' · ')}</p>`:''}<div class="grid3">${st.map(q=>`<div class="stat"><span>${esc(q.label.replace(/^On a scale of 1–10, how well did you /,'').replace(/ this week\??$/,'').replace(/^stick to your nutrition plan$/,'Nutrition plan').split(' (')[0])}</span><b>${A[q.id]==null?'–':q.type==='scale'?A[q.id]+'/5':q.type==='scale10'?A[q.id]+'/10':esc(A[q.id])}</b></div>`).join('')}</div>
@@ -1160,7 +1184,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.orm){ONB.splice(+d.orm,1);return render()}
  if(d.omv){const [i,dir]=d.omv.split('|').map(Number),j=i+dir;if(j<0||j>=ONB.length)return;[ONB[i],ONB[j]]=[ONB[j],ONB[i]];return render()}
  if(d.ciopen){S.ciOpen=S.ciOpen===d.ciopen?null:d.ciopen;return render()}
- if(d.fbsend){const c=byId(d.fbsend),v=($('#fb-'+c.id).value||'').trim();if(!v)return toast('Write your feedback first');c.ci.fb=v;c.fbk={text:v,date:dshort(T0),for:c.ci.date};send(c.id,'📝 Your check-in feedback: '+v,true);S.ciOpen=null;toast(`Feedback sent to ${first(c.name)}`);return render()}
+ if('cigrid' in d){S.ciGrid=!S.ciGrid;return render()}
+ if(d.cirem){const c=byId(d.cirem);send(c.id,fillT('cimiss',c),true);S.done[c.id+'-due']=1;toast(`Reminder sent to ${first(c.name)}`);return render()}
+ if('ciremall' in d){const m=autoMatch('cimiss');m.forEach(c=>{send(c.id,fillT('cimiss',c),true);S.done[c.id+'-due']=1});toast(`Sent to ${m.length} client${m.length===1?'':'s'}`);return render()}
+ if(d.fbsend){const c=byId(d.fbsend),v=($('#fb-'+c.id).value||'').trim();if(!v)return toast('Write your feedback first');c.ci.fb=v;c.fbk={text:v,date:dshort(T0),for:c.ci.date};(c.fbh=c.fbh||{})[ciMon(c.ci.date)]=iso(T0);send(c.id,'📝 Your check-in feedback: '+v,true);S.ciOpen=null;toast(`Feedback sent to ${first(c.name)}`);return render()}
  if(d.hdone2){const c=byId(ME),h=c.habits.find(x=>x.id===d.hdone2);S.hdone[d.hdone2]=!S.hdone[d.hdone2];habitSync(c);
   if(S.hdone[d.hdone2]&&h){const st=hStreak(c,h,S.hh),CH=['🙌','💪','✨','🔥','🎉','💜','⭐'];toast([3,7,14,21,30,50,100].includes(st)?`🔥 ${st}-day streak on ${hName(h,1)}! Keep it going`:`${CH[Math.floor(Math.random()*CH.length)]} Nice! ${hName(h,1)} ticked off`)}return render()}
  if('ucal' in d){S.ucal=!S.ucal;return render()}
@@ -1339,7 +1366,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
    if(q.req&&v==null)return toast(`Please answer: ${q.label}`);ans[q.id]=v}
   MK.slice(0,6).forEach(([k])=>{if(!(k in e))e[k]=null});const w=e.weight;
   const first0=!c.ciDone;e.src='client';c.meas=c.meas.filter(m=>m.date!==e.date);c.meas.push(e);if(w!=null){if(first0)c.w.push(w);else c.w[c.w.length-1]=w}if(first0)S.pts[ME]+=15;c.due=false;c.ciDone=true;
-  c.ci={date:iso(T0),m:e,ans};S.cis={};S.feed.unshift([ME,'sent their <b>Thursday check-in</b>.','Just now']);
+  c.ci={date:iso(T0),m:e,ans};c.cih=[...new Set([...(c.cih||[]),iso(T0)])].slice(-60);S.cis={};S.feed.unshift([ME,'sent their <b>Thursday check-in</b>.','Just now']);
   send(ME,`📋 Thursday check-in sent${w!=null?': '+w+' kg':''}${e.waist?', waist '+e.waist+' cm':''}`,false);
   toast(first0?'Check-in sent · Lex replies on Friday · +15 points':'Check-in updated');S.tab='today';return go({ciView:false})}
  if(id==='chf'){const f=S.chform;if(!f.name.trim())return toast('Name the challenge');if(!f.members.length)return toast('Pick at least one client');
@@ -1659,11 +1686,12 @@ function keepFile(file,onUrl,scope){const tmp=URL.createObjectURL(file);if(!wind
  setSave('Uploading…');REAL.upload(path,file).then(u=>{URLMAP[u]='sb://'+path;onUrl(u);setSave('Uploaded ✓');scheduleSave();render()}).catch(e=>{setSave('Upload failed');toast('Couldn\u2019t upload that file. Try again')});return tmp}
 const clean=o=>JSON.parse(JSON.stringify(o,(k,v)=>typeof v==='string'?(URLMAP[v]||(v.startsWith('blob:')?null:v)):v));
 const isThisWeek=d=>{const mon=addD(T0,-((T0.getDay()+6)%7));return !!d&&parse(d)>=mon};
-const LOGK=['ci','ciDone','_logs','lifts','lastWorkout','cyl','fa'];
+const LOGK=['ci','cih','ciDone','_logs','lifts','lastWorkout','cyl','fa'];
 function normC(c){if(c.sex==null)c.sex=c.cyc||c.cyl?'Female':'';const d={w:[],meas:[],steps:[],habits:[],cal:{},onb:{},cyc:null,days:3,type:'Online',goal:'General fitness',kcal:0,water:0,nut:0,missed:null,rpe:null,pb:null,due:false,email:'',phone:'',start:'',height:''};
  for(const k in d)if(c[k]==null)c[k]=JSON.parse(JSON.stringify(d[k]));if(!c.plan)c.plan=[['Breakfast',[]],['Lunch',[]],['Snack',[]],['Dinner',[]]];return c}
 function mergeLogs(c,L){c._logs=L||{};if(!L)return c;addFoodsG(L.foods);
  if(L.ci){const fb=c.fbk&&c.fbk.for===L.ci.date?c.fbk.text:null;c.ci={...L.ci,...(fb?{fb}:{})};c.ciDone=isThisWeek(L.ci.date)}
+ c.cih=[...new Set([...(L.cih||[]),...(L.ci?[L.ci.date]:[])])].sort();
  ['photo','ava','avc'].forEach(k=>{if(L[k]!=null)c[k]=L[k]});if(L.avSet){c.photo=L.photo||null;c.ava=L.ava||null;c.avc=L.avc||null}
  (L.meas||[]).forEach(e=>{const ex=c.meas.find(m=>m.date===e.date);if(ex){for(const k in e)if(ex[k]==null)ex[k]=e[k]}else c.meas.push({...e,src:'client'})});
  c.meas.sort((a,b)=>a.date.localeCompare(b.date));c.w=c.meas.filter(m=>m.weight!=null).map(m=>m.weight);
@@ -1681,7 +1709,7 @@ function buildDocs(){const d={};
   d.shared=clean({fimg:FIMG,forms:S.forms,wo:WO,chals:S.chals,onb:ONB,libv:LIBV,foods:cf,lb});
   C.forEach(c=>{const o={};for(const k in c)if(!LOGK.includes(k))o[k]=c[k];d['c:'+c.id]={email:c.email||null,data:clean(o)}});
  }else{const c=byId(ME);const cf={};Object.keys(FOODS).filter(k=>/^c\d/.test(k)).forEach(k=>cf[k]={f:FOODS[k],br:BR[k]||null,sv:SV[k]||null});
-  d.logs=clean({fa:c.fa||null,hh:S.hh||{},cyl:c.cyl||null,sex:c.sex||null,ci:c.ci||null,photo:c.photo||null,ava:c.ava||null,avc:c.avc||null,avSet:true,meas:c.meas.filter(m=>m.src==='client'),lastWorkout:c.lastWorkout||null,rpe:c.rpe,pb:c.pb||null,lifts:c.lifts||{},pts:S.pts[ME]||0,
+  d.logs=clean({fa:c.fa||null,hh:S.hh||{},cyl:c.cyl||null,sex:c.sex||null,ci:c.ci||null,cih:c.cih||[],photo:c.photo||null,ava:c.ava||null,avc:c.avc||null,avSet:true,meas:c.meas.filter(m=>m.src==='client'),lastWorkout:c.lastWorkout||null,rpe:c.rpe,pb:c.pb||null,lifts:c.lifts||{},pts:S.pts[ME]||0,
    flog:{date:iso(T0),items:S.flog},fhist:fhSave(c),water:{date:iso(T0),v:S.water},hdone:{date:iso(T0),map:S.hdone},recent:S.recent,foods:cf,sum:S.sum?{...S.sum,date:iso(T0)}:null});}
  return d}
 function scheduleSave(){if(!LOADED||!window.REAL)return;clearTimeout(saveT);saveT=setTimeout(saveNow,1200)}

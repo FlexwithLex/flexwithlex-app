@@ -1,0 +1,3 @@
+-- Applied via Supabase: ci_auto_log table, ci_auto_run() function, hourly pg_cron job 'ci-auto-hourly'.
+-- Thursday 9am Sydney: reminder to clients who haven't checked in. Friday 9am: missed check-in message.
+-- Respects coach toggles auto.checkin / auto.cimiss and edited templates tpl.checkin / tpl.cimiss.
