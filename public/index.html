@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FlexWithLex</title>
 <meta name="theme-color" content="#4b1d8f">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{max-width:100%;overflow-x:hidden}body{position:relative}#view,.card,form,label,.ex,.row{min-width:0}#view{overflow-wrap:anywhere}input,select,textarea,button,canvas,img,video,iframe,svg{max-width:100%}input[type=file]{width:100%;font-size:14px;min-width:0}
+
 /* VOICE: a coach's app — warm, direct, motivating, evidence-based
    IDEA: a coach's daily clipboard: schedule, flags to action, then each client's file
    PICTURE: the "needs attention" stack and the client's workout card are the hero of each side
@@ -295,37 +297,26 @@ const FORMS={checkin:{title:'Check-in Form',intro:'Fill this in every Thursday. 
  Q('single','Do you need extra support this week?',{id:'support',opts:['No','Need A Follow Up Message','Need A Phone Call']}),
  Q('single','Mood well being',{id:'mood',opts:['😁 Very Positive','😊 Good','😐 Okay / Neutral','😔 Low','😣 Very Low']}),
  Q('text','What affected your mood this week and how did this affect your training?',{id:'moodwhy'})]},
- welcome:{title:'Personalised Meal Plan & Training Intake',intro:'Welcome to FlexWithLex 💜 This tells Lex how your body uses energy (your TDEE: BMR, food digestion, everyday movement and exercise) so she can set your calories, macros, meal plan and program. Lex is not a dietitian or medical professional: if you have a medical condition, check with a qualified health professional before changing your diet or training.',q:[
- Q('number','Age',{id:'ob_age',req:true}),Q('single','Biological sex assigned at birth',{id:'ob_sex',req:true,opts:['Female','Male']}),
- Q('number','Height in cm',{id:'ob_ht',req:true}),Q('number','Weight in kg',{id:'ob_wt',req:true}),Q('number','Body fat % (if known)',{id:'ob_bf'}),
- Q('number','Goal weight in kg',{id:'ob_gw',req:true}),Q('text','When would you like to achieve this by?',{id:'ob_when',req:true}),
- Q('single','Occupation: how physically active is it?',{id:'ob_occ',req:true,opts:['Sedentary (desk job, mostly sitting)','Lightly active (mostly standing and walking)','Moderately active (regular walking and lifting)','Highly active (physically demanding, heavy lifting)']}),
- Q('single','Primary goal',{id:'ob_goal',req:true,opts:['Mild Weight Loss','Moderate Weight Loss','Aggressive Weight Loss','Body Recomposition','Maintenance','Lean Muscle Gain','Performance/Athletic Goal']}),
+ welcome:{title:'Onboarding form',intro:'Welcome to FlexWithLex 💜 This tells Lex about your goals and training so she can build your program. Your meal plan questions come next. Photos and measurements are done together at your first session.',q:[
+ Q('single','What\u2019s your main goal?',{id:'ob_goal',req:true,opts:['Fat loss','Build muscle','Get stronger','General fitness and health','Sport performance']}),
+ Q('text','Why now? What would success look like in 12 weeks?',{id:'ob_why',req:true}),
  Q('single','Current activity level',{id:'ob_lvl',req:true,opts:['None','Light (1–2x/week)','Moderate (3–4x/week)','Active (5–6x/week)','Very Active (6–7x/week)']}),
- Q('multi','Medical conditions',{id:'ob_med',req:true,opts:['None','PCOS','Type 1 Diabetes','Type 2 Diabetes','Kidney dysfunction','High blood pressure','High cholesterol','Thyroid condition','Coeliac disease','Heart disease','Eating disorder'],other:true}),
- Q('yesno','Are you pregnant or breastfeeding?',{id:'ob_preg',req:true}),Q('text','Supplements you\u2019re currently taking (write "none" if none)',{id:'ob_supp',req:true}),
- Q('single','How many days a week can you train?',{id:'ob_days',req:true,opts:['2','3','4','5','6']}),
  Q('single','Training experience',{id:'ob_exp',req:true,opts:['Beginner (new or under 6 months)','Intermediate (6 months – 2 years)','Advanced (2+ years)']}),
+ Q('single','How many days a week can you train?',{id:'ob_days',req:true,opts:['2','3','4','5','6']}),
  Q('single','Where will you train?',{id:'ob_where',req:true,opts:['Full gym','Home with dumbbells or bands']}),
  Q('multi','What would you most like to focus on?',{id:'ob_focus',opts:['Glutes','Legs','Upper body','Back','Core','Strength','Conditioning']}),
  Q('text','Any injuries or pain to work around? (write "none" if none)',{id:'ob_inj',req:true}),
- Q('single','How many meals a day suits you?',{id:'ob_meals',req:true,opts:['3','4','5']}),
- Q('multi','Dietary requirements',{id:'ob_diet',req:true,opts:['None','Vegetarian','Vegan','Pescatarian','Halal','Dairy-free','Gluten-free'],other:true}),
- Q('text','Allergies or intolerances (write "none" if none)',{id:'ob_allergy',req:true}),
- Q('text','Foods you LOVE and want included',{id:'ob_like',req:true}),Q('text','Foods you don\u2019t like or won\u2019t eat',{id:'ob_dislike',req:true}),
- Q('text','Cultural foods or cuisines you\u2019d like in your plan',{id:'ob_culture'}),
- Q('single','Time to cook on a weeknight',{id:'ob_time',opts:['Under 15 minutes','15–30 minutes','30–60 minutes','I love cooking']}),
- Q('single','Do you meal prep or batch cook?',{id:'ob_prep',req:true,opts:['Yes, every week','Sometimes','Not yet, but I\u2019m willing','No']}),
- Q('multi','Where do you shop?',{id:'ob_shop',opts:['Woolworths','Coles','Aldi','Costco','Local markets'],other:true}),
- Q('single','How often do you eat out or order takeaway?',{id:'ob_out',opts:['Rarely','1–2 times a week','3+ times a week']}),
- Q('single','Alcohol per week',{id:'ob_alc',opts:['None','1–3 drinks','4–7 drinks','8+ drinks']}),
- Q('multi','Biggest struggles with nutrition',{id:'ob_struggle',opts:['Cravings','Hunger','Time','Eating out','Weekends','Emotional eating','Knowing what to eat','Tracking'],other:true}),
- Q('photo','Starting photos (front, side, back)',{id:'ob_photo'})]},
- mealplan:{title:'Personalised Meal Plan Questionnaire',intro:'Answer as honestly as you can. The more Lex knows, the more your plan will fit your real life. Everything in your plan is weighed cooked.',q:[
- Q('number','Age',{id:'mp_age',req:true}),Q('number','Height (cm)',{id:'mp_ht',req:true}),Q('number','Current weight (kg)',{id:'mp_wt',req:true}),Q('number','Goal weight (kg), if you have one',{id:'mp_gw'}),
- Q('single','Main nutrition goal',{id:'mp_goal',req:true,opts:['Fat loss','Build muscle','Maintain and feel better','Performance / energy for training','Healthier eating habits']}),
- Q('single','How active are you outside of training?',{id:'mp_act',req:true,opts:['Desk job / mostly sitting','On my feet some of the day','Very active job (on my feet all day)']}),
- Q('single','Average daily steps',{id:'mp_steps',opts:['Under 5,000','5,000–8,000','8,000–12,000','12,000+','Not sure']}),
+ Q('text','Sports or activities you do outside the gym',{id:'ob_sport'}),
+ Q('text','Anything else Lex should know?',{id:'ob_more'})]},
+ mealplan:{title:'Personalised Meal Plan',intro:'This tells Lex how your body uses energy (your TDEE: BMR, food digestion, everyday movement and exercise) so she can set your calories, macros and meal plan. Everything in your plan is weighed cooked. Lex is not a dietitian or medical professional: if you have a medical condition, check with a qualified health professional before changing your diet.',q:[
+ Q('number','Age',{id:'mp_age',req:true}),Q('single','Biological sex assigned at birth',{id:'mp_sex',req:true,opts:['Female','Male']}),
+ Q('number','Height in cm',{id:'mp_ht',req:true}),Q('number','Weight in kg',{id:'mp_wt',req:true}),Q('number','Body fat % (if known)',{id:'mp_bf'}),
+ Q('number','Goal weight in kg',{id:'mp_gw',req:true}),Q('text','When would you like to achieve this by?',{id:'mp_when',req:true}),
+ Q('single','Occupation: how physically active is it?',{id:'mp_occ',req:true,opts:['Sedentary (desk job, mostly sitting)','Lightly active (mostly standing and walking)','Moderately active (regular walking and lifting)','Highly active (physically demanding, heavy lifting)']}),
+ Q('single','Primary goal',{id:'mp_goal',req:true,opts:['Mild Weight Loss','Moderate Weight Loss','Aggressive Weight Loss','Body Recomposition','Maintenance','Lean Muscle Gain','Performance/Athletic Goal']}),
+ Q('single','Current activity level',{id:'mp_lvl',req:true,opts:['None','Light (1–2x/week)','Moderate (3–4x/week)','Active (5–6x/week)','Very Active (6–7x/week)']}),
+ Q('multi','Medical conditions',{id:'mp_med',req:true,opts:['None','PCOS','Type 1 Diabetes','Type 2 Diabetes','Kidney dysfunction','High blood pressure','High cholesterol','Thyroid condition','Coeliac disease','Heart disease','Eating disorder'],other:true}),
+ Q('yesno','Are you pregnant or breastfeeding?',{id:'mp_preg',req:true}),Q('text','Supplements you\u2019re currently taking (write "none" if none)',{id:'mp_supp',req:true}),
  Q('single','How many meals a day suits you?',{id:'mp_meals',req:true,opts:['3','4','5']}),
  Q('text','What times do you usually eat? (e.g. breakfast 7am, lunch 12:30)',{id:'mp_times'}),
  Q('text','Foods you LOVE and want included',{id:'mp_like',req:true}),Q('text','Foods you don\u2019t like or won\u2019t eat',{id:'mp_dislike',req:true}),
@@ -339,9 +330,8 @@ const FORMS={checkin:{title:'Check-in Form',intro:'Fill this in every Thursday. 
  Q('multi','Where do you shop?',{id:'mp_shop',opts:['Woolworths','Coles','Aldi','Costco','Local markets'],other:true}),
  Q('single','How often do you eat out or order takeaway?',{id:'mp_out',opts:['Rarely','1–2 times a week','3+ times a week']}),
  Q('single','Alcohol per week',{id:'mp_alc',opts:['None','1–3 drinks','4–7 drinks','8+ drinks']}),
- Q('text','Coffee, drinks and snacks you have most days',{id:'mp_snacks'}),
  Q('multi','Biggest struggles with nutrition',{id:'mp_struggle',opts:['Cravings','Hunger','Time','Eating out','Weekends','Emotional eating','Knowing what to eat','Tracking'],other:true}),
- Q('text','Supplements you currently take',{id:'mp_supp'}),Q('text','Anything else Lex should know?',{id:'mp_more'})]},
+ Q('text','Anything else Lex should know?',{id:'mp_more'})]},
  phase:{title:'End of Phase Feedback',intro:'Your phase is wrapping up. Your answers shape your next phase, so be honest. Lex reads every one.',q:[
  Q('scale10','Overall, how would you rate this phase?',{id:'ph_rate',req:true}),
  Q('single','How did the training difficulty feel?',{id:'ph_diff',req:true,opts:['Too easy','About right','Too hard']}),
@@ -520,7 +510,7 @@ function alerts(){ciRefresh();autoSetup();const a=[];
   else if(c.missed)a.push({id:c.id+'-miss',c,col:'var(--alert)',t:`Missed workout: ${f}`,d:`${c.missed} was scheduled yesterday and not logged.`,acts:[['Send nudge','msg',c.id,`Hey ${f}! Missed you yesterday. ${c.missed} is still waiting for you, even a shorter version counts. You've got this 💪`]]});
   {const wd=wDays(c),lw=lastW(c);if(S.auto.wtA!==false&&wd>=WTD&&c.type!=='One-off program'&&c.type!=='One-off meal plan')a.push({id:c.id+'-wt'+Math.floor(wd/WTD),c,col:'var(--warn)',t:`No weight logged: ${f}`,d:lw?`Last weigh-in ${wd} days ago (${lw.weight} kg).`:'No weigh-ins logged yet.',acts:[['Send reminder','msg',c.id,fillT('wt',c)]]})}
   if(S.auto.mp!==false){const sg=mpSuggest(c);if(sg)a.push({id:c.id+'-mp-'+(sg.to||sg.kind)+'-'+(c.ci?c.ci.date:''),c,col:'var(--info)',t:sg.kind==='kcal'?`Meal plan update suggested: ${f}`:sg.kind==='adherence'?`Meal plan adherence low: ${f}`:`Meal plan review due: ${f}`,d:(sg.kind==='kcal'?`${sg.d>0?'Increase':'Decrease'} ${c.kcal} → ${sg.to} kcal (${sg.d>0?'+':''}${sg.d}). Waiting for your approval. `:'')+sg.why.join(' · ')+'.',acts:[['Review','open',c.id,'nutrition']]})}
-  FKEYS.forEach(([k,l])=>{const fx=(c.fa||{})[k];if(fx&&(c.faSeen||{})[k]!==fx.date&&ddiff(fx.date,iso(T0))<=14)a.push({id:c.id+'-fa-'+k+'-'+fx.date,c,col:'var(--info)',t:`${l} in: ${f}`,d:k==='phase'?`Rated the phase ${fx.ans.ph_rate||'–'}/10. Next focus: ${fmtAns(fx.ans.ph_next)}.`:k==='mealplan'?'Ready to build their meal plan from their answers.':k==='welcome'?(obFlags(fx.ans).length?'⚠ '+obFlags(fx.ans).join(' '):c.planAt?'Their plan was set up automatically.':'Their program, macros, meal plan, calendar and habits are drafted. Tap to check and approve.'):'Their answers are on their profile.',acts:k==='welcome'||k==='mealplan'?[['Build plan','build',c.id],['Open answers','open',c.id,'forms']]:[['Open answers','open',c.id,'forms']]})});
+  FKEYS.forEach(([k,l])=>{const fx=(c.fa||{})[k];if(k==='welcome'&&appClient(c)&&(c.fa||{}).mealplan)return;if(fx&&(c.faSeen||{})[k]!==fx.date&&ddiff(fx.date,iso(T0))<=14)a.push({id:c.id+'-fa-'+k+'-'+fx.date,c,col:'var(--info)',t:`${l} in: ${f}`,d:k==='phase'?`Rated the phase ${fx.ans.ph_rate||'–'}/10. Next focus: ${fmtAns(fx.ans.ph_next)}.`:k==='mealplan'&&!appClient(c)?'Ready to build their meal plan from their answers.':(k==='welcome'||k==='mealplan')&&appClient(c)?(!(c.fa||{}).mealplan?'Waiting for their meal plan form, then the plan drafts itself.':!(c.fa||{}).welcome?'Waiting for their onboarding form, then the plan drafts itself.':obFlags(c.fa.mealplan.ans).length?'⚠ '+obFlags(c.fa.mealplan.ans).join(' '):c.planAt?'Their plan was set up automatically.':'Their program, macros, meal plan, calendar and habits are drafted. Tap to check and approve.'):'Their answers are on their profile.',acts:k==='welcome'||k==='mealplan'?[['Build plan','build',c.id],['Open answers','open',c.id,'forms']]:[['Open answers','open',c.id,'forms']]})});
   if(isF(c)&&S.auto.cyF!==false){const cs=cycStats(c);if(cs&&cs.flags.length)a.push({id:c.id+'-cyf-'+cs.flags.length,c,col:'var(--warn)',t:`Cycle note: ${f}`,d:cs.flags[0]+'. Suggest she checks in with her GP if it continues.',acts:[['Open cycle','open',c.id,'cycle']]})}
   if(c.nut>=2)a.push({id:c.id+'-nut',c,col:'var(--warn)',t:`No food logged: ${f}`,d:`Nothing logged for ${c.nut} days.`,acts:[['Send reminder','msg',c.id,`Hi ${f}, quick reminder to log today's meals. Even a rough log helps us keep your plan on track 🍽️`]]});
   if(c.due){const ms=ciSt(c,ciMon(iso(T0)))==='miss';a.push({id:c.id+'-due',c,col:ms?'var(--alert)':'var(--warn)',t:ms?`Missed check-in: ${f}`:`Check-in due: ${f}`,d:ms?'No check-in this week, so no feedback to give yet.':'Weekly check-in form not submitted yet.',acts:[['Send reminder','msg',c.id,ms?fillT('cimiss',c):`Hey ${f}, your weekly check-in is due today. Pop in your weight, measurements and photos when you can 📸`]]})};
@@ -606,10 +596,10 @@ function agrDoc(c){const g=c.sig||{};return `<!DOCTYPE html><html><head><meta ch
  <p style="color:#666;font-size:12px;margin-top:20px">Signed electronically in the FlexWithLex app. Agreement version ${g.ver||AGR.ver}.</p></body></html>`}
 function agrPrint(c){const w=window.open('','_blank');if(!w)return toast('Allow pop-ups to view the agreement');w.document.write(agrDoc(c));w.document.close();setTimeout(()=>{try{w.print()}catch(e){}},400)}
 function setupCard(){const st=(n,t,d)=>`<div class="ex" style="align-items:flex-start;gap:10px;display:flex"><span class="badge" style="position:static;min-width:24px;height:24px;display:inline-grid;place-items:center;background:var(--brand)">${n}</span><span><b>${t}</b><br><span class="small">${d}</span></span></div>`;
- return `<div class="card"><h2>How it works</h2>${st(1,'You add their name and email','The app creates their login and gives you an invite to text or email.')}${st(2,'They sign your agreement in the app',agrReady()?'Live: they read and sign it with their finger. You get a notification and a signed copy you can print.':'Not live yet: finish the agreement below. Until then the app sends your Jotform link.')}${st(3,'They fill in your intake form','Goals, stats, occupation, activity, medical, training and food preferences, plus starting photos.')}${st(4,'The app drafts everything','Calories and macros, program, meal plan, training calendar, daily habits (10K steps, water, log meals, weekly reset) and Phase 1 (8 weeks).')}${st(5,S.auto.autoApprove?'It goes straight to them':'You tap Approve',S.auto.autoApprove?'Plans go live automatically unless they listed a medical condition or pregnancy. Those wait for you.':'You get an alert. Check the draft, change anything, then approve and it\u2019s sent.')}
+ return `<div class="card"><h2>How it works</h2>${st(1,'You add their name and email','The app creates their login and gives you an invite to text or email.')}${st(2,'They sign your agreement in the app',agrReady()?'Live: they read and sign it with their finger. You get a notification and a signed copy you can print.':'Not live yet: finish the agreement below. Until then the app sends your Jotform link.')}${st(3,'They fill in your onboarding and meal plan forms','Onboarding: goals, training and injuries. Then your Personalised Meal Plan form: stats, occupation, activity, medical and food. Photos and measurements stay for their first session.')}${st(4,'The app drafts everything','Calories and macros, program, meal plan, training calendar, daily habits (10K steps, water, log meals, weekly reset) and Phase 1 (8 weeks).')}${st(5,S.auto.autoApprove?'It goes straight to them':'You tap Approve',S.auto.autoApprove?'Plans go live automatically unless they listed a medical condition or pregnancy. Those wait for you.':'You get an alert. Check the draft, change anything, then approve and it\u2019s sent.')}
  <label class="toggle" style="margin-top:10px"><span><b>Approve plans automatically</b><br><span class="small">Off: you check each plan first (recommended). Never automatic for medical flags.</span></span><input type="checkbox" data-autoappr ${S.auto.autoApprove?'checked':''}></label></div>`}
 function agrEditor(){const bad=/⚠ CHECK/.test(S.agrDraft??AGR.text);return `<div class="card"><div class="row"><h2>Coaching agreement</h2>${agrReady()?'<span class="tag good">Live in the app</span>':'<span class="tag hot">Not live yet</span>'}</div>
- <p class="small" style="margin:0 0 8px">Online and Hybrid clients read and sign this in the app before their intake form. Copied from your Jotform agreement.${bad?' <b>Sections 14–19 couldn\u2019t be copied word for word, so they\u2019re marked ⚠ CHECK.</b> Paste your exact wording over them, then tap Save. Until then, clients get your Jotform link instead.':' Editing it creates a new version for future signings; signed copies keep the wording they signed.'} Face to Face clients always get the Jotform link. Use ## for a heading.</p>
+ <p class="small" style="margin:0 0 8px">Online and Hybrid clients read and sign this in the app before their onboarding form. Copied from your Jotform agreement.${bad?' <b>Sections 14–19 couldn\u2019t be copied word for word, so they\u2019re marked ⚠ CHECK.</b> Paste your exact wording over them, then tap Save. Until then, clients get your Jotform link instead.':' Editing it creates a new version for future signings; signed copies keep the wording they signed.'} Face to Face clients always get the Jotform link. Use ## for a heading.</p>
  <textarea id="agr-t" rows="18" style="font:13px/1.45 ui-monospace,monospace">${esc(S.agrDraft??AGR.text)}</textarea>
  <label for="agr-n">Trainer name</label><input id="agr-n" value="${esc(AGR.trName)}">
  <label>Your signature <span class="small">(added to every signed copy)</span></label>${AGR.trSig?`<img src="${AGR.trSig}" alt="Your signature" style="max-height:70px;display:block;background:#fff;border-radius:8px">`:''}
@@ -642,7 +632,7 @@ function approvePlan(c,dr,i,auto){const f=first(c.name);
  if(!c.habits||!c.habits.length){const wg=WG(c);c.habits=DEFHAB.map(n=>n.includes('2 L')&&wg?n.replace('2 L',wg+' L'):n).map(n=>({id:'h'+Math.random().toString(36).slice(2,8),name:n,days:[0,1,2,3,4,5,6],start:iso(T0),adh:null,streak:0,goal:hgoal(n)}));c.onb.habits=true}
  c.autoDraft=null;
  send(c.id,`Hi ${f}! 💜 Your new program and meal plan are ready in the app.\n\n🏋️ ${dr.prog.wos.length} sessions a week: ${dr.prog.wos.map(w=>w.name.split(' · ')[1]).join(', ')}\n🍽️ ${dr.mac.kcal} kcal a day · ${dr.mac.p} g protein\n✅ Daily habits are on your Today screen\n📋 Check-ins are every Thursday and I send feedback Fridays\n\nCheck your calendar on the Today screen and your meals in the Food tab. Everything is weighed cooked. Any questions, message me here.`,true)}
-function autoSetup(){if(S.mode!=='coach')return;ACTIVE().forEach(c=>{if(!appClient(c)||!(c.fa||{}).welcome||c.planAt||c.autoDraft)return;
+function autoSetup(){if(S.mode!=='coach')return;ACTIVE().forEach(c=>{if(!appClient(c)||!(c.fa||{}).welcome||!(c.fa||{}).mealplan||c.planAt||c.autoDraft)return;
  const i=bdDefaults(c),m=macroCalc(i);if(!m)return;const dr={mac:m,macEdited:false,prog:buildProgram(i,c),meals:buildMeals(i,m)};
  if(S.auto.autoApprove&&!(i.flags||[]).length){approvePlan(c,dr,i,true);S.feed.unshift([c.id,`plan was set up automatically from their intake form: ${m.kcal} kcal, ${dr.prog.wos.length} sessions a week.`,'Just now'])}
  else c.autoDraft={inp:i,draft:dr,at:iso(T0)}})}
@@ -862,7 +852,7 @@ function profile(){const c=byId(S.sub),f=first(c.name);
   ${pl(c)?`<p class="small">Weight has stalled for 4 weeks. A common next step is 100–200 kcal less per day, or 2,000 more daily steps.</p>`:''}
   <button class="btn full" data-kcal="${c.id}">Save and notify ${esc(f)}</button></div>`}
  if(S.ptab==='forms'){c.faSeen=c.faSeen||{};const fa=c.fa||{};
-  body=`<div class="card"><h2>Forms</h2><p class="muted" style="margin:0">Welcome shows in ${esc(f)}\u2019s app until it\u2019s filled in. End of phase shows by itself in the last week of a phase. Send any form again whenever you need fresh answers.</p></div>`+FKEYS.map(([k,l])=>{const a=fa[k],due=formsDue(c).includes(k);if(a)c.faSeen[k]=a.date;
+  body=`<div class="card"><h2>Forms</h2><p class="muted" style="margin:0">Online and Hybrid clients see the onboarding form, then the Personalised meal plan form, when they first open the app. End of phase shows by itself in the last week of a phase. Send any form again whenever you need fresh answers.</p></div>`+FKEYS.map(([k,l])=>{const a=fa[k],due=formsDue(c).includes(k);if(a)c.faSeen[k]=a.date;
    return `<div class="card"><div class="row"><h2>${l}</h2><span class="tag ${a?'okl':due?'warn':''}">${a?'Answered':due?'Waiting for '+esc(f):'Not sent'}</span></div>${a?`<details${S.fOpen===k?' open':''}><summary class="small" style="cursor:pointer;font-weight:700;color:var(--brand)">See answers</summary>${ansHTML(k,a)}</details>`:''}
    <div class="grid2" style="margin-top:8px"><button class="btn full ${a?'ghost':''}" data-fsend="${c.id}|${k}">${a?'Send again':due?'Remind them':'Send to '+esc(f)}</button>${k==='mealplan'&&a?`<button class="btn full" data-build="${c.id}">Build plan from answers</button>`:''}</div></div>`}).join('')}
  if(S.ptab==='cycle'){const cs=cycStats(c),cl=c.cyl||{};
@@ -923,7 +913,7 @@ function schForm(c){const o=S.sch,end=addD(parse(o.start),o.weeks*7-1);o.name=o.
 
 /* ---------- coach: programs ---------- */
 function cForms(seg){const fk=S.fkey;
- const chips=`<div class="tabs">${[['checkin','Check-in form'],['welcome','Intake form'],['mealplan','Meal plan form'],['phase','End of phase'],['onb','Onboarding checklist']].map(([k,l])=>`<button data-fkey="${k}" aria-pressed="${fk===k}">${l}</button>`).join('')}</div>`;
+ const chips=`<div class="tabs">${[['checkin','Check-in form'],['welcome','Onboarding form'],['mealplan','Personalised meal plan'],['phase','End of phase'],['onb','Onboarding checklist']].map(([k,l])=>`<button data-fkey="${k}" aria-pressed="${fk===k}">${l}</button>`).join('')}</div>`;
  if(fk==='onb')return `<div class="hello"><h1>Forms</h1><p>Edit what clients fill in and your onboarding steps</p></div>${seg}${chips}
   <div class="card"><h2>Onboarding checklist</h2><p class="muted" style="margin:0">These steps show on every new client\u2019s Onboarding tab. Rename, reorder, add or remove them.</p>
   ${ONB.map(([k,l,h],i)=>`<div class="qcard"><div class="row"><span class="tag">${i+1}${AUTO_ONB.includes(k)?' · ticks itself':''}</span><span class="wrap" style="flex:none"><button class="btn x" data-omv="${i}|-1" aria-label="Move up">↑</button><button class="btn x" data-omv="${i}|1" aria-label="Move down">↓</button><button class="btn x" data-orm="${i}" aria-label="Remove">×</button></span></div>
@@ -1482,7 +1472,7 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
 document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
  if(id==='sendf'){const v=$('#msgin').value.trim();if(!v)return;const who=S.mode==='client'?ME:S.thread;send(who,v,S.mode==='coach');render();return}
  if(id==='genf'){const k=e.target.dataset.fk,def=S.forms[k],ans=readGen(def);if(!ans)return;const c=byId(ME);c.fa=c.fa||{};c.fa[k]={date:iso(T0),ans,ph:k==='phase'&&c.phase?c.phase.name:null};if(k==='welcome')c.onb.welcome=true;S.cis={};
-  send(ME,`📝 Sent: ${def.title}`,false);toast('Sent to Lex 💜');S.tab='today';return go({fView:null})}
+  send(ME,`📝 Sent: ${def.title}`,false);const nx=k==='welcome'&&formsDue(c).includes('mealplan')?'mealplan':null;toast(nx?'Thanks! Now your meal plan questions 💜':'Sent to Lex 💜');S.tab='today';scrollTo(0,0);return go({fView:nx})}
  if(id==='cif'){const def=S.forms.checkin,c=byId(ME),e={date:iso(T0),bf:null,lean:null},ans={};
   for(const q of def.q){const el=$('#ci-'+q.id);let v=null;
    if(q.type==='measure'){v=parseFloat(el.value);v=isNaN(v)?null:v;if(q.key)e[q.key]=v}
@@ -1554,9 +1544,9 @@ function swapOpts(n){const L=libOf(n),mus=L?L[2].split(',')[0].trim().toLowerCas
  const by={};m.forEach(x=>{(by[x[1]]=by[x[1]]||[]).push(x[0])});const out=[];for(let r=0;out.length<8&&r<6;r++)for(const k in by){if(by[k][r]&&out.length<8)out.push(by[k][r])}return out}
 
 /* ---------- client forms (welcome, meal plan, end of phase) ---------- */
-const FKEYS=[['welcome','Intake form'],['mealplan','Meal plan questionnaire'],['phase','End of phase feedback']];
+const FKEYS=[['welcome','Onboarding form'],['mealplan','Personalised meal plan form'],['phase','End of phase feedback']];
 function formsDue(c){const fa=c.fa||{},fs=c.fsend||{},out=[];
- if(!fa.welcome&&!c.noWelcome&&(c.type==='Online'||c.type==='Hybrid'))out.push('welcome');
+ if(!fa.welcome&&!c.noWelcome&&(c.type==='Online'||c.type==='Hybrid'))out.push('welcome');if(!fa.mealplan&&!c.noMp&&(c.type==='Online'||c.type==='Hybrid'||c.type==='One-off meal plan')&&!(c.sent&&c.sent.mealplan))out.push('mealplan');
  if(fs.mealplan&&(!fa.mealplan||fa.mealplan.date<fs.mealplan))out.push('mealplan');
  const dl=daysLeft(c);if(c.phase&&((dl!=null&&dl<=7)||(fs.phase&&fs.phase>=c.phase.start))&&!(fa.phase&&fa.phase.ph===c.phase.name))out.push('phase');return out}
 function formCard(c){const due=formsDue(c);if(!due.length)return '';
@@ -1638,18 +1628,19 @@ const DAYT={lowerG:['Lower · Glutes',['thrust','squat','hinge','lunge','abd','k
 const DAYS_OF={2:[1,4],3:[1,3,5],4:[1,2,4,5],5:[1,2,3,5,6],6:[1,2,3,4,5,6]};
 const OCC=['Sedentary','Lightly active','Moderately active','Highly active'];
 const KGOAL={'Mild Weight Loss':-0.10,'Moderate Weight Loss':-0.18,'Aggressive Weight Loss':-0.25,'Body Recomposition':-0.05,'Maintenance':0,'Lean Muscle Gain':0.08,'Performance/Athletic Goal':0.05};
-function obFlags(a){const f=[],med=(Array.isArray(a.ob_med)?a.ob_med:[]).filter(x=>x!=='None');if(med.length)f.push(`Medical: ${med.join(', ')}. Check they\u2019ve got clearance from their GP or dietitian before setting calories.`);if(a.ob_preg==='Yes')f.push('Pregnant or breastfeeding: no calorie deficit without their GP or dietitian\u2019s guidance.');return f}
+function obFlags(a){const f=[],m=a.mp_med||a.ob_med,med=(Array.isArray(m)?m:[]).filter(x=>x!=='None');if(med.length)f.push(`Medical: ${med.join(', ')}. Check they\u2019ve got clearance from their GP or dietitian before setting calories.`);if((a.mp_preg||a.ob_preg)==='Yes')f.push('Pregnant or breastfeeding: no calorie deficit without their GP or dietitian\u2019s guidance.');return f}
 function bdDefaults(c){const ob=faA(c,'welcome'),mp=faA(c,'mealplan'),w=c.meas&&c.meas.length?c.meas.at(-1).weight:(c.w||[]).at(-1),pk=(...v)=>v.find(x=>x!=null&&x!=='');
- const dl=Array.isArray(ob.ob_diet)?ob.ob_diet:Array.isArray(mp.mp_diet)?mp.mp_diet:[],diet=dl.filter(x=>x!=='None');
- const occ=ob.ob_occ?OCC.find(o=>ob.ob_occ.startsWith(o.split(' ')[0]))||'Lightly active':mp.mp_act?(/Desk/.test(mp.mp_act)?'Sedentary':/Very/.test(mp.mp_act)?'Highly active':'Lightly active'):'Lightly active';
- const kg=ob.ob_goal&&KGOAL[ob.ob_goal]!=null?ob.ob_goal:null;
- const g=kg?(/Loss|Recomp/.test(kg)?'Fat loss':/Muscle/.test(kg)?'Muscle gain':/Perf/.test(kg)?'Strength':'General fitness'):mp.mp_goal?(/Fat/.test(mp.mp_goal)?'Fat loss':/muscle/i.test(mp.mp_goal)?'Muscle gain':/Perf/.test(mp.mp_goal)?'Strength':'General fitness'):c.goal||'Fat loss';
+ const diet=(Array.isArray(mp.mp_diet)?mp.mp_diet:[]).filter(x=>x!=='None');
+ const occ=mp.mp_occ?OCC.find(o=>mp.mp_occ.startsWith(o.split(' ')[0]))||'Lightly active':mp.mp_act?(/Desk/.test(mp.mp_act)?'Sedentary':/Very/.test(mp.mp_act)?'Highly active':'Lightly active'):'Lightly active';
+ const kg=mp.mp_goal&&KGOAL[mp.mp_goal]!=null?mp.mp_goal:null;
+ const og=ob.ob_goal?({'Fat loss':'Fat loss','Build muscle':'Muscle gain','Get stronger':'Strength','Sport performance':'Strength'}[ob.ob_goal]||'General fitness'):null;
+ const g=og||(kg?(/Loss|Recomp/.test(kg)?'Fat loss':/Muscle/.test(kg)?'Muscle gain':/Perf/.test(kg)?'Strength':'General fitness'):c.goal||'Fat loss');
  const kgoal=kg||{'Fat loss':'Moderate Weight Loss','Muscle gain':'Lean Muscle Gain','Strength':'Performance/Athletic Goal'}[g]||'Maintenance';
- const allergy=pk(ob.ob_allergy,mp.mp_allergy);
- return {sex:pk(ob.ob_sex,c.sex==='Male'?'Male':'Female'),age:pk(ob.ob_age,mp.mp_age,''),ht:pk(ob.ob_ht,mp.mp_ht,c.height,''),wt:pk(ob.ob_wt,mp.mp_wt,w,''),bf:pk(ob.ob_bf,''),goal:g,kgoal,act:occ,
+ const allergy=mp.mp_allergy,flags=obFlags(mp);
+ return {sex:pk(mp.mp_sex,c.sex==='Male'?'Male':'Female'),age:pk(mp.mp_age,''),ht:pk(mp.mp_ht,c.height,''),wt:pk(w,mp.mp_wt,''),bf:pk(mp.mp_bf,''),goal:g,kgoal,act:occ,
   exp:ob.ob_exp?ob.ob_exp.split(' ')[0]:'Intermediate',days:String(pk(ob.ob_days,c.days,3)),equip:ob.ob_where&&/Home/.test(ob.ob_where)?'Home: dumbbells & bands':'Full gym',
-  focus:Array.isArray(ob.ob_focus)&&ob.ob_focus.length?ob.ob_focus:['Glutes'],inj:ob.ob_inj&&!/^none$/i.test(ob.ob_inj.trim())?ob.ob_inj:'',brief:'',meals:pk(ob.ob_meals,mp.mp_meals,'4'),diet,
-  dislike:[pk(ob.ob_dislike,mp.mp_dislike),allergy&&!/^none$/i.test(String(allergy).trim())?allergy:''].filter(Boolean).join(', '),like:pk(ob.ob_like,mp.mp_like,''),flags:obFlags(ob),preg:ob.ob_preg==='Yes'}}
+  focus:Array.isArray(ob.ob_focus)&&ob.ob_focus.length?ob.ob_focus:['Glutes'],inj:ob.ob_inj&&!/^none$/i.test(ob.ob_inj.trim())?ob.ob_inj:'',brief:'',meals:pk(mp.mp_meals,'4'),diet,
+  dislike:[mp.mp_dislike,allergy&&!/^none$/i.test(String(allergy).trim())?allergy:''].filter(Boolean).join(', '),like:pk(mp.mp_like,''),flags,preg:mp.mp_preg==='Yes'}}
 function macroCalc(i){const w=+i.wt,h=+i.ht,a=+i.age||30,bf=+i.bf;if(!(w>0&&h>0))return null;
  const kat=bf>=5&&bf<=60,bmr=kat?370+21.6*w*(1-bf/100):10*w+6.25*h-5*a+(i.sex==='Male'?5:-161);
  const base={'Sedentary':1.3,'Lightly active':1.4,'Moderately active':1.5,'Highly active':1.65}[i.act]||1.4,af=Math.round((base+0.04*(+i.days||3))*100)/100,tdee=bmr*af;
@@ -1704,7 +1695,7 @@ function builderView(){const c=byId(S.build),f=first(c.name);if(!S.bd||S.bd.cid!
  const multi=(k,opts)=>`<div class="wrap">${opts.map(v=>`<button type="button" class="chip" data-bdm="${k}|${esc(v)}" aria-pressed="${(i[k]||[]).includes(v)}">${esc(v)}</button>`).join('')}</div>`;
  const inp=(k,l,type,ph)=>`<div><label for="bd-${k}">${l}</label><input id="bd-${k}" ${type?`type="${type}" inputmode="decimal"`:''} data-bd="${k}" value="${esc(i[k]??'')}" placeholder="${ph||''}"></div>`;
  return `<div class="hello"><button class="btn sm ghost" data-back>‹ Back</button><h1 style="margin-top:10px">Build ${esc(f)}\u2019s plan</h1><p>Program, macros and meal plan in one go. Nothing reaches ${esc(f)} until you approve it.</p></div>
- ${S.bd.auto?`<div class="card" style="background:var(--okBg);border-color:var(--ok)"><b>✨ Plan drafted automatically from ${esc(f)}\u2019s intake form.</b> <span class="small">Check it below and tap Approve. Approving also sets their training calendar, daily habits and Phase 1 (8 weeks), and messages them.</span></div>`:''}${(i.flags||[]).length?`<div class="card" style="background:var(--alertBg);border-color:var(--alert)"><b>⚠ Before you build</b>${i.flags.map(x=>`<p style="margin:4px 0 0">${esc(x)}</p>`).join('')}</div>`:''}${(c.fa||{}).welcome?`<div class="card" style="background:var(--okBg);border-color:var(--ok)"><b>✓ Filled in from ${esc(f)}\u2019s intake form</b> <span class="small">(${dshort(parse(c.fa.welcome.date))}). Calories are worked out for you below.</span></div>`:mp?`<div class="card" style="background:var(--okBg);border-color:var(--ok)"><b>✓ Filled in from ${esc(f)}\u2019s meal plan questionnaire</b> <span class="small">(${dshort(parse(mp.date))})</span></div>`:(c.type==='Online'||c.type==='Hybrid')?`<div class="card" style="background:var(--infoBg);border-color:var(--info)"><b>Waiting for ${esc(f)}\u2019s intake form.</b> <span class="small">It\u2019s the first thing they see in the app. When it\u2019s in you\u2019ll get an alert and this page fills itself in, calories included. You can also fill it in yourself now.</span></div>`:`<div class="card" style="background:var(--infoBg);border-color:var(--info)"><b>Face to Face client:</b> <span class="small">fill in their details from the consult. Calories are worked out for you below.</span></div>`}
+ ${S.bd.auto?`<div class="card" style="background:var(--okBg);border-color:var(--ok)"><b>✨ Plan drafted automatically from ${esc(f)}\u2019s intake form.</b> <span class="small">Check it below and tap Approve. Approving also sets their training calendar, daily habits and Phase 1 (8 weeks), and messages them.</span></div>`:''}${(i.flags||[]).length?`<div class="card" style="background:var(--alertBg);border-color:var(--alert)"><b>⚠ Before you build</b>${i.flags.map(x=>`<p style="margin:4px 0 0">${esc(x)}</p>`).join('')}</div>`:''}${(c.fa||{}).welcome?`<div class="card" style="background:var(--okBg);border-color:var(--ok)"><b>✓ Filled in from ${esc(f)}\u2019s onboarding${(c.fa||{}).mealplan?' and meal plan forms':' form'}</b> <span class="small">(${dshort(parse(c.fa.welcome.date))}). Calories are worked out for you below.</span></div>`:mp?`<div class="card" style="background:var(--okBg);border-color:var(--ok)"><b>✓ Filled in from ${esc(f)}\u2019s meal plan questionnaire</b> <span class="small">(${dshort(parse(mp.date))})</span></div>`:(c.type==='Online'||c.type==='Hybrid')?`<div class="card" style="background:var(--infoBg);border-color:var(--info)"><b>Waiting for ${esc(f)}\u2019s onboarding and meal plan forms.</b> <span class="small">They\u2019re the first thing they see in the app. When it\u2019s in you\u2019ll get an alert and this page fills itself in, calories included. You can also fill it in yourself now.</span></div>`:`<div class="card" style="background:var(--infoBg);border-color:var(--info)"><b>Face to Face client:</b> <span class="small">fill in their details from the consult. Calories are worked out for you below.</span></div>`}
  <div class="card"><h2>1. About ${esc(f)}</h2><label>Sex</label>${chips('sex',['Female','Male'])}
  <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(90px,1fr))">${inp('age','Age','number')}${inp('ht','Height (cm)','number')}${inp('wt','Weight (kg)','number')}${inp('bf','Body fat % (optional)','number')}</div>
  <label>Calorie goal</label>${chips('kgoal',Object.keys(KGOAL))}
@@ -1837,7 +1828,7 @@ function mergeLogs(c,L){c._logs=L||{};if(!L)return c;addFoodsG(L.foods);
  c.meas.sort((a,b)=>a.date.localeCompare(b.date));c.w=c.meas.filter(m=>m.weight!=null).map(m=>m.weight);
  if(L.lastWorkout){c.lastWorkout=L.lastWorkout;c.last=Math.round((T0-parse(L.lastWorkout))/864e5)}
  if(L.cyl)c.cyl=L.cyl;if(L.fa)c.fa=L.fa;
- {const ob=faA(c,'welcome');if(ob.ob_sex)c.sex=ob.ob_sex;if(ob.ob_ht&&!c.height)c.height=ob.ob_ht;if(ob.ob_days)c.days=+ob.ob_days;if(ob.ob_wt&&!c.meas.length){c.meas.push({date:c.fa.welcome.date,weight:+ob.ob_wt,waist:null,hips:null,chest:null,arm:null,thigh:null,bf:ob.ob_bf?+ob.ob_bf:null,lean:null,src:'client'});c.w=[+ob.ob_wt]}}
+ {const ob=faA(c,'welcome'),mp=faA(c,'mealplan');if(mp.mp_sex)c.sex=mp.mp_sex;if(mp.mp_ht&&!c.height)c.height=mp.mp_ht;if(ob.ob_days)c.days=+ob.ob_days}
  if(L.rpe!=null)c.rpe=L.rpe;if(L.pb)c.pb=L.pb;if(L.lifts)c.lifts=L.lifts;if(L.sig)c.sig=L.sig;if(L.lh)c.lh=L.lh;return c}
 async function resolveFiles(obj){const paths=new Set();JSON.stringify(obj,(k,v)=>{if(typeof v==='string'&&v.startsWith('sb://'))paths.add(v.slice(5));return v});
  if(!paths.size)return obj;let map={};try{map=await REAL.sign([...paths])}catch(e){}
@@ -1891,7 +1882,7 @@ function confirmBox(c){if(S._rmok===c.id){S._rmok=null;return true}S._rmok=c.id;
 function applyBoot(B){
  if(window.__URLS)for(const p in window.__URLS)URLMAP[window.__URLS[p]]='sb://'+p;
  SESS.length=0;S.sched=[];S.leads=[];S.feed=[];S.autolog=[];S.done={};S.chals=[];S.msgs={};S.pts={};S.checkins=[];S.sum=null;S.steps=0;S.water=0;S.hdone={};S.recent=[];S.fbonus=false;S.ah=false;
- const sh=B.shared||{};if(sh.agr)AGR=Object.assign(AGR,sh.agr);if(sh.forms)S.forms=sh.forms;for(const k in FORMS)if(!S.forms[k])S.forms[k]=JSON.parse(JSON.stringify(FORMS[k]));if(!S.forms.welcome.q.some(q=>q.id==='ob_age'))S.forms.welcome=JSON.parse(JSON.stringify(FORMS.welcome));if(sh.fimg)Object.assign(FIMG,sh.fimg);if(sh.wo){for(const k in WO)delete WO[k];Object.assign(WO,sh.wo)}addExtras();if(Array.isArray(sh.onb)&&sh.onb.length){ONB.length=0;sh.onb.forEach(x=>ONB.push(x))}
+ const sh=B.shared||{};if(sh.agr)AGR=Object.assign(AGR,sh.agr);if(sh.forms)S.forms=sh.forms;for(const k in FORMS)if(!S.forms[k])S.forms[k]=JSON.parse(JSON.stringify(FORMS[k]));if(!S.forms.welcome.q.some(q=>q.id==='ob_why'))S.forms.welcome=JSON.parse(JSON.stringify(FORMS.welcome));if(!S.forms.mealplan.q.some(q=>q.id==='mp_occ'))S.forms.mealplan=JSON.parse(JSON.stringify(FORMS.mealplan));if(sh.fimg)Object.assign(FIMG,sh.fimg);if(sh.wo){for(const k in WO)delete WO[k];Object.assign(WO,sh.wo)}addExtras();if(Array.isArray(sh.onb)&&sh.onb.length){ONB.length=0;sh.onb.forEach(x=>ONB.push(x))}
  if(sh.libv)Object.assign(LIBV,sh.libv);if(sh.chals)S.chals=sh.chals;
  const addFoods=cf=>{for(const k in (cf||{})){const x=cf[k];FOODS[k]=x.f;if(x.br)BR[k]=x.br;if(x.sv)SV[k]=x.sv}};addFoods(sh.foods);
  C.length=0;const logsBy={};(B.logs||[]).forEach(l=>logsBy[l.client_id]=l.data||{});
@@ -1908,7 +1899,7 @@ function applyBoot(B){
   board=function(me){const ch=S.chals.find(x=>x.members.includes(me));if(!ch)return '<p class="muted">No challenge right now.</p>';const rows=(S.lb[ch.id]||[]).map(x=>x.id===me?{...x,p:S.pts[me]-(ch.base[me]||0),you:true}:x).sort((a,b)=>b.p-a.p);
    return `<div class="hello"><h1>${esc(ch.name)}</h1><p>${chWeek(ch)}</p></div><div class="card"><h2>Leaderboard</h2>${rows.map((x,i)=>`<div class="lb${x.you?' you':''}"><span class="n">${i+1}</span>${avHTML({name:x.n,ava:x.ava,avc:x.avc},40)}<span><b>${x.you?'You':esc(x.n)}</b></span><span class="p">${x.p} pts</span></div>`).join('')}</div><div class="card"><h2>How to earn points</h2>${RULES}</div>`}}
  S.tab='today';S.sub=null;S.thread=null;S.fView=null;
- if(B.role!=='coach'){const me=byId(ME);if(me&&agrNeeded(me))S.agrView=1;if(me&&formsDue(me).includes('welcome'))S.fView='welcome'}
+ if(B.role!=='coach'){const me=byId(ME);if(me&&agrNeeded(me))S.agrView=1;const fd=me?formsDue(me):[];S.fView=fd.includes('welcome')?'welcome':fd.includes('mealplan')?'mealplan':null}
  const who=document.getElementById('whoami');if(who)who.textContent=B.role==='coach'?'Coach':'';
  if(window.__MOCK_SB)window.__dbg=x=>eval(x);
  if(window.REAL&&!window.__MOCK_SB)pushCheck().then(()=>render());setTimeout(()=>{openFromUrl(location.href);if(location.search.includes('chat='))history.replaceState(null,'','/')},0);
