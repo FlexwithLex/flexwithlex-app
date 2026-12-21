@@ -1,0 +1,1 @@
+-- Applied via Supabase: steps_log (client + coach RLS) and step_tokens (server only) for iPhone Shortcut step syncing.

@@ -197,6 +197,15 @@ Deno.serve(async (req) => {
       const seen = new Set<string>(); const out = items.filter((x) => { const k = (x.brand + '|' + x.name).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
       return json({ items: out.slice(0, 25) });
     }
+    if (action === 'stepToken') {
+      const u = await anyUser(req);
+      if (!u) return json({ error: 'Sign in again.' }, 401);
+      const { data: pr } = await admin.from('profiles').select('client_id').eq('id', u.id).maybeSingle();
+      if (!pr || !pr.client_id) return json({ error: 'Only clients can sync steps.' }, 403);
+      let { data: tk } = await admin.from('step_tokens').select('token').eq('client_id', pr.client_id).maybeSingle();
+      if (!tk) { const token = crypto.randomUUID().replace(/-/g, ''); await admin.from('step_tokens').insert({ client_id: pr.client_id, token }); tk = { token }; }
+      return json({ url: `${url}/functions/v1/steps?t=${tk.token}&s=` });
+    }
     const coach = await callerCoach(req);
     if (!coach) return json({ error: 'Only the coach can do this.' }, 401);
     if (action === 'setCalendar') {

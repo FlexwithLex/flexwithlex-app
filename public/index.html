@@ -14,7 +14,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{max-width:100%;overflow-x:hidden}body{position:relative}#view,.card,form,label,.ex,.row{min-width:0}#view{overflow-wrap:anywhere}input,select,textarea,button,canvas,img,video,iframe,svg{max-width:100%}input[type=file]{width:100%;font-size:14px;min-width:0}@media(max-width:700px){input,select,textarea{font-size:16px!important}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body .btn[data-back],body .btn[data-xwback],body .btn[data-fclose],body .btn[data-impx]{background:var(--brand);color:var(--on);border:0;font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);position:sticky;top:10px;z-index:6}
+.vthumb{flex:none;width:58px;height:44px;border-radius:10px;border:2px solid var(--brand);background:var(--brand);color:#fff;position:relative;overflow:hidden;padding:0;cursor:pointer}
+.vthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}.vthumb span{position:relative;font-size:18px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.att{font-weight:500;color:var(--muted);font-size:13px}
+.bd-wrap{display:grid;grid-template-columns:1fr 90px 1fr;gap:8px;align-items:start}.bd-col{display:grid;gap:8px}.bd-fig{width:100%;color:var(--muted)}
+.bd-f{display:grid;gap:2px;font-size:13px;margin:0}.bd-in{display:flex;align-items:center;gap:4px}.bd-in input{padding:8px;min-width:0}.bd-in i{font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap;flex:none}
+@media(max-width:420px){.bd-wrap{grid-template-columns:1fr 1fr}.bd-fig{display:none}}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.mtile{border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:grid;gap:2px}.mtile b{font-size:18px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}.pimg{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;background:var(--line)}html,body{max-width:100%;overflow-x:hidden}body{position:relative}#view,.card,form,label,.ex,.row{min-width:0}#view{overflow-wrap:anywhere}input,select,textarea,button,canvas,img,video,iframe,svg{max-width:100%}input[type=file]{width:100%;font-size:14px;min-width:0}@media(max-width:700px){input,select,textarea{font-size:16px!important}}
 
 /* VOICE: a coach's app — warm, direct, motivating, evidence-based
    IDEA: a coach's daily clipboard: schedule, flags to action, then each client's file
@@ -317,44 +326,75 @@ const FORMS={checkin:{title:'Check-in Form',intro:'Fill this in every Thursday. 
  Q('text','Any injuries or pain to work around? (write "none" if none)',{id:'ob_inj',req:true}),
  Q('text','Sports or activities you do outside the gym',{id:'ob_sport'}),
  Q('text','Anything else Lex should know?',{id:'ob_more'})]},
- mealplan:{title:'Personalised Meal Plan',intro:'This tells Lex how your body uses energy (your TDEE: BMR, food digestion, everyday movement and exercise) so she can set your calories, macros and meal plan. Everything in your plan is weighed cooked. Lex is not a dietitian or medical professional: if you have a medical condition, check with a qualified health professional before changing your diet.',q:[
- Q('number','Age',{id:'mp_age',req:true}),Q('single','Biological sex assigned at birth',{id:'mp_sex',req:true,opts:['Female','Male']}),
- Q('number','Height in cm',{id:'mp_ht',req:true}),Q('number','Weight in kg',{id:'mp_wt',req:true}),Q('number','Body fat % (if known)',{id:'mp_bf'}),
+ mealplan:{v:2,title:'Personalised Meal Plan',intro:'This tells Lex how your body uses energy (your TDEE: BMR, food digestion, everyday movement and exercise) so she can set your calories, macros and meal plan. Everything in your plan is weighed cooked. Lex is not a dietitian or medical professional: if you have a medical condition, check with a qualified health professional before changing your diet.',q:[
+ Q('number','Age',{id:'mp_age',req:true}),Q('single','Biological gender assigned at birth',{id:'mp_sex',req:true,opts:['Female','Male']}),
+ Q('number','Height in cm',{id:'mp_ht',req:true}),Q('number','Weight in kg',{id:'mp_wt',req:true}),Q('number','Body fat % if known',{id:'mp_bf'}),
  Q('number','Goal weight in kg',{id:'mp_gw',req:true}),Q('text','When would you like to achieve this by?',{id:'mp_when',req:true}),
- Q('single','Occupation: how physically active is it?',{id:'mp_occ',req:true,opts:['Sedentary (desk job, mostly sitting)','Lightly active (mostly standing and walking)','Moderately active (regular walking and lifting)','Highly active (physically demanding, heavy lifting)']}),
- Q('single','Primary goal',{id:'mp_goal',req:true,opts:['Mild Weight Loss','Moderate Weight Loss','Aggressive Weight Loss','Body Recomposition','Maintenance','Lean Muscle Gain','Performance/Athletic Goal']}),
+ Q('single','Occupation (how physically active)',{id:'mp_occ',req:true,opts:['Sedentary (e.g. desk job, sitting 6+ hours)','Lightly active (e.g. teacher, retail: mostly standing, walking)','Moderately active (e.g. nurse, hospitality: on your feet and moving most of the day)','Highly active (e.g. tradie, labourer: physically demanding work)']}),
+ Q('single','Primary goal',{id:'mp_goal',req:true,opts:['Mild Weight Loss – 0.25–0.5 kg/week','Moderate Weight Loss – 0.5–1 kg/week','Aggressive Weight Loss – 1+ kg/week','Body Recomposition – Lose fat & gain muscle (weight may stay similar)','Maintenance','Lean Muscle Gain – 0.25–0.5 kg/week gain','Performance/Athletic Goal']}),
  Q('single','Current activity level',{id:'mp_lvl',req:true,opts:['None','Light (1–2x/week)','Moderate (3–4x/week)','Active (5–6x/week)','Very Active (6–7x/week)']}),
  Q('multi','Medical conditions',{id:'mp_med',req:true,opts:['None','PCOS','Type 1 Diabetes','Type 2 Diabetes','Kidney dysfunction','High blood pressure','High cholesterol','Thyroid condition','Coeliac disease','Heart disease','Eating disorder'],other:true}),
- Q('yesno','Are you pregnant or breastfeeding?',{id:'mp_preg',req:true}),Q('text','Supplements you\u2019re currently taking (write "none" if none)',{id:'mp_supp',req:true}),
- Q('single','How many meals a day suits you?',{id:'mp_meals',req:true,opts:['3','4','5']}),
- Q('text','What times do you usually eat? (e.g. breakfast 7am, lunch 12:30)',{id:'mp_times'}),
- Q('text','Foods you LOVE and want included',{id:'mp_like',req:true}),Q('text','Foods you don\u2019t like or won\u2019t eat',{id:'mp_dislike',req:true}),
- Q('multi','Dietary requirements',{id:'mp_diet',req:true,opts:['None','Vegetarian','Vegan','Pescatarian','Halal','Dairy-free','Gluten-free'],other:true}),
- Q('text','Allergies or intolerances (write "none" if none)',{id:'mp_allergy',req:true}),Q('text','Cultural foods or cuisines you\u2019d like in your plan',{id:'mp_culture'}),
- Q('single','Time to cook on a weeknight',{id:'mp_time',opts:['Under 15 minutes','15–30 minutes','30–60 minutes','I love cooking']}),
- Q('single','Do you meal prep or batch cook?',{id:'mp_prep',req:true,opts:['Yes, every week','Sometimes','Not yet, but I\u2019m willing','No']}),
- Q('single','Who do you cook for?',{id:'mp_for',opts:['Just me','Me and my partner','My family (including kids)']}),
- Q('multi','Kitchen equipment you have',{id:'mp_kit',opts:['Oven','Air fryer','Microwave','Slow cooker','Rice cooker','Ninja Creami','Only a microwave at work']}),
- Q('single','Weekly food budget',{id:'mp_budget',opts:['Under $80','$80–$120','$120–$180','$180+']}),
- Q('multi','Where do you shop?',{id:'mp_shop',opts:['Woolworths','Coles','Aldi','Costco','Local markets'],other:true}),
- Q('single','How often do you eat out or order takeaway?',{id:'mp_out',opts:['Rarely','1–2 times a week','3+ times a week']}),
- Q('single','Alcohol per week',{id:'mp_alc',opts:['None','1–3 drinks','4–7 drinks','8+ drinks']}),
- Q('multi','Biggest struggles with nutrition',{id:'mp_struggle',opts:['Cravings','Hunger','Time','Eating out','Weekends','Emotional eating','Knowing what to eat','Tracking'],other:true}),
- Q('text','Anything else Lex should know?',{id:'mp_more'})]},
- phase:{title:'End of Phase Feedback',intro:'Your phase is wrapping up. Your answers shape your next phase, so be honest. Lex reads every one.',q:[
- Q('scale10','Overall, how would you rate this phase?',{id:'ph_rate',req:true}),
- Q('single','How did the training difficulty feel?',{id:'ph_diff',req:true,opts:['Too easy','About right','Too hard']}),
- Q('single','How many sessions did you complete most weeks?',{id:'ph_sess',opts:['All of them','Most of them','About half','Less than half']}),
- Q('text','Favourite exercises this phase',{id:'ph_fav'}),Q('text','Exercises you didn\u2019t enjoy or want swapped',{id:'ph_swap'}),
- Q('text','Any pain, niggles or injuries? (write "none" if none)',{id:'ph_pain',req:true}),
- Q('scale10','How well did you stick to your meal plan?',{id:'ph_nut',req:true}),
- Q('text','Meals you want to keep or change',{id:'ph_meals'}),
- Q('scale10','Energy levels this phase',{id:'ph_energy'}),
- Q('text','Your biggest win this phase',{id:'ph_win',req:true}),
- Q('multi','Main focus for your next phase',{id:'ph_next',req:true,opts:['Build muscle','Lose fat','Get stronger','Glutes','Fitness / cardio','Consistency','Learn new exercises'],other:true}),
- Q('single','Days per week you can train next phase',{id:'ph_days',opts:['2','3','4','5','6']}),
- Q('text','Anything you\u2019d like Lex to change?',{id:'ph_change'}),
- Q('yesno','Happy for Lex to share your progress (anonymously) as a testimonial?',{id:'ph_share'})]}};
+ Q('yesno','Pregnant or breastfeeding?',{id:'mp_preg',req:true}),Q('text','Supplements currently taking?',{id:'mp_supp',req:true}),
+ Q('single','How many meals including snacks do you currently eat per day?',{id:'mp_meals',req:true,opts:['1','2','3','4','5','6+']}),
+ Q('text','What time do you usually eat your first and last meal?',{id:'mp_times'}),
+ Q('multi','Do you currently follow any specific diet or religious/ethical restrictions?',{id:'mp_diet',req:true,opts:['None','Halal','Vegetarian','Vegan','Pescatarian','Intermittent fasting','Dairy-free','Gluten-free'],other:true}),
+ Q('scale10','How would you rate your current diet quality (1–10)?',{id:'mp_qual'}),
+ Q('single','Do you skip meals often?',{id:'mp_skip',opts:['No','Sometimes','Yes, often']}),
+ Q('multi','Which meals do you skip?',{id:'mp_skipw',opts:['None','Breakfast','Lunch','Dinner','Snacks']}),
+ Q('text','Why do you skip these meals?',{id:'mp_skipy'}),
+ Q('single','How much water do you drink daily? 💧',{id:'mp_water',opts:['Less than 500 mL','500 mL–1 L','1–1.5 L','1.5–2 L','2–3 L','3 L+']}),
+ Q('yesno','Do you drink alcohol? 🥂',{id:'mp_alc'}),
+ Q('single','How often do you drink alcohol? 🍻',{id:'mp_alcf',opts:['Never','Less than once a month','1–3 times per month','Occasionally (social events only)','Once per week','2–3 times per week','4+ times per week']}),
+ Q('yesno','Do you consume caffeine? ☕️',{id:'mp_caf'}),
+ Q('single','If yes, how much per day? 🍵',{id:'mp_cafa',opts:['1 cup per day','2–3 cups per day','4+ cups per day']}),
+ Q('multi','What source of caffeine do you consume? 🫖',{id:'mp_cafs',opts:['Coffee','Tea','Pre-workout','Energy drinks','Soft drink'],other:true}),
+ Q('text','Meals/ingredients you like to consume for breakfast?',{id:'mp_bl'}),Q('text','Meals/ingredients you dislike to consume for breakfast?',{id:'mp_bd'}),
+ Q('text','Meals/ingredients you like to consume for lunch?',{id:'mp_ll'}),Q('text','Meals/ingredients you dislike to consume for lunch?',{id:'mp_ld'}),
+ Q('text','Meals/ingredients you like to consume for dinner?',{id:'mp_dl'}),Q('text','Meals/ingredients you dislike to consume for dinner?',{id:'mp_dd'}),
+ Q('text','Meals/ingredients you like to consume for snacks?',{id:'mp_sl'}),Q('text','Meals/ingredients you dislike to consume for snacks?',{id:'mp_sd'}),
+ Q('yesno','Do you have a sweet tooth?',{id:'mp_sweet'}),Q('yesno','Would you like a dessert option in your meal plan?',{id:'mp_dess'}),Q('text','Likes and dislikes for dessert',{id:'mp_dessl'}),
+ Q('text','Do you have any food allergies?',{id:'mp_allergy',req:true}),Q('text','Do you have any food intolerances?',{id:'mp_intol'}),
+ Q('text','Any foods that cause digestive discomfort, bloating, or other symptoms?',{id:'mp_dig'}),
+ Q('multi','Which meals do you want to meal prep?',{id:'mp_prepm',opts:['Breakfast','Lunch','Dinner','Snacks','None']}),
+ Q('single','How many days would you like each meal prep session to cover?',{id:'mp_prepd',opts:['2 days','3 days','4 days','5 days','6 days','7 days']}),
+ Q('single','How much time can you dedicate to cooking on a typical day?',{id:'mp_time',opts:['Under 15 min','15–30 min','30–60 min','1–2 hours']}),
+ Q('single','Do you prefer batch cooking or fresh meals daily?',{id:'mp_prep',req:true,opts:['Batch cooking','Fresh meals every day','A mix of both']}),
+ Q('multi','What kitchen equipment do you have access to?',{id:'mp_kit',opts:['Oven','Stove top','Microwave','Air fryer','Slow cooker','Blender','Rice cooker','Ninja Creami'],other:true}),
+ Q('single','What is your cooking skill level?',{id:'mp_skill',opts:['Beginner','Intermediate','Advanced']}),
+ Q('text','Are there any recurring social events (e.g. dinners)?',{id:'mp_social'}),
+ Q('single','How many meals do you eat out or order in per week?',{id:'mp_out',opts:['None','1 a week','2–3 meals','4–6 meals','7+ meals']}),
+ Q('single','What meal serving sizes do you prefer?',{id:'mp_serv',req:true,opts:['2 meals + 1 snack','2 meals + 2 snacks','3 meals + 1 snack','3 meals + 2 snacks','4 meals + 1 snack']}),
+ Q('multi','Are you opposed to additional supplements in your meal plan? Tick any you\u2019re happy to include',{id:'mp_suppok',opts:['Protein powder','Creatine','Vitamins','Amino acids','None, thanks']}),
+ Q('single','How many hours of sleep do you get on average?',{id:'mp_sleep',opts:['Under 5 hours','5–6 hours','6–7 hours','7–8 hours','8–9 hours','9+ hours']}),
+ Q('single','How would you describe your stress levels?',{id:'mp_stress',opts:['Low – Rarely Stressed','Mild – Occasional Stress, Generally Manageable','Moderate – Regular Stress That Affects Me Sometimes','High – Frequent Stress That Affects Me Most Days']}),
+ Q('text','What has worked and has NOT worked well for you in past diets/meal plans?',{id:'mp_past'}),
+ Q('text','Anything else you\u2019d like us to know before building your plan?',{id:'mp_more'})]},
+ phase:{v:2,title:'End of phase - Feedback form',intro:'Your phase is wrapping up. Your answers shape your next program, so be honest. Lex reads every one.',q:[
+ Q('scale10','How would you rate your overall experience with this program?',{id:'ph_rate',req:true}),
+ Q('text','What did you enjoy most about this program?',{id:'ph_enjoy',req:true}),
+ Q('text','What did you find least enjoyable or most challenging?',{id:'ph_hard'}),
+ Q('text','Do you feel like you made progress during this program? Why or why not?',{id:'ph_prog'}),
+ Q('text','What improvements did you notice (strength, fitness, physique, confidence, etc.)?',{id:'ph_impr'}),
+ Q('text','What areas do you feel still need the most improvement?',{id:'ph_need'}),
+ Q('text','Which exercises did you enjoy the most and would like to keep?',{id:'ph_fav'}),
+ Q('text','Which exercises did you dislike or avoid?',{id:'ph_swap'}),
+ Q('text','Were there any exercises you found confusing or uncomfortable?',{id:'ph_conf'}),
+ Q('scale10','How consistent were you with the program? (1–10)',{id:'ph_cons',req:true}),
+ Q('text','What made it easier or harder to stay consistent?',{id:'ph_easy'}),
+ Q('text','What would you like to focus on in your next program?',{id:'ph_next',req:true}),
+ Q('text','Are there any specific goals you want to prioritise?',{id:'ph_goals'}),
+ Q('single','Do you want to be....',{id:'ph_want',req:true,opts:['Pushed harder','Stay at a similar level','Focus on technique']}),
+ Q('text','Is there anything I could do better to support you?',{id:'ph_support'}),
+ Q('text','Is there anything else you\u2019d like me to know going into your next phase?',{id:'ph_more'})]},
+ feedback:{v:2,title:'Feedback form',intro:'Your honest feedback helps Lex keep improving your sessions and support. Thank you 💜',q:[
+ Q('text','What do you enjoy most about your personal training sessions?',{id:'fb_enjoy',req:true}),
+ Q('text','What do you feel is going well during your fitness journey?',{id:'fb_well'}),
+ Q('text','What do you find most effective during your personal training sessions?',{id:'fb_eff'}),
+ Q('text','Would you recommend Alexia\u2019s personal training services to others? Why or why not?',{id:'fb_rec'}),
+ Q('text','Do you feel that your coach understands your fitness goals and adjusts the training sessions accordingly?',{id:'fb_goals'}),
+ Q('text','Do you feel your coach provides adequate guidance and motivation in and out of the sessions?',{id:'fb_guide'}),
+ Q('text','What do you feel needs to be improved during PT sessions and general support?',{id:'fb_impr'}),
+ Q('text','Do you have any specific feedback for your coach?',{id:'fb_coach'})]}};
 function formFields(def,mode,c){let out='',grid=[];const dis=mode==='preview'?'disabled':'';
  const flush=()=>{if(grid.length){out+=`<div class="grid2">${grid.join('')}</div>`;grid=[]}};
  def.q.forEach(q=>{const L=`${esc(q.label)}${q.req?' <span style="color:var(--alert)">*</span>':''}`,id='ci-'+q.id;
@@ -549,7 +589,7 @@ function drawCharts(){for(const id in charts){const el=document.getElementById(i
  draw();new ResizeObserver(draw).observe(s)}}
 
 const vidOf=e=>{const v=e.vid||LIBV[e.n];return v&&!v.off?v:null};
-const YTM=(id,n,big)=>big?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&rel=0&modestbranding=1&playsinline=1" title="${esc(n)} demo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe>`:`<img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="${esc(n)} demo" loading="lazy">`;
+const YTM=(id,n,big)=>big?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=1&rel=0&modestbranding=1&playsinline=1&fs=1" title="${esc(n)} demo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe>`:`<img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="${esc(n)} demo" loading="lazy">`;
 const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(String(u||'').trim())?String(u).trim():null)};
 const ytFind=n=>'https://www.youtube.com/results?search_query='+encodeURIComponent((/^(Iso-Lateral|MTS|Select|Plate|Ground Base|Abdominal \/|T-Bar)/.test(n)?'Hammer Strength ':'')+n+' how to')+'&sp=EgIYAQ%253D%253D';
 const media=(e,big)=>{const v=vidOf(e);if(v&&v.yt)return YTM(v.yt,e.n,big);return v?(v.type.startsWith('video')?`<video src="${v.url}" ${big?'controls playsinline':'muted'}></video>`:`<img src="${v.url}" alt="${esc(e.n)} demo">`):''};
@@ -594,6 +634,8 @@ function agrPage(){const c=byId(ME);return `<div class="hello"><h1>Your coaching
 let SIGDRAW=false,SIGS=[];
 /* Keep the app inside the phone screen: if anything is wider than the screen, shrink it to fit. */
 window.__wide=[];
+async function loadSteps(){if(!window.REAL||!REAL.sb)return;try{const r=await REAL.sb.from('steps_log').select('client_id,d,steps,src').gte('d',iso(addD(T0,-90)));(r.data||[]).forEach(x=>{const c=byId(x.client_id);if(!c)return;c.sth=c.sth||{};c.sth[x.d]=x.steps;if(x.d===iso(T0))c._stsrc=x.src});
+ const me=byId(ME);if(S.mode!=='coach'&&me&&me.sth)S.steps=me.sth[iso(T0)]||S.steps||0;render()}catch(e){}}
 function fitWidth(){try{const W=document.documentElement.clientWidth;if(document.documentElement.scrollWidth<=W+1&&document.body.scrollWidth<=W+1)return diag();
  document.querySelectorAll('body *').forEach(e=>{const r=e.getBoundingClientRect();if(r.width>0&&r.right>W+1&&getComputedStyle(e).position!=='fixed'){__wide.push((e.tagName+'.'+(e.className||'')+'#'+(e.id||'')).slice(0,60)+' '+Math.round(r.right));e.style.maxWidth='100%';e.style.overflowX='hidden';e.style.boxSizing='border-box'}});__wide=__wide.slice(-12);diag()}catch(_){}}
 function diag(){if(!/diag/.test(location.search))return;let d=document.getElementById('diagbox');if(!d){d=document.createElement('pre');d.id='diagbox';d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:9999;margin:0;padding:8px;font:11px/1.35 monospace;background:#ff0;color:#000;white-space:pre-wrap;max-height:45vh;overflow:auto';document.body.appendChild(d)}
@@ -897,18 +939,7 @@ function profile(){const c=byId(S.sub),f=first(c.name);
   body=memb+`<div class="card"><h2>Sex</h2><p class="small" style="margin:0 0 6px">Cycle tracking only shows for female clients.</p><div class="wrap">${['Female','Male','Prefer not to say'].map(x=>`<button class="chip" data-csex="${x}" aria-pressed="${c.sex===x}">${x}</button>`).join('')}</div></div>`+(window.REAL?loginCard(c):'')+contractCard(c)+`<div class="card"><h2>Profile picture</h2><div class="row" style="justify-content:flex-start">${avHTML(c,64)}<label class="btn sm ghost" style="margin:0;font-weight:700">${c.photo?'Change':'Upload'} photo<input type="file" accept="image/*" data-avup hidden></label>${c.photo?'<button class="btn sm ghost" data-avrm>Remove</button>':''}</div><p class="small" style="margin:8px 0 0">Clients choose their own avatar, animal or photo in the app.</p></div><div class="card"><h2>Details</h2>
   ${[['Service',c.type],['Email',c.email||'–'],['Phone',c.phone||'–'],['Start date',c.start?dshort(parse(c.start)):'–'],['Height',c.height?c.height+' cm':'–'],['Training days',c.days+' per week']].map(([k,v])=>`<div class="row ex"><span class="muted">${k}</span><b>${esc(v)}</b></div>`).join('')}
 </div>`}
- if(S.ptab==='measurements'){const k=S.mkey||'waist',last=c.meas.at(-1)||{},firstM=c.meas[0]||{};
-  body=`${mchips(k,'mkey')}<div class="card">${measCard(c,k,'mc')}</div>
-  <div class="card"><h2>Latest vs start</h2><div class="grid2">${MK.map(([key,l,u])=>{const s0=mSeries(c,key),a=s0[0],b=s0.at(-1);const ch=a&&b&&s0.length>1?Math.round((b[key]-a[key])*10)/10:null;
-   return `<button class="stat mstat" data-mkey="${key}" aria-pressed="${k===key}"><span>${l}</span><b>${b?b[key]+' '+u:'–'}</b><span class="small">${ch==null?'No change yet':(ch>0?'+':'')+ch+' '+u}</span></button>`}).join('')}</div></div>
-  <div class="card"><h2>History</h2><div class="scroll"><table class="mt"><thead><tr><th>Date</th>${MK.map(([,l,u])=>`<th>${l.replace(' (DEXA)','')} <span class="small">${u}</span></th>`).join('')}</tr></thead>
-  <tbody>${c.meas.slice().reverse().map(m=>`<tr><td>${dsh(m.date)}</td>${MK.map(([key])=>`<td>${m[key]??'–'}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="9">No measurements yet.</td></tr>`}</tbody></table></div></div>
-  <form class="card" id="measf"><h2>Add measurements</h2><p class="muted" style="margin:0">Fill in what you measured. Leave the rest blank.</p>
-  <label for="md">Date</label><input id="md" type="date" value="${iso(T0)}" max="${iso(T0)}">
-  <div class="grid2">${MK.slice(0,6).map(([key,l,u])=>`<div><label for="m-${key}">${l} (${u})</label><input id="m-${key}" type="number" step="0.1" inputmode="decimal" placeholder="${last[key]??''}"></div>`).join('')}</div>
-  <h3 class="sec">DEXA scan</h3><div class="grid2">${MK.slice(6).map(([key,l,u])=>`<div><label for="m-${key}">${l.replace(' (DEXA)','')} (${u})</label><input id="m-${key}" type="number" step="0.1" inputmode="decimal" placeholder="${mSeries(c,key).at(-1)?.[key]??''}"></div>`).join('')}</div>
-  <label class="toggle" style="margin-top:12px"><span>Send ${esc(f)} a progress update</span><input type="checkbox" id="mnote" checked></label>
-  <button class="btn full">Save measurements</button></form>`}
+ if(S.ptab==='measurements'){body=progressView(c,true)}
  if(S.ptab==='onboarding'){const st=stepsFor(c),dn=st.filter(x=>c.onb[x[0]]).length;
   const act={terms:['Send Jotform agreement',`Hi ${f}! Here\u2019s the FlexwithLex coaching agreement to read and sign before we start: ${JF_URL} 💜`],pay:['Send Ezidebit form',`Hi ${f}! Here's the Ezidebit direct debit form to set up your weekly payments. It only takes a couple of minutes 💜`],app:['Resend app invite',`Hi ${f}! Here's your FlexWithLex app invite again. Tap the link to log in and set up your profile 💜`],checkin:['Explain check-ins',`Hi ${f}! Check-ins are every Thursday in the Progress tab: weight, measurements, photos and how your week went. I'll send you feedback every Friday 📸`]};
   body=`<div class="card"><div class="row"><h2>Onboarding checklist</h2><span class="tag ${dn===st.length?'good':''}">${dn}/${st.length}</span></div>
@@ -932,7 +963,7 @@ function schForm(c){const o=S.sch,end=addD(parse(o.start),o.weeks*7-1);o.name=o.
 
 /* ---------- coach: programs ---------- */
 function cForms(seg){const fk=S.fkey;
- const chips=`<div class="tabs">${[['checkin','Check-in form'],['welcome','Onboarding form'],['mealplan','Personalised meal plan'],['phase','End of phase'],['onb','Onboarding checklist']].map(([k,l])=>`<button data-fkey="${k}" aria-pressed="${fk===k}">${l}</button>`).join('')}</div>`;
+ const chips=`<div class="tabs">${[['checkin','Check-in form'],['welcome','Onboarding form'],['mealplan','Personalised meal plan'],['phase','End of phase'],['feedback','Feedback form'],['onb','Onboarding checklist']].map(([k,l])=>`<button data-fkey="${k}" aria-pressed="${fk===k}">${l}</button>`).join('')}</div>`;
  if(fk==='onb')return `<div class="hello"><h1>Forms</h1><p>Edit what clients fill in and your onboarding steps</p></div>${seg}${chips}
   <div class="card"><h2>Onboarding checklist</h2><p class="muted" style="margin:0">These steps show on every new client\u2019s Onboarding tab. Rename, reorder, add or remove them.</p>
   ${ONB.map(([k,l,h],i)=>`<div class="qcard"><div class="row"><span class="tag">${i+1}${AUTO_ONB.includes(k)?' · ticks itself':''}</span><span class="wrap" style="flex:none"><button class="btn x" data-omv="${i}|-1" aria-label="Move up">↑</button><button class="btn x" data-omv="${i}|1" aria-label="Move down">↓</button><button class="btn x" data-orm="${i}" aria-label="Remove">×</button></span></div>
@@ -1090,7 +1121,7 @@ function uToday(){const c=byId(ME),wid=wOn(c,T0),w=WO[wid],mon=addD(T0,-((T0.get
  ${wCard(c)}${isF(c)?cyToday(c):''}
  <div class="grid2" style="margin-top:14px">
  <div class="card" style="margin:0"><div class="small">Water</div><h2 style="margin:0">${S.water.toFixed(2)} / ${WG(c)} L</h2><div class="meter"><i style="width:${Math.min(100,S.water/WG(c)*100)}%"></i></div><button class="btn sm full" data-water style="min-height:40px">+ 250 ml</button></div>
- <div class="card" style="margin:0"><div class="small">Steps</div><h2 style="margin:0">${S.steps.toLocaleString()}</h2><div class="meter"><i style="width:${Math.min(100,S.steps/100)}%"></i></div><p class="small" style="margin:10px 0 0">${window.REAL?'Apple Health sync is coming soon':'Synced from Apple Health (sample)'}</p></div></div>
+ <div class="card" style="margin:0"><div class="small">Steps</div><h2 style="margin:0">${S.steps.toLocaleString()}</h2><div class="meter"><i style="width:${Math.min(100,S.steps/100)}%"></i></div><button class="btn sm ghost" data-tab2="progress|steps" style="margin-top:8px">${S.steps?'Update':'Add today\u2019s steps'}</button></div></div>
  ${(()=>{const t=sumM(c.plan.flatMap(m=>m[1])),e=sumM(S.flog.flat().filter(x=>x.ok).map(x=>[x.f,x.g])),done=S.flog.filter(m=>m.length&&m.every(x=>x.ok)).length;return `<div class="card"><div class="row"><h2>Today's food</h2><span class="tag">${done}/${S.flog.filter(m=>m.length).length} meals logged</span></div>
  <h2 style="margin:0">${r0(e.kcal)} <span class="small" style="font-family:'DM Sans'">/ ${r0(t.kcal)} kcal · ${r0(e.p)} g protein</span></h2><div class="meter"><i style="width:${Math.min(100,e.kcal/t.kcal*100)}%"></i></div>
  <button class="btn full" data-tab="food">Open food log</button></div>`})()}
@@ -1113,7 +1144,7 @@ function uWorkout0(){const sched=wOn(byId(ME),T0),wid=S.xw&&WO[S.xw]?S.xw:sched,
  <button class="btn full" data-finish>Save workout</button></div>`}`}
  if(!S.log||S.logW!==wid){S.logW=wid;S.swaps={};S.xnotes={};S.swapOpen=null;S.log=w.ex.map(e=>Array.from({length:e.sets},()=>({kg:e.kg,r:e.reps,ok:false})))}
  return `<div class="hello">${S.xw&&WO[S.xw]?`<button class="btn sm ghost" data-xwback>‹ ${WO[sched]?'Back to today\u2019s workout':'Back'}</button>`:''}<h1>${esc(w.name)}</h1><p>${w.extra?esc(w.note||''):'Last session\'s weights are filled in. Tap ▶ to watch Lex\'s demo.'}</p></div>
- <div class="card">${w.ex.map((e0,i)=>{const sw=S.swaps[i],e=sw?{n:sw,sets:e0.sets,reps:e0.reps,rest:e0.rest,cue:'',best:(byId(ME).lifts||{})[sw]?.best||null}:e0;return `<div class="ex"><div class="row"><b>${esc(e.n)}</b><span class="wrap" style="flex:none;gap:6px"><button class="btn sm ghost" data-swapx="${i}" aria-expanded="${S.swapOpen===i}">⇄ Swap</button><button class="btn sm ghost" data-demo="${i}" aria-expanded="${!!S.demo[i]}">▶ Demo</button></span></div>
+ <div class="card">${w.ex.map((e0,i)=>{const sw=S.swaps[i],e=sw?{n:sw,sets:e0.sets,reps:e0.reps,rest:e0.rest,cue:'',best:(byId(ME).lifts||{})[sw]?.best||null}:e0;const vv=vidOf(e);return `<div class="ex"><div class="row" style="align-items:flex-start"><button class="vthumb" data-demo="${i}" aria-expanded="${!!S.demo[i]}" aria-label="${S.demo[i]?'Hide':'Watch'} ${esc(e.n)} demo">${vv&&vv.yt?`<img src="https://i.ytimg.com/vi/${vv.yt}/default.jpg" alt="">`:''}<span>${S.demo[i]?'✕':'▶'}</span></button><b style="flex:1;min-width:0">${esc(e.n)}${exAtt(e.n)?` <span class="att">· ${esc(exAtt(e.n))}</span>`:''}</b><span class="wrap" style="flex:none;gap:6px"><button class="btn sm ghost" data-swapx="${i}" aria-expanded="${S.swapOpen===i}">⇄ Swap</button></span></div>
  <span class="small">${e.sets} × ${e.reps} · rest ${e.rest}s${e.best?' · best '+e.best[0]+' kg × '+e.best[1]:''}${sw?` · <span class="tag warn">swapped from ${esc(e0.n)}</span>`:''}</span>
  ${S.swapOpen===i?`<div class="addbox" style="margin:8px 0 0"><b>Swap ${esc(e0.n)} for…</b><p class="small" style="margin:2px 0 0">Machine taken or something doesn\u2019t feel right? Pick a similar exercise. Lex will see the swap.</p><div class="swapl">${swapOpts(e0.n).map(n=>`<button data-swpick="${i}|${esc(n)}">${esc(n)} <span class="small">· ${esc((libOf(n)||[])[1]||'')}</span></button>`).join('')}${sw?`<button data-swpick="${i}|">↩ Back to ${esc(e0.n)}</button>`:''}</div></div>`:''}
  ${S.demo[i]?`<div class="media">${vidOf(e)?media(e,true):`<div class="ph">${PLAY}Lex's demo video shows here<br><span style="opacity:.75">Upload one in Programs on the coach side</span></div>`}</div><p class="small" style="margin:6px 0 0"><b>Cues:</b> ${esc(e.cue)||'–'}</p>`:''}
@@ -1177,24 +1208,83 @@ function ciPage(){const c=byId(ME);return `<div class="hello"><button class="btn
  ${formFields(S.forms.checkin,'live',c)}
  <p class="small" style="margin:8px 0 0">Average steps this week: <b>${Math.round(c.steps.reduce((a,b)=>a+b,0)/7).toLocaleString()}</b> (from Apple Watch, added automatically)</p>
  <button class="btn full">Submit check-in</button></form></div>`}
-function uProgress(){const c=byId(ME),k=S.umkey||'weight';
- return `<div class="hello"><h1>Progress</h1><p>Your check-ins and measurements, graphed</p></div>
- ${mchips(k,'umkey')}<div class="card">${measCard(c,k,'uw')}</div>
- ${pbCard(c,false)}${c.sig?`<div class="card"><div class="row"><h2>Your agreement</h2><button class="btn sm ghost" data-uagr>View / print</button></div><p class="small" style="margin:0">Signed ${dshort(parse(c.sig.d))}</p></div>`:''}
- <div class="card"><div class="row"><h2>Steps this week</h2><span class="tag">Apple Health · sample</span></div>${chart('us',c.steps,['M','T','W','T','F','S','S'],'var(--fol)','')}</div>
- <div class="card row"><div><h2 style="margin:0">${esc(S.forms.checkin.title)}</h2><span class="small">${c.ciDone?'✓ Sent this week':'Every Thursday · Lex replies on Friday'}</span></div><button class="btn sm" data-ciform>${c.ciDone?'Update':'Start'}</button></div>
- <div class="card"><h2>Connected apps</h2>
- <div class="ex"><div class="row"><b>Apple Health & Apple Watch</b><span class="tag ${S.ah?'good':''}">${S.ah?'Connected · sample':'Not connected'}</span></div>
- <p class="small" style="margin:4px 0 8px">Your Apple Watch saves everything to Apple Health, so one connection covers both. You choose what to share:</p>
- <div class="wrap">${['Steps','Workouts','Active energy','Heart rate','Sleep','Weight'].map(x=>`<span class="tag">${x}</span>`).join('')}</div>
- <button class="btn full ${S.ah?'ghost':''}" data-ah>${S.ah?'Disconnect':'Connect Apple Health'}</button>
- <p class="small" style="margin:8px 0 0">${S.ah?'Showing sample data in this preview.':'In the full app this opens Apple\u2019s permission screen on your iPhone.'}</p></div>
- ${['Google Health Connect (Android)','Fitbit','Garmin'].map(a=>`<div class="toggle"><span>${a}</span><span class="tag">Coming soon</span></div>`).join('')}</div>`}
+function uProgress(){const c=byId(ME);return `<div class="hello"><h1>Progress</h1><p>Your body, photos, lifts and steps</p></div>${progressView(c,false)}`}
+
+/* ---------- progress: body, photos, lifts, steps, apps ---------- */
+const SITES=[['shoulders','Shoulders'],['neck','Neck'],['chest','Chest'],['bicepL','Left bicep'],['bicepR','Right bicep'],['forearmL','Left forearm'],['forearmR','Right forearm'],['waist','Waist'],['hips','Hips'],['thighL','Left thigh'],['thighR','Right thigh'],['calfL','Left calf'],['calfR','Right calf']];
+const SITEX=[['arm','Arms (older entries)'],['thigh','Thighs (older entries)']];
+const DEXA=[['bf','Body fat','%'],['lean','Lean mass','kg'],['fatm','Fat mass','kg'],['vat','Visceral fat','g'],['bmd','Bone density (T-score)','']];
+MK.push(...SITES.filter(([k])=>!MK.some(m=>m[0]===k)).map(([k,l])=>[k,l,'cm']),...DEXA.filter(([k])=>!MK.some(m=>m[0]===k)).map(([k,l,u])=>[k,l,u]));
+function spark(vals,col){if(vals.length<2)return '';const w=120,h=34,mn=Math.min(...vals),mx=Math.max(...vals),r=mx-mn||1;const pts=vals.map((v,i)=>`${(i/(vals.length-1)*w).toFixed(1)},${(h-3-(v-mn)/r*(h-6)).toFixed(1)}`).join(' ');
+ return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:34px;display:block" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
+function bodyDiagram(c,coach){const last=k=>{const s=mSeries(c,k);return s.length?s.at(-1)[k]:''};
+ const L=SITES.filter((_,i)=>[0,2,3,5,7,9,11].includes(i)),R=SITES.filter((_,i)=>[1,4,6,8,10,12].includes(i));
+ const inp=([k,l])=>`<label class="bd-f"><span>${l}</span><span class="bd-in"><input type="number" step="0.1" inputmode="decimal" id="bm-${k}" placeholder="${last(k)}" aria-label="${l} in cm"><i>cm</i></span></label>`;
+ return `<form class="card" id="bodyf"><h2>${coach?'Add measurements':'Add your measurements'}</h2><label style="margin:0 0 6px">Date<input type="date" id="bm-date" value="${iso(T0)}"></label>
+ <p class="small" style="margin:0 0 8px">Measure with a soft tape, relaxed, same time of day. Last entry shows faded. Leave any you don\u2019t measure blank.</p>
+ <div class="bd-wrap"><div class="bd-col">${L.map(inp).join('')}</div>
+ <svg class="bd-fig" viewBox="0 0 120 300" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3" opacity=".55"><circle cx="60" cy="28" r="16"/><path d="M52 44v8M68 44v8M30 58q30-10 60 0l8 70-10 2-8-52v62l6 70h-16l-8-66h-4l-8 66H34l6-70V78l-8 52-10-2z"/></g>
+ <g fill="none" stroke="var(--brand)" stroke-width="2"><ellipse cx="60" cy="50" rx="10" ry="3"/><path d="M32 62h56"/><path d="M38 80h44"/><ellipse cx="28" cy="96" rx="7" ry="3"/><ellipse cx="92" cy="96" rx="7" ry="3"/><ellipse cx="24" cy="116" rx="6" ry="2.5"/><ellipse cx="96" cy="116" rx="6" ry="2.5"/><path d="M42 118h36"/><path d="M40 136h40"/><ellipse cx="49" cy="176" rx="9" ry="3"/><ellipse cx="71" cy="176" rx="9" ry="3"/><ellipse cx="48" cy="230" rx="7" ry="3"/><ellipse cx="72" cy="230" rx="7" ry="3"/></g></svg>
+ <div class="bd-col">${R.map(inp).join('')}</div></div>
+ <div class="grid2" style="margin-top:8px"><label>Body weight (kg)<input type="number" step="0.1" inputmode="decimal" id="bm-weight" placeholder="${last('weight')}"></label><span></span></div>
+ <button class="btn full" style="margin-top:10px">Save measurements</button></form>`}
+function bodyTab(c,coach){const id=coach?'c':'u',f=first(c.name);
+ const have=[...SITES,...SITEX].filter(([k])=>mSeries(c,k).length);
+ const dex=DEXA.filter(([k])=>mSeries(c,k).length);
+ return `<div class="card">${measCard(c,'weight','pw'+id)}</div>
+ ${S.bodyOpen?bodyDiagram(c,coach):`<button class="btn full" data-bodyopen style="margin-bottom:12px">📏 Add measurements</button>`}
+ <div class="card"><div class="row"><h2>All measurements</h2>${have.length?`<span class="tag">${have.length} sites</span>`:''}</div>
+ ${have.length?`<div class="mgrid">${have.map(([k,l])=>{const s=mSeries(c,k),v=s.map(m=>+m[k]),ch=v.length>1?Math.round((v.at(-1)-v[0])*10)/10:null;
+  return `<div class="mtile"><span class="small">${l}</span><b>${v.at(-1)} cm</b>${ch!=null?`<span class="small" style="color:${ch<0?'var(--ok)':ch>0?'var(--info)':'var(--muted)'}">${ch>0?'+':''}${ch} cm since ${dsh(s[0].date)}</span>`:`<span class="small">${dsh(s[0].date)}</span>`}${spark(v,'var(--brand)')}</div>`}).join('')}</div>`:`<p class="muted" style="margin:0">${coach?`Measurements you take at ${esc(f)}\u2019s first session show here, with a graph for each.`:'Your measurements show here once Lex takes them at your first session.'}</p>`}</div>
+ <div class="card"><div class="row"><h2>DEXA scan results</h2><span class="tag">Optional</span></div>
+ ${dex.length?`<div class="mgrid">${dex.map(([k,l,u])=>{const s=mSeries(c,k),v=s.map(m=>+m[k]),ch=v.length>1?Math.round((v.at(-1)-v[0])*10)/10:null;return `<div class="mtile"><span class="small">${l}</span><b>${v.at(-1)}${u?' '+u:''}</b>${ch!=null?`<span class="small">${ch>0?'+':''}${ch}${u?' '+u:''} since ${dsh(s[0].date)}</span>`:`<span class="small">${dsh(s[0].date)}</span>`}${spark(v,'var(--fol)')}</div>`}).join('')}</div>`:`<p class="muted" style="margin:0 0 8px">${coach?'Add results from a DEXA scan here.':'If you\u2019ve had a DEXA scan, add your results here.'}</p>`}
+ ${(c.dexaDocs||[]).concat(c.udexa||[]).map(x=>`<div class="ex row"><span>📄 DEXA report · ${dsh(x.d)}</span><a class="btn sm ghost" href="${x.url}" target="_blank" rel="noopener">Open</a></div>`).join('')}
+ ${S.dexaOpen?`<form id="dexaf" style="margin-top:8px"><div class="grid2"><label>Scan date<input type="date" id="dx-date" value="${iso(T0)}"></label>${DEXA.map(([k,l,u])=>`<label>${l}${u?' ('+u+')':''}<input type="number" step="0.1" inputmode="decimal" id="dx-${k}"></label>`).join('')}</div>
+  <label style="margin-top:8px">Report (PDF or photo, optional)<input type="file" id="dx-file" accept="application/pdf,image/*"></label><button class="btn full" style="margin-top:10px">Save DEXA results</button></form>`:`<button class="btn sm ghost" data-dexaopen style="margin-top:8px">+ Add DEXA results</button>`}</div>`}
+function allPics(c){return [...(c.cpics||[]),...(c.pics||[])].filter(p=>p&&p.url).sort((a,b)=>a.d.localeCompare(b.d))}
+function photosTab(c,coach){const P=allPics(c),poses=['Front','Side','Back'];const dates=[...new Set(P.map(p=>p.d))];
+ const cmp=poses.map(po=>{const s=P.filter(p=>p.pose===po);return s.length>1?[po,s[0],s.at(-1)]:null}).filter(Boolean);
+ return `<div class="card"><h2>Progress photos</h2><p class="small" style="margin:0 0 8px">Same spot, same lighting, same time of day. ${coach?'Only you and the client can see these.':'Only you and Lex can see these.'}</p>
+ <div class="wrap" style="margin-bottom:8px">${poses.map(po=>`<button class="chip" data-ppose="${po}" aria-pressed="${(S.ppose||'Front')===po}">${po}</button>`).join('')}</div>
+ <label class="btn full">📷 Add ${(S.ppose||'Front').toLowerCase()} photo<input type="file" accept="image/*" data-picup="${c.id}|${coach?1:0}" hidden multiple></label></div>
+ ${cmp.length?`<div class="card"><h2>Before and now</h2>${cmp.map(([po,a,b])=>`<p class="small" style="margin:8px 0 4px"><b>${po}</b> · ${dsh(a.d)} → ${dsh(b.d)}</p><div class="grid2"><img src="${a.url}" alt="${po} ${dsh(a.d)}" class="pimg"><img src="${b.url}" alt="${po} ${dsh(b.d)}" class="pimg"></div>`).join('')}</div>`:''}
+ ${dates.length?dates.slice().reverse().map(d=>`<div class="card"><div class="row"><h2 style="font-size:18px">${dsh(d)}</h2></div><div class="pgrid">${P.filter(p=>p.d===d).map(p=>`<figure style="margin:0;position:relative"><img src="${p.url}" alt="${p.pose} ${dsh(d)}" class="pimg"><figcaption class="small">${p.pose}</figcaption>${(coach?(c.cpics||[]).includes(p):(c.pics||[]).includes(p))?`<button class="btn x" data-picrm="${c.id}|${coach?1:0}|${esc(p.url)}" aria-label="Delete photo" style="position:absolute;top:4px;right:4px">×</button>`:''}</figure>`).join('')}</div></div>`).join(''):`<div class="card"><p class="muted" style="margin:0">No photos yet. ${coach?'Photos from the first session and any the client adds show here.':'Lex takes your first ones at your first session.'}</p></div>`}`}
+function stepsTab(c,coach){const H=c.sth||{},days=[...Array(28)].map((_,i)=>iso(addD(T0,-27+i))),vals=days.map(d=>H[d]||0),wk=vals.slice(-7),avg=Math.round(wk.reduce((a,b)=>a+b,0)/7),hit=wk.filter(v=>v>=10000).length;
+ return `<div class="card"><div class="row"><h2>Steps</h2><span class="tag">${avg.toLocaleString()} a day this week</span></div>
+ ${chart('st'+(coach?'c':'u'),vals,days.map(d=>dsh(d)),'var(--fol)','')}
+ <p class="small" style="margin:6px 0 0">10,000+ on ${hit} of the last 7 days${H[iso(T0)]?` · today ${(+H[iso(T0)]).toLocaleString()}`:''}</p>
+ ${coach?'':`<form id="stepf" class="row" style="gap:8px;margin-top:10px"><input type="number" inputmode="numeric" id="st-n" placeholder="Today\u2019s steps" value="${H[iso(T0)]||''}" aria-label="Today's steps"><button class="btn" style="flex:none">Save</button></form>`}</div>
+ ${coach?'':appsCard(c)}`}
+function appsCard(c){const t=S.stok;return `<div class="card"><h2>Connected apps</h2>
+ <div class="ex"><div class="row"><b>Apple Health & Apple Watch (iPhone)</b><span class="tag ${(c.sth||{})[iso(T0)]&&c._stsrc==='apple'?'good':''}">${S.stok?'Link ready':'Set up once'}</span></div>
+ <p class="small" style="margin:4px 0 8px">Your steps send to the app automatically every evening using the free Shortcuts app on your iPhone. Your Apple Watch steps are included because they\u2019re saved in Apple Health.</p>
+ ${t?`<ol class="small" style="margin:0 0 8px;padding-left:18px;line-height:1.6"><li>Open <b>Shortcuts</b> → <b>Automation</b> → <b>+</b> → <b>Time of Day</b>: 9:00 pm, Daily, <b>Run Immediately</b>.</li><li>Add action <b>Find Health Samples</b>: Type <b>Steps</b>, Start Date <b>is today</b>.</li><li>Add action <b>Calculate Statistics</b>: <b>Sum</b> of Health Samples.</li><li>Add action <b>URL</b> and paste your link below, then tap at the end and insert the <b>Statistics Result</b> variable.</li><li>Add action <b>Get Contents of URL</b>. Done.</li></ol>
+  <p class="small" style="margin:0 0 4px">Your personal link (keep it private):</p><input readonly value="${esc(t)}" onclick="this.select()" style="font-size:12px"><button class="btn sm ghost" data-stcopy style="margin-top:6px">Copy link</button>`:`<button class="btn full" data-stlink>Set up step syncing</button>`}</div>
+ <div class="ex"><b>Android (Samsung Health, Google Fit, Fitbit, Garmin)</b><p class="small" style="margin:4px 0 0">Phone browsers can\u2019t read these apps directly, so type in your steps above each evening. It takes 5 seconds.</p></div></div>`}
+function progressView(c,coach){const T=coach?(S.cpg||'body'):(S.pg||'body'),tabs=[['body','Body'],['photos','Photos'],['lifts','Lifts'],['steps',coach?'Steps':'Steps & apps']];
+ const bar=`<div class="tabs">${tabs.map(([k,l])=>`<button data-${coach?'cpg':'pg'}="${k}" aria-pressed="${T===k}">${l}</button>`).join('')}</div>`;
+ return bar+(T==='photos'?photosTab(c,coach):T==='lifts'?pbCard(c,coach):T==='steps'?stepsTab(c,coach):bodyTab(c,coach))}
+
+/* ---------- forms tab (client) ---------- */
+const FORMORDER=[['checkin','Weekly check-in','Every Thursday · Lex gives feedback Friday'],['welcome','Onboarding form',''],['mealplan','Personalised Meal Plan',''],['phase','End of phase feedback','Opens in the last week of each phase'],['feedback','Feedback form','When Lex sends it']];
+function uForms(){const c=byId(ME),due=formsDue(c),fa=c.fa||{};
+ const rows=FORMORDER.filter(([k])=>S.forms[k]&&(k==='checkin'||k==='phase'||fa[k]||due.includes(k)||(k==='welcome'&&appClient(c))||(k==='mealplan'&&(appClient(c)||/meal plan/.test(c.type||'')))||(k==='feedback'&&(c.fsend||{}).feedback))).map(([k,l,sub])=>{
+  const isDue=k==='checkin'?!c.ciDone:due.includes(k),done=k==='checkin'?c.ci&&c.ci.date:fa[k]&&fa[k].date;
+  const st=isDue?`<span class="tag hot">${k==='checkin'?(T0.getDay()===4?'Due today':'Due Thursday'):'To do'}</span>`:done?`<span class="tag good">✓ ${dsh(done)}</span>`:`<span class="tag">Not open yet</span>`;
+  return `<div class="ex"><div class="row"><div><b>${esc(l)}</b><br><span class="small">${sub||esc(S.forms[k].title)}</span></div>${st}</div>
+  <div class="wrap" style="margin-top:6px">${isDue||k==='checkin'?`<button class="btn sm" ${k==='checkin'?'data-ciform':`data-fopen="${k}"`}>${isDue?'Fill in':'Update'}</button>`:''}${done&&k!=='checkin'?`<button class="btn sm ghost" data-fview="${k}" aria-expanded="${S.fviewK===k}">${S.fviewK===k?'Hide':'View'} my answers</button>`:''}</div>
+  ${S.fviewK===k&&fa[k]?`<div style="margin-top:8px">${ansHTML(k,fa[k].ans)}</div>`:''}</div>`}).join('');
+ return `<div class="hello"><h1>Forms</h1><p>Everything Lex has asked you to fill in, in one place</p></div><div class="card">${rows}</div>
+ ${c.sig?`<div class="card row"><div><b>Coaching agreement</b><br><span class="small">Signed ${dsh(c.sig.d)}</span></div><button class="btn sm ghost" data-uagr>View / print</button></div>`:''}`}
+
+/* ---------- exercise attachments (shown next to the name) ---------- */
+const ATT={'Lat pulldown':'wide lat bar','Close-grip lat pulldown':'V-handle','Single-arm lat pulldown':'single D-handle','Straight-arm pulldown':'straight bar','Seated cable row':'V-handle','Single-arm cable row':'single D-handle','Face pull':'rope','Cable rear delt fly':'no handle, hold the cable ends','Cable fly (high to low)':'D-handles','Cable fly (low to high)':'D-handles','Cable crossover':'D-handles','Cable chest press':'D-handles','Cable lateral raise':'single D-handle','Cable front raise':'straight bar','Cable upright row':'straight bar','Cable Y-raise':'no handle, hold the cable ends','Tricep rope pushdown':'rope','Tricep bar pushdown':'straight bar or V-bar','Overhead tricep extension':'rope','Single-arm cable pushdown':'single D-handle','Cable curl':'straight bar','Cable hammer curl (rope)':'rope','Cable bayesian curl':'single D-handle','Cable kickback':'ankle strap','Cable pull-through':'rope','Cable hip abduction':'ankle strap','Cable Romanian deadlift':'straight bar','Cable squat':'rope or D-handle','Cable crunch':'rope','Pallof press':'single D-handle','Cable woodchop (high to low)':'single D-handle','Cable woodchop (low to high)':'single D-handle','Band face pull':'resistance band','Landmine row':'V-handle','Chest-supported T-bar row':'chest pad, neutral handles','T-Bar Row':'V-handle','Assisted pull-up':'machine, wide grip','Machine row':'neutral handles','Select Seated Row':'neutral handles','Select Lat Pulldown':'wide bar','EZ bar curl':'EZ bar','Skull crusher':'EZ bar','Trap bar deadlift':'trap/hex bar','Smith machine hip thrust':'Smith bar + pad','Hip thrust':'barbell + pad'};
+const exAtt=n=>ATT[n]||(/^Cable /.test(n)?'D-handle':'');
 
 /* ---------- render ---------- */
 const view=$('#view');
 function navItems(){return S.mode==='coach'?[['today','Today','home',alerts().length],['clients','Clients','users'],['programs','Programs','list'],['chat','Messages','chat',Object.values(S.unread||{}).reduce((a,b)=>a+b,0)],['chal','Challenge','trophy']]
- :[['today','Today','home'],['workout','Workout','dumb'],['food','Food','food'],['progress','Progress','chart'],['chat','Chat','chat',Object.values(S.unread||{}).reduce((a,b)=>a+b,0)],...(S.chals.some(x=>x.members.includes(ME))?[['chal','Challenge','trophy']]:[])]}
+ :[['today','Today','home'],['workout','Workout','dumb'],['food','Food','food'],['progress','Progress','chart'],['forms','Forms','list',formsDue(byId(ME)||{}).length+(byId(ME)&&!byId(ME).ciDone&&T0.getDay()>=4?1:0)],['chat','Chat','chat',Object.values(S.unread||{}).reduce((a,b)=>a+b,0)],...(S.chals.some(x=>x.members.includes(ME))?[['chal','Challenge','trophy']]:[])]}
 const sub=()=>S.thread||S.sub||S.lead||S.onb||S.edit||S.book||S.build;
 function render(){for(const k in charts)delete charts[k];C.forEach(c=>{if(c.pfoods)for(const k in c.pfoods)if(!FOODS[k])addFoodsG({[k]:c.pfoods[k]})});document.body.className=S.mode==='coach'?'coach':'cli';S.unread=S.unread||{};if(S.mode==='coach'&&S.thread)delete S.unread[S.thread];if(S.mode!=='coach'&&S.tab==='chat')S.unread={};
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));
@@ -1205,7 +1295,7 @@ function render(){for(const k in charts)delete charts[k];C.forEach(c=>{if(c.pfoo
  else if(S.ciView)h=ciPage();
  else if(S.fView)h=fPage();
  else if(S.cyView&&isF(byId(ME)))h=cyPage();
- else h={today:uToday,workout:uWorkout,food:uFood,progress:uProgress,chat:()=>thread(ME,true),chal:()=>board(ME)}[S.tab]();
+ else h={today:uToday,workout:uWorkout,food:uFood,progress:uProgress,forms:uForms,chat:()=>thread(ME,true),chal:()=>board(ME)}[S.tab]();
  view.innerHTML=h;setTimeout(sigInit,0);setTimeout(fitWidth,60);
  $('#nav').innerHTML=navItems().map(([k,l,ic,b])=>`<button data-tab="${k}" aria-current="${S.tab===k&&!(S.mode==='coach'&&sub())?'page':'false'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[ic]}</svg>${l}${b?`<span class="badge">${b}</span>`:''}</button>`).join('');
  drawCharts();const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight;if(typeof scheduleSave==='function')scheduleSave()}
@@ -1313,6 +1403,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if('agrsave' in d){AGR.text=$('#agr-t').value.trim();AGR.trName=$('#agr-n').value.trim()||AGR.trName;const cv=$('#sigpad');if(cv._ink>5){const sm=document.createElement('canvas');sm.width=300;sm.height=90;sm.getContext('2d').drawImage(cv,0,0,300,90);AGR.trSig=sm.toDataURL('image/png');SIGS=[]}AGR.ok=!/⚠ CHECK/.test(AGR.text);AGR.ver=(AGR.ver||1)+1;S.agrDraft=null;toast(AGR.ok?'Agreement saved and live in the app':'Saved. Replace the ⚠ CHECK sections to put it live');return render()}
  if(d.pbm){S.pbm=d.pbm;return render()}
  if(d.pbsel){const [k,n]=d.pbsel.split('|');const isC=k==='pbx',c=isC?byId(S.sub):byId(ME),all=pbList(c);let cur=((isC?c.pbx:S.upbx)||all.slice(0,4)).filter(x=>all.includes(x));cur=cur.includes(n)?cur.filter(x=>x!==n):[...cur,n];if(isC)c.pbx=cur;else S.upbx=cur;return render()}
+ if(d.tab2){const [t,pg]=d.tab2.split('|');S.pg=pg;return go({tab:t})}
+ if('bodyopen' in d){S.bodyOpen=1;return render()}
+ if('dexaopen' in d){S.dexaOpen=1;return render()}
+ if(d.ppose){S.ppose=d.ppose;return render()}
+ if(d.pg){S.pg=d.pg;return render()}
+ if(d.cpg){S.cpg=d.cpg;return render()}
+ if(d.picrm){const [cid,co,url]=d.picrm.split('|');const c=byId(cid),k=co==='1'?'cpics':'pics';c[k]=(c[k]||[]).filter(p=>p.url!==url&&URLMAP[p.url]!==url);toast('Photo removed');return render()}
+ if(d.fopen){return go({fView:d.fopen})}
+ if(d.fview){S.fviewK=S.fviewK===d.fview?null:d.fview;return render()}
+ if('stlink' in d){if(!window.REAL)return toast('Step syncing works in the live app');REAL.admin('stepToken',{}).then(r=>{if(r.error)return toast(r.error);S.stok=r.url;render()});return}
+ if('stcopy' in d){navigator.clipboard.writeText(S.stok).then(()=>toast('Link copied')).catch(()=>toast('Select the link and copy it'));return}
  if('impx' in d){S.imp=null;S.imEdit=null;return render()}
  if(d.imopen){const c=byId(d.imopen);if(c._pdftxt)impStart(c,c._pdftxt,c.planDoc.name);else{S.imp={cid:c.id,src:c.planDoc.name,meals:[],txt:'',setT:!c.kcal};render()}return}
  if('imre' in d){const c=byId(S.imp.cid);impStart(c,$('#imtxt').value,'the text you pasted');return}
@@ -1477,6 +1578,7 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.id==='ag
  if('lq' in d){S.lq=t.value;const q=t.value.toLowerCase();$('#libfull').innerHTML=libRows(LIB.filter(([n,g,eq])=>(!S.lg||g===S.lg)&&(!q||n.toLowerCase().includes(q)||eq.toLowerCase().includes(q))))}
 });
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(d.img!=null)return render();
+ if(d.picup&&t.files.length){const [cid,co]=d.picup.split('|'),c=byId(cid),k=co==='1'?'cpics':'pics';c[k]=c[k]||[];[...t.files].forEach(f=>{const p={d:iso(T0),pose:S.ppose||'Front',url:null};p.url=keepFile(f,u=>{p.url=u},c.id);c[k].push(p)});toast('Photo added');t.value='';return render()}
  if(d.sp){S.sch.pat[+d.sp]=t.value;render()}
  if(d.cal){const c=byId(S.sub);c.cal[d.cal]=t.value;toast(`${dshort(parse(d.cal))}: ${t.value==='rest'?'rest day':WO[t.value].name}`);if(c.id===ME&&d.cal===iso(T0))S.log=null}
  if('avup' in d&&t.files[0]){const c=byId(S.mode==='client'?ME:S.sub),f=t.files[0];if(!/^image\//.test(f.type))return toast('Choose an image');c.photo=keepFile(f,u=>{c.photo=u},c.id);S.avedit=false;toast('Profile picture updated');render()}
@@ -1541,6 +1643,14 @@ document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
   if(iso(dt)===iso(T0))S.sched.push([m,'l:'+lid,'Free consult',$('#bw').value||'Phone call',true]);
   S.leads[0].mine=true;
   toast(`Consult booked: ${when}`);return go({...CLR,tab:'clients',cseg:'leads'})}
+ if(id==='bodyf'){const c=S.mode==='coach'?byId(S.sub):byId(ME),dt=$('#bm-date').value||iso(T0),e={date:dt};let n=0;
+  [...SITES,['weight']].forEach(([k])=>{const v=parseFloat(($('#bm-'+k)||{}).value);if(!isNaN(v)){e[k]=v;n++}});if(!n)return toast('Add at least one measurement');
+  if(S.mode!=='coach')e.src='client';const ex=c.meas.find(m=>m.date===dt&&(S.mode==='coach'?m.src!=='client':m.src==='client'));if(ex)Object.assign(ex,e);else c.meas.push(e);
+  c.meas.sort((a,b)=>a.date.localeCompare(b.date));c.w=c.meas.filter(m=>m.weight!=null).map(m=>m.weight);S.bodyOpen=0;try{saveNow()}catch(_){}toast('Measurements saved');return render()}
+ if(id==='dexaf'){const c=S.mode==='coach'?byId(S.sub):byId(ME),dt=$('#dx-date').value||iso(T0),e={date:dt};let n=0;DEXA.forEach(([k])=>{const v=parseFloat($('#dx-'+k).value);if(!isNaN(v)){e[k]=v;n++}});
+  const fl=$('#dx-file').files[0];if(!n&&!fl)return toast('Add at least one result');if(n){if(S.mode!=='coach')e.src='client';const ex=c.meas.find(m=>m.date===dt);if(ex)Object.assign(ex,e);else{c.meas.push(e);c.meas.sort((a,b)=>a.date.localeCompare(b.date))}}
+  if(fl){const k=S.mode==='coach'?'dexaDocs':'udexa',x={d:dt,url:null};x.url=keepFile(fl,u=>{x.url=u},c.id);c[k]=c[k]||[];c[k].push(x)}S.dexaOpen=0;try{saveNow()}catch(_){}toast('DEXA results saved');return render()}
+ if(id==='stepf'){const c=byId(ME),v=parseInt($('#st-n').value);if(!(v>=0))return toast('Enter your steps');c.sth=c.sth||{};c.sth[iso(T0)]=v;S.steps=v;if(window.REAL)REAL.sb.from('steps_log').upsert({client_id:c.id,d:iso(T0),steps:v,src:'manual'}).then(()=>{});toast('Steps saved');return render()}
  if(id==='agrf'){const c=byId(ME),cv=$('#sigpad'),nm=$('#ag-n').value.trim();if(!nm)return toast('Type your full name');if(!cv._ink||cv._ink<5)return toast('Draw your signature');if(!$('#ag-ok').checked)return toast('Tick the box to agree');
   const sm=document.createElement('canvas');sm.width=300;sm.height=90;sm.getContext('2d').drawImage(cv,0,0,300,90);
   c.sig={d:iso(T0),t:new Date().toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'}),name:nm,guardian:($('#ag-g')||{}).value||'',img:sm.toDataURL('image/png'),ver:AGR.ver,text:AGR.text};c.onb.terms=true;S.agrView=0;SIGS=[];
@@ -1582,10 +1692,10 @@ function swapOpts(n){const L=libOf(n),mus=L?L[2].split(',')[0].trim().toLowerCas
  const by={};m.forEach(x=>{(by[x[1]]=by[x[1]]||[]).push(x[0])});const out=[];for(let r=0;out.length<8&&r<6;r++)for(const k in by){if(by[k][r]&&out.length<8)out.push(by[k][r])}return out}
 
 /* ---------- client forms (welcome, meal plan, end of phase) ---------- */
-const FKEYS=[['welcome','Onboarding form'],['mealplan','Personalised meal plan form'],['phase','End of phase feedback']];
+const FKEYS=[['welcome','Onboarding form'],['mealplan','Personalised meal plan form'],['phase','End of phase feedback'],['feedback','Feedback form']];
 function formsDue(c){const fa=c.fa||{},fs=c.fsend||{},out=[];
  if(!fa.welcome&&!c.noWelcome&&(c.type==='Online'||c.type==='Hybrid'))out.push('welcome');if(!fa.mealplan&&!c.noMp&&(((c.type==='Online'||c.type==='Hybrid')&&fa.welcome)||c.type==='One-off meal plan')&&!(c.sent&&c.sent.mealplan))out.push('mealplan');
- if(fs.mealplan&&(!fa.mealplan||fa.mealplan.date<fs.mealplan))out.push('mealplan');
+ for(const k in fs)if(k!=='phase'&&fs[k]&&S.forms[k]&&(!fa[k]||fa[k].date<fs[k])&&!out.includes(k))out.push(k);
  const dl=daysLeft(c);if(c.phase&&((dl!=null&&dl<=7)||(fs.phase&&fs.phase>=c.phase.start))&&!(fa.phase&&fa.phase.ph===c.phase.name))out.push('phase');return out}
 function formCard(c){const due=formsDue(c);if(!due.length)return '';
  return `<div class="card" style="border-color:var(--info);background:var(--infoBg)"><h2>📝 ${due.length>1?due.length+' forms':'A form'} for you</h2>${due.map(k=>`<div class="row ex"><div><b>${esc(S.forms[k].title)}</b><br><span class="small">${k==='phase'?'Your phase is ending. Tell Lex how it went so your next phase is even better':k==='mealplan'?'So Lex can build a meal plan around you':'Helps Lex tailor your program and meal plan'}</span></div><button class="btn sm" data-fopen="${k}">Start</button></div>`).join('')}</div>`}
@@ -1725,15 +1835,15 @@ function obFlags(a){const f=[],m=a.mp_med||a.ob_med,med=(Array.isArray(m)?m:[]).
 function bdDefaults(c){const ob=faA(c,'welcome'),mp=faA(c,'mealplan'),w=c.meas&&c.meas.length?c.meas.at(-1).weight:(c.w||[]).at(-1),pk=(...v)=>v.find(x=>x!=null&&x!=='');
  const diet=(Array.isArray(mp.mp_diet)?mp.mp_diet:[]).filter(x=>x!=='None');
  const occ=mp.mp_occ?OCC.find(o=>mp.mp_occ.startsWith(o.split(' ')[0]))||'Lightly active':mp.mp_act?(/Desk/.test(mp.mp_act)?'Sedentary':/Very/.test(mp.mp_act)?'Highly active':'Lightly active'):'Lightly active';
- const kg=mp.mp_goal&&KGOAL[mp.mp_goal]!=null?mp.mp_goal:null;
+ const kg=mp.mp_goal?Object.keys(KGOAL).find(k=>String(mp.mp_goal).startsWith(k))||null:null;
  const og=ob.ob_goal?({'Fat loss':'Fat loss','Build muscle':'Muscle gain','Get stronger':'Strength','Sport performance':'Strength'}[ob.ob_goal]||'General fitness'):null;
  const g=og||(kg?(/Loss|Recomp/.test(kg)?'Fat loss':/Muscle/.test(kg)?'Muscle gain':/Perf/.test(kg)?'Strength':'General fitness'):c.goal||'Fat loss');
  const kgoal=kg||{'Fat loss':'Moderate Weight Loss','Muscle gain':'Lean Muscle Gain','Strength':'Performance/Athletic Goal'}[g]||'Maintenance';
  const allergy=mp.mp_allergy,flags=obFlags(mp);
  return {sex:pk(mp.mp_sex,c.sex==='Male'?'Male':'Female'),age:pk(mp.mp_age,''),ht:pk(mp.mp_ht,c.height,''),wt:pk(w,mp.mp_wt,''),bf:pk(mp.mp_bf,''),goal:g,kgoal,act:occ,
   exp:ob.ob_exp?ob.ob_exp.split(' ')[0]:'Intermediate',days:String(pk(ob.ob_days,c.days,3)),equip:ob.ob_where&&/Home/.test(ob.ob_where)?'Home: dumbbells & bands':'Full gym',
-  focus:Array.isArray(ob.ob_focus)&&ob.ob_focus.length?ob.ob_focus:['Glutes'],inj:ob.ob_inj&&!/^none$/i.test(ob.ob_inj.trim())?ob.ob_inj:'',brief:'',meals:pk(mp.mp_meals,'4'),diet,
-  dislike:[mp.mp_dislike,allergy&&!/^none$/i.test(String(allergy).trim())?allergy:''].filter(Boolean).join(', '),like:pk(mp.mp_like,''),flags,preg:mp.mp_preg==='Yes'}}
+  focus:Array.isArray(ob.ob_focus)&&ob.ob_focus.length?ob.ob_focus:['Glutes'],inj:ob.ob_inj&&!/^none$/i.test(ob.ob_inj.trim())?ob.ob_inj:'',brief:'',meals:(()=>{const n=String(mp.mp_serv||'').match(/\d+/g);const t=n?n.reduce((a,b)=>a+ +b,0):0;return String(t>=3&&t<=6?Math.min(t,5):pk(mp.mp_meals&&+mp.mp_meals>=3&&+mp.mp_meals<=5?mp.mp_meals:null,'4'))})(),diet,
+  dislike:[mp.mp_dislike,mp.mp_bd,mp.mp_ld,mp.mp_dd,mp.mp_sd,...[allergy,mp.mp_intol].filter(x=>x&&!/^(none|no|nil|n\/a)\.?$/i.test(String(x).trim()))].filter(Boolean).join(', '),like:[mp.mp_like,mp.mp_bl,mp.mp_ll,mp.mp_dl,mp.mp_sl].filter(Boolean).join(', '),flags,preg:mp.mp_preg==='Yes'}}
 function macroCalc(i){const w=+i.wt,h=+i.ht,a=+i.age||30,bf=+i.bf;if(!(w>0&&h>0))return null;
  const kat=bf>=5&&bf<=60,bmr=kat?370+21.6*w*(1-bf/100):10*w+6.25*h-5*a+(i.sex==='Male'?5:-161);
  const base={'Sedentary':1.3,'Lightly active':1.4,'Moderately active':1.5,'Highly active':1.65}[i.act]||1.4,af=Math.round((base+0.04*(+i.days||3))*100)/100,tdee=bmr*af;
@@ -1910,7 +2020,7 @@ function keepFile(file,onUrl,scope){const tmp=URL.createObjectURL(file);if(!wind
  setSave('Uploading…');REAL.upload(path,file).then(u=>{URLMAP[u]='sb://'+path;onUrl(u);setSave('Uploaded ✓');scheduleSave();render()}).catch(e=>{setSave('Upload failed');toast('Couldn\u2019t upload that file. Try again')});return tmp}
 const clean=o=>JSON.parse(JSON.stringify(o,(k,v)=>typeof v==='string'?(URLMAP[v]||(v.startsWith('blob:')?null:v)):v));
 const isThisWeek=d=>{const mon=addD(T0,-((T0.getDay()+6)%7));return !!d&&parse(d)>=mon};
-const LOGK=['ci','cih','sig','lh','ciDone','_logs','lifts','lastWorkout','cyl','fa'];
+const LOGK=['ci','cih','sig','lh','pics','udexa','ciDone','_logs','lifts','lastWorkout','cyl','fa'];
 function normC(c){if(c.sex==null)c.sex=c.cyc||c.cyl?'Female':'';const d={w:[],meas:[],steps:[],habits:[],cal:{},onb:{},cyc:null,days:3,type:'Online',goal:'General fitness',kcal:0,water:0,nut:0,missed:null,rpe:null,pb:null,due:false,email:'',phone:'',start:'',height:''};
  for(const k in d)if(c[k]==null)c[k]=JSON.parse(JSON.stringify(d[k]));if(!c.plan)c.plan=[['Breakfast',[]],['Lunch',[]],['Snack',[]],['Dinner',[]]];return c}
 function mergeLogs(c,L){c._logs=L||{};if(!L)return c;addFoodsG(L.foods);
@@ -1922,7 +2032,7 @@ function mergeLogs(c,L){c._logs=L||{};if(!L)return c;addFoodsG(L.foods);
  if(L.lastWorkout){c.lastWorkout=L.lastWorkout;c.last=Math.round((T0-parse(L.lastWorkout))/864e5)}
  if(L.cyl)c.cyl=L.cyl;if(L.fa)c.fa=L.fa;
  {const ob=faA(c,'welcome'),mp=faA(c,'mealplan');if(mp.mp_sex)c.sex=mp.mp_sex;if(mp.mp_ht&&!c.height)c.height=mp.mp_ht;if(ob.ob_days)c.days=+ob.ob_days}
- if(L.rpe!=null)c.rpe=L.rpe;if(L.pb)c.pb=L.pb;if(L.lifts)c.lifts=L.lifts;if(L.sig)c.sig=L.sig;if(L.lh)c.lh=L.lh;return c}
+ if(L.rpe!=null)c.rpe=L.rpe;if(L.pb)c.pb=L.pb;if(L.lifts)c.lifts=L.lifts;if(L.sig)c.sig=L.sig;if(L.lh)c.lh=L.lh;if(L.pics)c.pics=L.pics;if(L.udexa)c.udexa=L.udexa;return c}
 async function resolveFiles(obj){const paths=new Set();JSON.stringify(obj,(k,v)=>{if(typeof v==='string'&&v.startsWith('sb://'))paths.add(v.slice(5));return v});
  if(!paths.size)return obj;let map={};try{map=await REAL.sign([...paths])}catch(e){}
  const swap=x=>{if(Array.isArray(x))return x.map(swap);if(x&&typeof x==='object'){for(const k in x)x[k]=swap(x[k]);return x}if(typeof x==='string'&&x.startsWith('sb://')){const u=map[x.slice(5)];if(u){URLMAP[u]=x;return u}return null}return x};return swap(obj)}
@@ -1934,7 +2044,7 @@ function buildDocs(){const d={};
   d.shared=clean({agr:AGR,fimg:FIMG,forms:S.forms,wo:WO,chals:S.chals,onb:ONB,libv:LIBV,foods:cf,lb});
   C.forEach(c=>{const o={};for(const k in c)if(!LOGK.includes(k))o[k]=c[k];d['c:'+c.id]={email:c.email||null,data:clean(o)}});
  }else{const c=byId(ME);const cf={};Object.keys(FOODS).filter(k=>/^c\d/.test(k)).forEach(k=>cf[k]={f:FOODS[k],br:BR[k]||null,sv:SV[k]||null});
-  d.logs=clean({fa:c.fa||null,hh:S.hh||{},cyl:c.cyl||null,sex:c.sex||null,ci:c.ci||null,cih:c.cih||[],sig:c.sig||null,lh:c.lh||{},photo:c.photo||null,ava:c.ava||null,avc:c.avc||null,avSet:true,meas:c.meas.filter(m=>m.src==='client'),lastWorkout:c.lastWorkout||null,rpe:c.rpe,pb:c.pb||null,lifts:c.lifts||{},pts:S.pts[ME]||0,
+  d.logs=clean({fa:c.fa||null,hh:S.hh||{},cyl:c.cyl||null,sex:c.sex||null,ci:c.ci||null,cih:c.cih||[],sig:c.sig||null,lh:c.lh||{},pics:c.pics||[],udexa:c.udexa||[],photo:c.photo||null,ava:c.ava||null,avc:c.avc||null,avSet:true,meas:c.meas.filter(m=>m.src==='client'),lastWorkout:c.lastWorkout||null,rpe:c.rpe,pb:c.pb||null,lifts:c.lifts||{},pts:S.pts[ME]||0,
    flog:{date:iso(T0),items:S.flog},fhist:fhSave(c),water:{date:iso(T0),v:S.water},hdone:{date:iso(T0),map:S.hdone},recent:S.recent,foods:cf,sum:S.sum?{...S.sum,date:iso(T0)}:null});}
  return d}
 function scheduleSave(){if(!LOADED||!window.REAL)return;clearTimeout(saveT);saveT=setTimeout(saveNow,1200)}
@@ -1975,7 +2085,7 @@ function confirmBox(c){if(S._rmok===c.id){S._rmok=null;return true}S._rmok=c.id;
 function applyBoot(B){
  if(window.__URLS)for(const p in window.__URLS)URLMAP[window.__URLS[p]]='sb://'+p;
  SESS.length=0;S.sched=[];S.leads=[];S.feed=[];S.autolog=[];S.done={};S.chals=[];S.msgs={};S.pts={};S.checkins=[];S.sum=null;S.steps=0;S.water=0;S.hdone={};S.recent=[];S.fbonus=false;S.ah=false;
- const sh=B.shared||{};if(sh.agr)AGR=Object.assign(AGR,sh.agr);if(sh.forms)S.forms=sh.forms;for(const k in FORMS)if(!S.forms[k])S.forms[k]=JSON.parse(JSON.stringify(FORMS[k]));if(!S.forms.welcome.q.some(q=>q.id==='ob_why'))S.forms.welcome=JSON.parse(JSON.stringify(FORMS.welcome));if(!S.forms.mealplan.q.some(q=>q.id==='mp_occ'))S.forms.mealplan=JSON.parse(JSON.stringify(FORMS.mealplan));if(sh.fimg)Object.assign(FIMG,sh.fimg);if(sh.wo){for(const k in WO)delete WO[k];Object.assign(WO,sh.wo)}addExtras();if(Array.isArray(sh.onb)&&sh.onb.length){ONB.length=0;sh.onb.forEach(x=>ONB.push(x))}
+ const sh=B.shared||{};if(sh.agr)AGR=Object.assign(AGR,sh.agr);if(sh.forms)S.forms=sh.forms;for(const k in FORMS)if(!S.forms[k])S.forms[k]=JSON.parse(JSON.stringify(FORMS[k]));if(!S.forms.welcome.q.some(q=>q.id==='ob_why'))S.forms.welcome=JSON.parse(JSON.stringify(FORMS.welcome));['mealplan','phase','feedback'].forEach(k=>{if(!S.forms[k]||S.forms[k].v!==FORMS[k].v)S.forms[k]=JSON.parse(JSON.stringify(FORMS[k]))});if(sh.fimg)Object.assign(FIMG,sh.fimg);if(sh.wo){for(const k in WO)delete WO[k];Object.assign(WO,sh.wo)}addExtras();if(Array.isArray(sh.onb)&&sh.onb.length){ONB.length=0;sh.onb.forEach(x=>ONB.push(x))}
  if(sh.libv)Object.assign(LIBV,sh.libv);if(sh.chals)S.chals=sh.chals;
  const addFoods=cf=>{for(const k in (cf||{})){const x=cf[k];FOODS[k]=x.f;if(x.br)BR[k]=x.br;if(x.sv)SV[k]=x.sv}};addFoods(sh.foods);
  C.length=0;const logsBy={};(B.logs||[]).forEach(l=>logsBy[l.client_id]=l.data||{});
@@ -1996,7 +2106,7 @@ function applyBoot(B){
  const who=document.getElementById('whoami');if(who)who.textContent=B.role==='coach'?'Coach':'';
  if(window.__MOCK_SB)window.__dbg=x=>eval(x);
  if(window.REAL&&!window.__MOCK_SB)pushCheck().then(()=>render());setTimeout(()=>{openFromUrl(location.href);if(location.search.includes('chat='))history.replaceState(null,'','/')},0);
- LOADED=true;const d=buildDocs();for(const k in d)SAVED[k]=JSON.stringify(d[k]);setSave('All changes saved ✓')}
+ LOADED=true;loadSteps();const d=buildDocs();for(const k in d)SAVED[k]=JSON.stringify(d[k]);setSave('All changes saved ✓')}
 window.__onMessage=(m)=>{if(!m||!m.client_id)return;if(S.mode==='coach'&&m.sender==='coach')return;if(S.mode==='client'&&m.sender==='client')return;
  (S.msgs[m.client_id]=S.msgs[m.client_id]||[]).push([m.sender==='coach'?'me':'them',m.body,new Date(m.created_at).toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'})]);
  S.unread=S.unread||{};const viewing=S.mode==='coach'?S.thread===m.client_id:S.tab==='chat';if(!viewing)S.unread[m.client_id]=(S.unread[m.client_id]||0)+1;
