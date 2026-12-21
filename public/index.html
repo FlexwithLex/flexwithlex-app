@@ -1321,9 +1321,9 @@ Securely with our technology providers: Supabase (database and files, hosted in 
 ## How long we keep it
 While you're a client and for up to 7 years after, because coaching records may be needed for professional and insurance reasons. Then it's deleted.
 ## Your rights
-You can ask to see or correct your information, or ask us to delete it (unless the law requires us to keep it), by emailing flexwithlex_syd@yahoo.com.au.
+You can ask to see or correct your information, or ask us to delete it (unless the law requires us to keep it), by emailing flexwithlex_syd@yahoo.com.
 ## Questions or complaints
-Email flexwithlex_syd@yahoo.com.au or call 0490 551 003. If you're not happy with our response, you can contact the Office of the Australian Information Commissioner at oaic.gov.au.`;
+Email flexwithlex_syd@yahoo.com or call 0490 551 003. If you're not happy with our response, you can contact the Office of the Australian Information Commissioner at oaic.gov.au.`;
 let PRIV={text:PRIV0,ver:1};
 const privNeeded=c=>appClient(c)&&!(c.priv&&c.priv.ver>=PRIV.ver);
 function privHTML(t){return t.split('\n').map(l=>l.startsWith('## ')?`<h3 style="margin:14px 0 4px">${esc(l.slice(3))}</h3>`:`<p style="margin:0 0 6px">${esc(l)}</p>`).join('')}

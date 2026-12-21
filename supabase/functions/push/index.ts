@@ -40,7 +40,7 @@ Deno.serve(async (req) => {
   let sent = 0;
   for (const s of subs || []) {
     try {
-      const r = await sendPush(s, note, { pub: cfg.vapid_pub, priv: cfg.vapid_priv, sub: 'mailto:flexwithlex_syd@yahoo.com.au' });
+      const r = await sendPush(s, note, { pub: cfg.vapid_pub, priv: cfg.vapid_priv, sub: 'mailto:flexwithlex_syd@yahoo.com' });
       if (r.status === 404 || r.status === 410) await admin.from('push_subs').delete().eq('endpoint', s.endpoint);
       else if (r.ok) sent++;
     } catch (_e) { /* skip */ }

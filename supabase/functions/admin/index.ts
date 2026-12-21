@@ -1,7 +1,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 // Server-side admin actions for FlexWithLex. Deployed as the "admin" Edge Function (verify_jwt off; checks the caller itself).
-const COACH_EMAILS = ['flexwithlex_syd@yahoo.com', 'flexwithlex_syd@yahoo.com.au'];
+const COACH_EMAILS = ['flexwithlex_syd@yahoo.com'];
 const cors = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
@@ -94,7 +94,7 @@ const okIcal = (u: string) => /^https:\/\/calendar\.google\.com\/calendar\/ical\
 
 
 // ---------- Food search: FatSecret (if keys are set) + Open Food Facts (Australia) ----------
-const UA = 'FlexWithLex/1.0 (flexwithlex_syd@yahoo.com.au)';
+const UA = 'FlexWithLex/1.0 (flexwithlex_syd@yahoo.com)';
 const enc3986 = (x: string) => encodeURIComponent(x).replace(/[!'()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase());
 async function hmacSha1(key: string, msg: string) {
   const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(key), { name: 'HMAC', hash: 'SHA-1' }, false, ['sign']);
