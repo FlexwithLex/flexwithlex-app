@@ -805,7 +805,7 @@ function cClients(){
  ${extra.length?`<div class="card"><div class="row"><h2>In your calendar, not in the app</h2>${gcTag()}</div><p class="muted" style="margin:0">These people have PT sessions booked. Tap to set them up.</p>
  ${extra.map(nm=>{const ss=LIVE.sess.filter(x=>x.name===nm&&x.date>=iso(T0));return `<button class="client" data-addcal="${esc(nm)}"><span class="av">${ini(nm)}</span><span><b>${esc(nm)}</b><br><span class="small">${ss.length?ss.length+' upcoming session'+(ss.length>1?'s':'')+' · next '+dshort(parse(ss[0].date))+' '+tfmt(ss[0].m):'Past sessions only'}</span></span><span class="tag">Add</span></button>`}).join('')}</div>`:''}
  ${C.some(c=>c.status==='ended')?`<div class="card"><h2>Past clients</h2>${C.filter(c=>c.status==='ended').map(c=>`<button class="client" data-open="${c.id}">${avHTML(c)}<span><b>${esc(c.name)}</b><br><span class="small">Ended ${c.endD?dshort(parse(c.endD)):''}${c.endR?' · '+esc(c.endR):''}</span></span><span class="tag">Archived</span></button>`).join('')}</div>`:''}
- <button class="btn full" data-newclient>+ Add new client</button>`}
+ <div class="grid2"><button class="btn full" data-newclient>+ Add new client</button><button class="btn full ghost" data-cimpopen>⇪ Import clients</button></div>`}
 
 function leadView(){const l=S.leads.find(x=>x.id===S.lead);const f=(id,lab,v,rows)=>`<label for="${id}">${lab}</label>${rows?`<textarea id="${id}" data-lf="${id}" rows="${rows}">${esc(v)}</textarea>`:`<input id="${id}" data-lf="${id}" value="${esc(v)}">`}`;
  return `<div class="hello"><button class="btn sm ghost" data-back>‹ Back</button></div>
@@ -938,7 +938,7 @@ function profile(){const c=byId(S.sub),f=first(c.name);
    ${st==='ending'?`<div class="grid2"><button class="btn full ghost" data-cst="active">Cancel</button><button class="btn full" data-cst="ended">Confirm end</button></div>`:`<button class="btn full ghost" data-cst="active">Bring back as a client</button>`}`:''}</div>`;
   body=memb+`<div class="card"><h2>Sex</h2><p class="small" style="margin:0 0 6px">Cycle tracking only shows for female clients.</p><div class="wrap">${['Female','Male','Prefer not to say'].map(x=>`<button class="chip" data-csex="${x}" aria-pressed="${c.sex===x}">${x}</button>`).join('')}</div></div>`+(window.REAL?loginCard(c):'')+contractCard(c)+`<div class="card"><h2>Profile picture</h2><div class="row" style="justify-content:flex-start">${avHTML(c,64)}<label class="btn sm ghost" style="margin:0;font-weight:700">${c.photo?'Change':'Upload'} photo<input type="file" accept="image/*" data-avup hidden></label>${c.photo?'<button class="btn sm ghost" data-avrm>Remove</button>':''}</div><p class="small" style="margin:8px 0 0">Clients choose their own avatar, animal or photo in the app.</p></div><div class="card"><h2>Details</h2>
   ${[['Service',c.type],['Email',c.email||'–'],['Phone',c.phone||'–'],['Start date',c.start?dshort(parse(c.start)):'–'],['Height',c.height?c.height+' cm':'–'],['Training days',c.days+' per week']].map(([k,v])=>`<div class="row ex"><span class="muted">${k}</span><b>${esc(v)}</b></div>`).join('')}
-</div>`}
+</div>${delClientCard(c)}`}
  if(S.ptab==='measurements'){body=progressView(c,true)}
  if(S.ptab==='onboarding'){const st=stepsFor(c),dn=st.filter(x=>c.onb[x[0]]).length;
   const act={terms:['Send Jotform agreement',`Hi ${f}! Here\u2019s the FlexwithLex coaching agreement to read and sign before we start: ${JF_URL} 💜`],pay:['Send Ezidebit form',`Hi ${f}! Here's the Ezidebit direct debit form to set up your weekly payments. It only takes a couple of minutes 💜`],app:['Resend app invite',`Hi ${f}! Here's your FlexWithLex app invite again. Tap the link to log in and set up your profile 💜`],checkin:['Explain check-ins',`Hi ${f}! Check-ins are every Thursday in the Progress tab: weight, measurements, photos and how your week went. I'll send you feedback every Friday 📸`]};
@@ -984,7 +984,7 @@ function cForms(seg){const fk=S.fkey;
 const AUTO_ONB=['program','habits','meal','measure','terms','welcome'];
 function cPrograms(){const seg=`<div class="tabs"><button data-pseg="w" aria-pressed="${S.pseg==='w'||!S.pseg}">Workouts (${Object.keys(WO).length})</button><button data-pseg="lib" aria-pressed="${S.pseg==='lib'}">Exercise library (${LIB.length})</button><button data-pseg="foods" aria-pressed="${S.pseg==='foods'}">Food photos</button><button data-pseg="forms" aria-pressed="${S.pseg==='forms'}">Forms</button><button data-pseg="setup" aria-pressed="${S.pseg==='setup'}">New client setup</button></div>`;
  if(S.pseg==='forms')return cForms(seg);
- if(S.pseg==='setup')return `<div class="hello"><h1>New client setup</h1><p>What happens automatically when you add an Online or Hybrid client</p></div>${seg}${setupCard()}${stepsCoachCard()}${agrEditor()}`;
+ if(S.pseg==='setup')return `<div class="hello"><h1>New client setup</h1><p>What happens automatically when you add an Online or Hybrid client</p></div>${seg}${setupCard()}${stepsCoachCard()}${agrEditor()}${privEditor()}${backupCard()}`;
  if(S.pseg==='foods'){const n=Object.keys(FOODS).filter(k=>FIMG[k]||FIMG0[k]).length;return `<div class="hello"><h1>Food photos</h1><p>${n} of ${Object.keys(FOODS).length} foods have a photo. The rest show an emoji.</p></div>${seg}
   <div class="card"><p class="muted" style="margin:0">These pictures show next to each food in clients\u2019 meal plans and food logs. Most were made in Canva to match your brand. To change one, make a square image in Canva, download it as PNG or JPG and upload it here. One upload updates every client.</p></div>
   <div class="card">${Object.keys(FOODS).map(id=>`<div class="ex row"><div class="row" style="justify-content:flex-start">${fthumb(id,48)}<div><b>${esc((FOODS[id]||['Food'])[0])}</b><br><span class="small">${esc(FOODS[id][1])}${FIMG[id]?' · your photo':FIMG0[id]?' · Canva photo':' · emoji'}</span></div></div><span class="wrap" style="flex:none;gap:6px"><label class="btn sm ghost" style="margin:0;font-weight:700">${FIMG[id]?'Replace':'Upload'}<input type="file" accept="image/*" data-fimg="${id}" hidden></label>${FIMG[id]?`<button class="btn sm ghost" data-fimgrm="${id}" aria-label="Remove photo">×</button>`:''}</span></div>`).join('')}</div>`}
@@ -1306,6 +1306,68 @@ function uForms(){const c=byId(ME),due=formsDue(c),fa=c.fa||{};
 const ATT={'Lat pulldown':'wide lat bar','Close-grip lat pulldown':'V-handle','Single-arm lat pulldown':'single D-handle','Straight-arm pulldown':'straight bar','Seated cable row':'V-handle','Single-arm cable row':'single D-handle','Face pull':'rope','Cable rear delt fly':'no handle, hold the cable ends','Cable fly (high to low)':'D-handles','Cable fly (low to high)':'D-handles','Cable crossover':'D-handles','Cable chest press':'D-handles','Cable lateral raise':'single D-handle','Cable front raise':'straight bar','Cable upright row':'straight bar','Cable Y-raise':'no handle, hold the cable ends','Tricep rope pushdown':'rope','Tricep bar pushdown':'straight bar or V-bar','Overhead tricep extension':'rope','Single-arm cable pushdown':'single D-handle','Cable curl':'straight bar','Cable hammer curl (rope)':'rope','Cable bayesian curl':'single D-handle','Cable kickback':'ankle strap','Cable pull-through':'rope','Cable hip abduction':'ankle strap','Cable Romanian deadlift':'straight bar','Cable squat':'rope or D-handle','Cable crunch':'rope','Pallof press':'single D-handle','Cable woodchop (high to low)':'single D-handle','Cable woodchop (low to high)':'single D-handle','Band face pull':'resistance band','Landmine row':'V-handle','Chest-supported T-bar row':'chest pad, neutral handles','T-Bar Row':'V-handle','Assisted pull-up':'machine, wide grip','Machine row':'neutral handles','Select Seated Row':'neutral handles','Select Lat Pulldown':'wide bar','EZ bar curl':'EZ bar','Skull crusher':'EZ bar','Trap bar deadlift':'trap/hex bar','Smith machine hip thrust':'Smith bar + pad','Hip thrust':'barbell + pad'};
 const exAtt=n=>ATT[n]||(/^Cable /.test(n)?'D-handle':'');
 
+/* ---------- privacy notice ---------- */
+const PRIV0=`FlexWithLex (Alexia Mirabito, ABN 73286461551) respects your privacy and handles your personal information in line with the Australian Privacy Principles in the Privacy Act 1988.
+## What we collect
+Your name and contact details, and health and fitness information you share with us: goals, injuries, medical conditions, supplements, pregnancy status, menstrual cycle details, body weight and measurements, DEXA results, progress photos, training and food logs, step counts, form answers and messages.
+## Why we collect it
+To design, deliver and adjust your training program and meal plan, track your progress, keep you safe while training, and run your coaching (check-ins, scheduling and payments). We never sell your information or use it for advertising.
+## Your consent
+Health information is sensitive information, so we need your consent to collect it. You can withdraw consent at any time, but we may not be able to keep coaching you safely without it.
+## Who can see it
+Only Lex, your coach. We don't share it with anyone else unless you ask us to, it's needed to keep you safe (for example in a medical emergency), or the law requires it. Your progress photos are never shared or posted without your separate written permission.
+## Where it's stored
+Securely with our technology providers: Supabase (database and files, hosted in Sydney, Australia) and Cloudflare (the app website). If you turn on notifications, they pass through Apple or Google. Information is encrypted when it's sent.
+## How long we keep it
+While you're a client and for up to 7 years after, because coaching records may be needed for professional and insurance reasons. Then it's deleted.
+## Your rights
+You can ask to see or correct your information, or ask us to delete it (unless the law requires us to keep it), by emailing flexwithlex_syd@yahoo.com.au.
+## Questions or complaints
+Email flexwithlex_syd@yahoo.com.au or call 0490 551 003. If you're not happy with our response, you can contact the Office of the Australian Information Commissioner at oaic.gov.au.`;
+let PRIV={text:PRIV0,ver:1};
+const privNeeded=c=>appClient(c)&&!(c.priv&&c.priv.ver>=PRIV.ver);
+function privHTML(t){return t.split('\n').map(l=>l.startsWith('## ')?`<h3 style="margin:14px 0 4px">${esc(l.slice(3))}</h3>`:`<p style="margin:0 0 6px">${esc(l)}</p>`).join('')}
+function privPage(){const c=byId(ME),upd=c.priv&&c.priv.ver<PRIV.ver;return `<div class="hello"><h1>${upd?'Our privacy notice has changed':'Your privacy'}</h1><p>How Lex looks after your information. It takes about a minute to read.</p></div>
+ <div class="card" style="font-size:14px;line-height:1.5;max-height:55vh;overflow:auto"><h2 style="margin-top:0">FlexWithLex Privacy Notice</h2>${privHTML(PRIV.text)}</div>
+ <form class="card" id="privf"><label class="toggle"><span>I\u2019ve read this and consent to FlexWithLex collecting and using my health information as described</span><input type="checkbox" id="pv-ok"></label><button class="btn full" style="margin-top:10px">Agree and continue</button></form>`}
+function privEditor(){return `<div class="card"><div class="row"><h2>Privacy notice</h2><span class="tag good">Live · version ${PRIV.ver}</span></div>
+ <p class="small" style="margin:0 0 8px">Online and Hybrid clients agree to this before anything else in the app. It\u2019s written for the Australian Privacy Principles, but it\u2019s not legal advice: have it checked by a lawyer or your insurer if you can. Saving a change asks every client to agree again.</p>
+ <textarea id="pv-t" rows="12" style="font:13px/1.45 ui-monospace,monospace">${esc(S.privDraft??PRIV.text)}</textarea><button class="btn full" data-pvsave style="margin-top:8px">Save changes</button></div>`}
+
+/* ---------- import clients from a spreadsheet (Trainerize export, CSV) ---------- */
+function csvRows(t){const rows=[];let row=[],f='',q=false;t=String(t).replace(/^\ufeff/,'');const sep=(t.split('\n')[0].match(/\t/g)||[]).length>(t.split('\n')[0].match(/,/g)||[]).length?'\t':',';
+ for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}else if(ch==='"')q=true;else if(ch===sep){row.push(f);f=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=ch}
+ if(f||row.length){row.push(f);rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()))}
+function impParse(t){const R=csvRows(t);if(R.length<2)return [];const H=R[0].map(h=>h.trim().toLowerCase());const col=(...ks)=>H.findIndex(h=>ks.some(k=>k instanceof RegExp?k.test(h):h===k));
+ const iN=col(/^(full )?name$/,/client name/),iF=col(/^first/,/given/),iL=col(/^last/,/surname|family/),iE=col(/e-?mail/),iP=col(/phone|mobile/),iT=col(/type|package|plan|program|service/),iS=col(/start|joined|created|since/),iG=col(/goal/),iX=col(/status/);
+ return R.slice(1).map(r=>{const g=i=>i>=0?(r[i]||'').trim():'';const name=(g(iN)||[g(iF),g(iL)].filter(Boolean).join(' ')).replace(/\s+/g,' ');const tp=g(iT).toLowerCase();
+  let st=g(iS);const m=st.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/),m2=st.match(/(\d{4})-(\d{2})-(\d{2})/);st=m2?m2[0]:m?`${m[3].length===2?'20'+m[3]:m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`:'';
+  return {name,email:g(iE).toLowerCase(),phone:g(iP),type:/hybrid/.test(tp)?'Hybrid':/online/.test(tp)?'Online':/face|f2f|pt|personal/.test(tp)?'Face to Face':'',start:st,goal:/muscle|gain/i.test(g(iG))?'Muscle gain':/strength/i.test(g(iG))?'Strength':/loss|fat|cut/i.test(g(iG))?'Fat loss':'',off:/inactive|archiv|ended|cancel/i.test(g(iX)),dup:false,on:true}}).filter(x=>x.name).map(x=>{x.dup=C.some(c=>(x.email&&c.email===x.email)||c.name.toLowerCase()===x.name.toLowerCase());x.on=!x.dup&&!x.off;return x})}
+function newClientObj(o){let cid=o.name.trim().toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'')||'client';while(byId(cid))cid+='2';
+ return {...base,isNew:true,plan:[['Breakfast',[]],['Lunch',[]],['Snack',[]],['Dinner',[]]],meas:[],id:cid,name:o.name.trim(),goal:o.goal||'Fat loss',type:o.type||'Hybrid',kcal:0,w:[],sex:'Female',cyc:null,cyl:{periods:[],contra:'',nt:{due:true,phase:true,tips:true},days:{}},steps:[],water:0,nut:0,missed:null,rpe:null,pb:null,due:false,
+  days:3,cal:{},email:o.email||'',phone:o.phone||'',start:o.start||iso(T0),height:'',habits:[],onb:{consult:true,screen:false,terms:false,pay:false,measure:false,program:false,habits:false,meal:false,app:false,first:false,checkin:false,welcome:true}}}
+function importView(){const I=S.cimp||{rows:[],type:'Hybrid'};const n=I.rows.filter(r=>r.on).length;
+ return `<div class="hello"><button class="btn sm ghost" data-back>‹ Back</button><h1 style="margin-top:10px">Import clients</h1><p>Bring your clients across from Trainerize in one go</p></div>
+ <div class="card"><h2>1. Export from Trainerize</h2><p class="small" style="margin:0">In Trainerize on a computer: <b>Clients</b> → tick all → <b>Export</b> (CSV). Any spreadsheet with a name column works too, e.g. Google Sheets → File → Download → CSV.</p>
+ <label class="btn full ghost" style="margin-top:10px;font-weight:700">Choose the CSV file<input type="file" accept=".csv,text/csv,.tsv,text/plain" data-cimpf hidden></label>
+ <details style="margin-top:8px"><summary class="small" style="cursor:pointer">Or paste the rows</summary><textarea id="cimp-t" rows="6" placeholder="Name,Email,Phone,Type&#10;Amy Smith,amy@email.com,0400 000 000,Hybrid"></textarea><button class="btn sm ghost" data-cimpread style="margin-top:6px">Read these rows</button></details></div>
+ ${I.rows.length?`<div class="card"><div class="row"><h2>2. Check the list</h2><span class="tag">${n} to import</span></div>
+ <p class="small" style="margin:0 0 6px">Service for anyone without one in the file:</p><div class="wrap" style="margin-bottom:8px">${SERV.map(v=>`<button class="chip" data-cimpty="${v}" aria-pressed="${I.type===v}">${v}</button>`).join('')}</div>
+ ${I.rows.map((r,i)=>`<label class="toggle" style="${r.dup?'opacity:.55':''}"><span><b>${esc(r.name)}</b><br><span class="small">${esc(r.email||'no email')}${r.phone?' · '+esc(r.phone):''} · ${esc(r.type||I.type)}${r.dup?' · already in the app':''}${r.off?' · inactive in Trainerize':''}</span></span><input type="checkbox" data-cimpon="${i}" ${r.on?'checked':''}></label>`).join('')}
+ <label class="toggle" style="margin-top:8px"><span><b>Create app logins for Online and Hybrid clients with an email</b><br><span class="small">You\u2019ll get a list of invites to send. Face to Face clients don\u2019t get the app.</span></span><input type="checkbox" data-cimplog ${I.logins!==false?'checked':''}></label>
+ <button class="btn full" data-cimpgo ${n?'':'disabled'} style="margin-top:10px">Import ${n} client${n===1?'':'s'}</button></div>`:''}
+ ${I.done?`<div class="card" style="border:2px solid var(--brand)"><h2>Invites to send</h2><p class="small" style="margin:0 0 8px">Each client\u2019s login is ready. Copy all and send each person their part by text or email.</p><textarea rows="10" readonly onclick="this.select()">${esc(I.done)}</textarea><button class="btn sm" data-cimpcopy style="margin-top:6px">Copy all</button></div>`:''}`}
+
+/* ---------- backups ---------- */
+function backupCard(){return `<div class="card"><h2>Backups</h2><p class="small" style="margin:0 0 8px">Your app saves a full copy of every client\u2019s data each night and keeps the last 14 nights. You can also download a copy to keep on your computer or Google Drive, which we recommend doing once a month.</p><button class="btn full ghost" data-backup>Download a backup now</button>${S.bkLast?`<p class="small" style="margin:6px 0 0">Last download: ${esc(S.bkLast)}</p>`:''}</div>`}
+async function doBackup(){if(!window.REAL)return toast('Backups work in the live app');toast('Preparing your backup…');try{const out={app:'FlexWithLex',made:new Date().toISOString(),clients:[]};
+ for(const t of ['coach_state','shared','clients','client_logs','messages','steps_log']){const r=await REAL.sb.from(t).select('*');out[t]=r.data||[]}
+ const b=new Blob([JSON.stringify(out,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`FlexWithLex backup ${iso(T0)}.json`;document.body.appendChild(a);a.click();a.remove();S.bkLast=dshort(T0);render()}catch(e){toast('Couldn\u2019t make the backup. Try again')}}
+
+/* ---------- delete client ---------- */
+function delClientCard(c){const f=first(c.name);return `<div class="card" style="border-color:var(--alert)"><h2>Delete client</h2><p class="small" style="margin:0 0 8px">Permanently deletes ${esc(f)}\u2019s profile, login, messages, logs, photos and form answers. This can\u2019t be undone. To keep their history instead, end their coaching in Status above.</p>
+ ${S.delc===c.id?`<label for="dc-n">Type <b>${esc(c.name)}</b> to confirm</label><input id="dc-n" autocomplete="off"><div class="grid2" style="margin-top:8px"><button class="btn full" data-delgo="${c.id}" style="background:var(--alert);color:#fff">Delete forever</button><button class="btn full ghost" data-delx>Cancel</button></div>`:`<button class="btn full ghost" data-delc="${c.id}" style="color:var(--alert);border-color:var(--alert)">Delete ${esc(f)}</button>`}</div>`}
+
 /* ---------- render ---------- */
 const view=$('#view');
 function navItems(){return S.mode==='coach'?[['today','Today','home',alerts().length],['clients','Clients','users'],['programs','Programs','list'],['chat','Messages','chat',Object.values(S.unread||{}).reduce((a,b)=>a+b,0)],['chal','Challenge','trophy']]
@@ -1315,7 +1377,8 @@ function render(){for(const k in charts)delete charts[k];C.forEach(c=>{if(c.pfoo
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));
  let h;
  if(S.mode!=='coach'&&S.tab==='chal'&&!S.chals.some(x=>x.members.includes(ME)))S.tab='today';
- if(S.mode==='coach')h=S.thread?thread(S.thread,false):S.build?builderView():S.onb?onbView():S.edit?editView():S.book?bookForm():S.sub?profile():S.lead?leadView():{today:cToday,clients:cClients,programs:cPrograms,chat:cChat,chal:cChal}[S.tab]();
+ if(S.mode==='coach')h=S.thread?thread(S.thread,false):S.cimpView?importView():S.build?builderView():S.onb?onbView():S.edit?editView():S.book?bookForm():S.sub?profile():S.lead?leadView():{today:cToday,clients:cClients,programs:cPrograms,chat:cChat,chal:cChal}[S.tab]();
+ else if(privNeeded(byId(ME)))h=privPage();
  else if(S.agrView&&agrNeeded(byId(ME)))h=agrPage();
  else if(S.ciView)h=ciPage();
  else if(S.fView)h=fPage();
@@ -1324,7 +1387,7 @@ function render(){for(const k in charts)delete charts[k];C.forEach(c=>{if(c.pfoo
  view.innerHTML=h;setTimeout(sigInit,0);setTimeout(fitWidth,60);
  $('#nav').innerHTML=navItems().map(([k,l,ic,b])=>`<button data-tab="${k}" aria-current="${S.tab===k&&!(S.mode==='coach'&&sub())?'page':'false'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[ic]}</svg>${l}${b?`<span class="badge">${b}</span>`:''}</button>`).join('');
  drawCharts();const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight;if(typeof scheduleSave==='function')scheduleSave()}
-const CLR={sub:null,thread:null,lead:null,onb:null,edit:null,book:false,build:null};
+const CLR={sub:null,thread:null,lead:null,onb:null,edit:null,book:false,build:null,cimpView:false};
 const go=o=>{Object.assign(S,o);render();scrollTo(0,0)};
 function send(id,text,fromCoach){(S.msgs[id]=S.msgs[id]||[]).push([fromCoach?'me':'them',text,tnow()]);if(window.REAL)REAL.msg(id,fromCoach?'coach':'client',text)}
 function back(){S.fdDate=null;if(S.build)return go({build:null});if(S.thread&&S.sub)return go({thread:null});if(S.edit&&S.sub)return go({edit:null});if(S.onb&&S.lead)return go({onb:null});if(S.book)return go({book:false});go({...CLR})}
@@ -1434,6 +1497,21 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if('stfin' in d){lsSet('fwl_st_on','1');return}
  if('stredo' in d){lsSet('fwl_st_on','');S.stadded=0;return render()}
  if('scsave' in d){const u=$('#sc-url').value.trim();if(u&&!/^https:\/\/(www\.)?icloud\.com\/shortcuts\//.test(u))return toast('Paste the iCloud link from Share → Copy iCloud Link');STSC.url=u;STSC.name=$('#sc-name').value.trim()||'FlexWithLex Steps';toast(u?'Saved. Clients can now turn on automatic steps':'Saved');return render()}
+ if('pvsave' in d){const t=$('#pv-t').value.trim();if(t.length<200)return toast('That looks too short for a privacy notice');if(t!==PRIV.text){PRIV.text=t;PRIV.ver=(PRIV.ver||1)+1}S.privDraft=null;toast('Saved. Clients will be asked to agree to the new version');return render()}
+ if('backup' in d){doBackup();return}
+ if('cimpopen' in d){S.cimp={rows:[],type:'Hybrid'};return go({cimpView:true})}
+ if('cimpread' in d){const rows=impParse($('#cimp-t').value);S.cimp={...S.cimp,rows,done:null};if(!rows.length)toast('Add a header row first, e.g. Name,Email,Phone');return render()}
+ if(d.cimpty){S.cimp.type=d.cimpty;return render()}
+ if('cimpcopy' in d){navigator.clipboard.writeText(S.cimp.done).then(()=>toast('Copied')).catch(()=>toast('Select the text and copy it'));return}
+ if('cimpgo' in d){const I=S.cimp,rows=I.rows.filter(r=>r.on);const made=rows.map(r=>{const o=newClientObj({...r,type:r.type||I.type});C.push(o);S.msgs[o.id]=[];S.pts[o.id]=0;return o});
+  rows.forEach(r=>r.on=false);toast(`${made.length} client${made.length===1?'':'s'} imported`);render();
+  if(I.logins!==false&&window.REAL){(async()=>{await saveNow();const inv=[];for(const c of made){if(!appClient(c)||!c.email)continue;const pw=tempPw(),r=await REAL.admin('createClientLogin',{clientId:c.id,email:c.email,password:pw});if(!r.error){c._userId='yes';c.onb.app=true;inv.push(`— ${c.name} (${c.email}) —\n`+inviteText(c,pw))}}
+   S.cimp.done=inv.length?inv.join('\n\n'):null;if(!inv.length)toast('Imported. No Online or Hybrid clients with an email needed logins');render()})()}return}
+ if(d.delc){S.delc=d.delc;return render()}
+ if('delx' in d){S.delc=null;return render()}
+ if(d.delgo){const c=byId(d.delgo);if(($('#dc-n').value||'').trim().toLowerCase()!==c.name.trim().toLowerCase())return toast('Type their full name exactly to confirm');
+  const go2=()=>{const i=C.indexOf(c);if(i>=0)C.splice(i,1);delete S.msgs[c.id];S.delc=null;toast(`${c.name} deleted`);go({...CLR,tab:'clients'})};
+  if(window.REAL){REAL.admin('deleteClient',{clientId:c.id}).then(r=>{if(r.error&&!/not found/i.test(r.error))return toast(r.error);go2()})}else go2();return}
  if('lmiss' in d){S.lmiss=!S.lmiss;return render()}
  if('bodyopen' in d){S.bodyOpen=1;return render()}
  if('dexaopen' in d){S.dexaOpen=1;return render()}
@@ -1584,7 +1662,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else b.setAttribute('aria-pressed',S.cis[k].includes(v));return}
  if(d.cie){S.cie=+d.cie;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
 });
-document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.id==='agr-t'){S.agrDraft=t.value;return}
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.id==='agr-t'){S.agrDraft=t.value;return}if(t.id==='pv-t'){S.privDraft=t.value;return}
  if(d.imq!=null){S.imQ=t.value;const el=$('#imres');if(el)el.innerHTML=foodRes(t.value,'impick');return}
  if(d.img!=null){const [i,j]=d.img.split('|').map(Number);S.imp.meals[i][1][j].g=parseFloat(t.value)||0;return}
  if(d.imname!=null){S.imp.meals[+d.imname][0]=t.value;return}
@@ -1609,6 +1687,9 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.id==='ag
  if('lq' in d){S.lq=t.value;const q=t.value.toLowerCase();$('#libfull').innerHTML=libRows(LIB.filter(([n,g,eq])=>(!S.lg||g===S.lg)&&(!q||n.toLowerCase().includes(q)||eq.toLowerCase().includes(q))))}
 });
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(d.img!=null)return render();
+ if('cimpf' in d&&t.files[0]){t.files[0].text().then(tx=>{const rows=impParse(tx);S.cimp={...(S.cimp||{type:'Hybrid'}),rows,done:null};if(!rows.length)toast('Couldn\u2019t find any names in that file');render()});t.value='';return}
+ if(d.cimpon!=null){S.cimp.rows[+d.cimpon].on=t.checked;return render()}
+ if('cimplog' in d){S.cimp.logins=t.checked;return}
  if(d.picup&&t.files.length){const [cid,co]=d.picup.split('|'),c=byId(cid),k=co==='1'?'cpics':'pics';c[k]=c[k]||[];[...t.files].forEach(f=>{const p={d:iso(T0),pose:S.ppose||'Front',url:null};p.url=keepFile(f,u=>{p.url=u},c.id);c[k].push(p)});toast('Photo added');t.value='';return render()}
  if(d.sp){S.sch.pat[+d.sp]=t.value;render()}
  if(d.cal){const c=byId(S.sub);c.cal[d.cal]=t.value;toast(`${dshort(parse(d.cal))}: ${t.value==='rest'?'rest day':WO[t.value].name}`);if(c.id===ME&&d.cal===iso(T0))S.log=null}
@@ -1674,6 +1755,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
   if(iso(dt)===iso(T0))S.sched.push([m,'l:'+lid,'Free consult',$('#bw').value||'Phone call',true]);
   S.leads[0].mine=true;
   toast(`Consult booked: ${when}`);return go({...CLR,tab:'clients',cseg:'leads'})}
+ if(id==='privf'){if(!$('#pv-ok').checked)return toast('Tick the box to agree');const c=byId(ME);c.priv={d:iso(T0),ver:PRIV.ver,t:new Date().toISOString()};try{saveNow()}catch(_){}scrollTo(0,0);return render()}
  if(id==='bodyf'){const c=S.mode==='coach'?byId(S.sub):byId(ME),dt=$('#bm-date').value||iso(T0),e={date:dt};let n=0;
   [...SITES,['weight']].forEach(([k])=>{const v=parseFloat(($('#bm-'+k)||{}).value);if(!isNaN(v)){e[k]=v;n++}});if(!n)return toast('Add at least one measurement');
   if(S.mode!=='coach')e.src='client';const ex=c.meas.find(m=>m.date===dt&&(S.mode==='coach'?m.src!=='client':m.src==='client'));if(ex)Object.assign(ex,e);else c.meas.push(e);
@@ -2051,7 +2133,7 @@ function keepFile(file,onUrl,scope){const tmp=URL.createObjectURL(file);if(!wind
  setSave('Uploading…');REAL.upload(path,file).then(u=>{URLMAP[u]='sb://'+path;onUrl(u);setSave('Uploaded ✓');scheduleSave();render()}).catch(e=>{setSave('Upload failed');toast('Couldn\u2019t upload that file. Try again')});return tmp}
 const clean=o=>JSON.parse(JSON.stringify(o,(k,v)=>typeof v==='string'?(URLMAP[v]||(v.startsWith('blob:')?null:v)):v));
 const isThisWeek=d=>{const mon=addD(T0,-((T0.getDay()+6)%7));return !!d&&parse(d)>=mon};
-const LOGK=['ci','cih','sig','lh','pics','udexa','ciDone','_logs','lifts','lastWorkout','cyl','fa'];
+const LOGK=['priv','ci','cih','sig','lh','pics','udexa','ciDone','_logs','lifts','lastWorkout','cyl','fa'];
 function normC(c){if(c.sex==null)c.sex=c.cyc||c.cyl?'Female':'';const d={w:[],meas:[],steps:[],habits:[],cal:{},onb:{},cyc:null,days:3,type:'Online',goal:'General fitness',kcal:0,water:0,nut:0,missed:null,rpe:null,pb:null,due:false,email:'',phone:'',start:'',height:''};
  for(const k in d)if(c[k]==null)c[k]=JSON.parse(JSON.stringify(d[k]));if(!c.plan)c.plan=[['Breakfast',[]],['Lunch',[]],['Snack',[]],['Dinner',[]]];return c}
 function mergeLogs(c,L){c._logs=L||{};if(!L)return c;addFoodsG(L.foods);
@@ -2063,7 +2145,7 @@ function mergeLogs(c,L){c._logs=L||{};if(!L)return c;addFoodsG(L.foods);
  if(L.lastWorkout){c.lastWorkout=L.lastWorkout;c.last=Math.round((T0-parse(L.lastWorkout))/864e5)}
  if(L.cyl)c.cyl=L.cyl;if(L.fa)c.fa=L.fa;
  {const ob=faA(c,'welcome'),mp=faA(c,'mealplan');if(mp.mp_sex)c.sex=mp.mp_sex;if(mp.mp_ht&&!c.height)c.height=mp.mp_ht;if(ob.ob_days)c.days=+ob.ob_days}
- if(L.rpe!=null)c.rpe=L.rpe;if(L.pb)c.pb=L.pb;if(L.lifts)c.lifts=L.lifts;if(L.sig)c.sig=L.sig;if(L.lh)c.lh=L.lh;if(L.pics)c.pics=L.pics;if(L.udexa)c.udexa=L.udexa;return c}
+ if(L.rpe!=null)c.rpe=L.rpe;if(L.pb)c.pb=L.pb;if(L.lifts)c.lifts=L.lifts;if(L.sig)c.sig=L.sig;if(L.lh)c.lh=L.lh;if(L.pics)c.pics=L.pics;if(L.priv)c.priv=L.priv;if(L.udexa)c.udexa=L.udexa;return c}
 async function resolveFiles(obj){const paths=new Set();JSON.stringify(obj,(k,v)=>{if(typeof v==='string'&&v.startsWith('sb://'))paths.add(v.slice(5));return v});
  if(!paths.size)return obj;let map={};try{map=await REAL.sign([...paths])}catch(e){}
  const swap=x=>{if(Array.isArray(x))return x.map(swap);if(x&&typeof x==='object'){for(const k in x)x[k]=swap(x[k]);return x}if(typeof x==='string'&&x.startsWith('sb://')){const u=map[x.slice(5)];if(u){URLMAP[u]=x;return u}return null}return x};return swap(obj)}
@@ -2072,10 +2154,10 @@ function buildDocs(){const d={};
   d.state=clean({leads:S.leads,sched:S.sched,tpl:S.tpl,auto:S.auto,autolog:S.autolog,done:S.done,ah:S.ah});
   const lb={};S.chals.forEach(ch=>{lb[ch.id]=ch.members.map(id=>byId(id)).filter(Boolean).map(c=>({id:c.id,n:first(c.name)+' '+((c.name.split(' ')[1]||'')[0]||'')+'.',p:(S.pts[c.id]||0)-(ch.base[c.id]||0),ava:c.ava||null,avc:c.avc||null}))});
   const cf={};Object.keys(FOODS).filter(k=>/^c\d/.test(k)).forEach(k=>cf[k]={f:FOODS[k],br:BR[k]||null,sv:SV[k]||null});
-  d.shared=clean({stsc:STSC,agr:AGR,fimg:FIMG,forms:S.forms,wo:WO,chals:S.chals,onb:ONB,libv:LIBV,foods:cf,lb});
+  d.shared=clean({priv:PRIV,stsc:STSC,agr:AGR,fimg:FIMG,forms:S.forms,wo:WO,chals:S.chals,onb:ONB,libv:LIBV,foods:cf,lb});
   C.forEach(c=>{const o={};for(const k in c)if(!LOGK.includes(k))o[k]=c[k];d['c:'+c.id]={email:c.email||null,data:clean(o)}});
  }else{const c=byId(ME);const cf={};Object.keys(FOODS).filter(k=>/^c\d/.test(k)).forEach(k=>cf[k]={f:FOODS[k],br:BR[k]||null,sv:SV[k]||null});
-  d.logs=clean({fa:c.fa||null,hh:S.hh||{},cyl:c.cyl||null,sex:c.sex||null,ci:c.ci||null,cih:c.cih||[],sig:c.sig||null,lh:c.lh||{},pics:c.pics||[],udexa:c.udexa||[],photo:c.photo||null,ava:c.ava||null,avc:c.avc||null,avSet:true,meas:c.meas.filter(m=>m.src==='client'),lastWorkout:c.lastWorkout||null,rpe:c.rpe,pb:c.pb||null,lifts:c.lifts||{},pts:S.pts[ME]||0,
+  d.logs=clean({fa:c.fa||null,hh:S.hh||{},cyl:c.cyl||null,sex:c.sex||null,ci:c.ci||null,cih:c.cih||[],priv:c.priv||null,sig:c.sig||null,lh:c.lh||{},pics:c.pics||[],udexa:c.udexa||[],photo:c.photo||null,ava:c.ava||null,avc:c.avc||null,avSet:true,meas:c.meas.filter(m=>m.src==='client'),lastWorkout:c.lastWorkout||null,rpe:c.rpe,pb:c.pb||null,lifts:c.lifts||{},pts:S.pts[ME]||0,
    flog:{date:iso(T0),items:S.flog},fhist:fhSave(c),water:{date:iso(T0),v:S.water},hdone:{date:iso(T0),map:S.hdone},recent:S.recent,foods:cf,sum:S.sum?{...S.sum,date:iso(T0)}:null});}
  return d}
 function scheduleSave(){if(!LOADED||!window.REAL)return;clearTimeout(saveT);saveT=setTimeout(saveNow,1200)}
@@ -2116,7 +2198,7 @@ function confirmBox(c){if(S._rmok===c.id){S._rmok=null;return true}S._rmok=c.id;
 function applyBoot(B){
  if(window.__URLS)for(const p in window.__URLS)URLMAP[window.__URLS[p]]='sb://'+p;
  SESS.length=0;S.sched=[];S.leads=[];S.feed=[];S.autolog=[];S.done={};S.chals=[];S.msgs={};S.pts={};S.checkins=[];S.sum=null;S.steps=0;S.water=0;S.hdone={};S.recent=[];S.fbonus=false;S.ah=false;
- const sh=B.shared||{};if(sh.agr)AGR=Object.assign(AGR,sh.agr);if(sh.stsc)STSC=Object.assign(STSC,sh.stsc);if(sh.forms)S.forms=sh.forms;for(const k in FORMS)if(!S.forms[k])S.forms[k]=JSON.parse(JSON.stringify(FORMS[k]));if(!S.forms.welcome.q.some(q=>q.id==='ob_why'))S.forms.welcome=JSON.parse(JSON.stringify(FORMS.welcome));['mealplan','phase','feedback'].forEach(k=>{if(!S.forms[k]||S.forms[k].v!==FORMS[k].v)S.forms[k]=JSON.parse(JSON.stringify(FORMS[k]))});if(sh.fimg)Object.assign(FIMG,sh.fimg);if(sh.wo){for(const k in WO)delete WO[k];Object.assign(WO,sh.wo)}addExtras();if(Array.isArray(sh.onb)&&sh.onb.length){ONB.length=0;sh.onb.forEach(x=>ONB.push(x))}
+ const sh=B.shared||{};if(sh.agr)AGR=Object.assign(AGR,sh.agr);if(sh.stsc)STSC=Object.assign(STSC,sh.stsc);if(sh.priv)PRIV=Object.assign(PRIV,sh.priv);if(sh.forms)S.forms=sh.forms;for(const k in FORMS)if(!S.forms[k])S.forms[k]=JSON.parse(JSON.stringify(FORMS[k]));if(!S.forms.welcome.q.some(q=>q.id==='ob_why'))S.forms.welcome=JSON.parse(JSON.stringify(FORMS.welcome));['mealplan','phase','feedback'].forEach(k=>{if(!S.forms[k]||S.forms[k].v!==FORMS[k].v)S.forms[k]=JSON.parse(JSON.stringify(FORMS[k]))});if(sh.fimg)Object.assign(FIMG,sh.fimg);if(sh.wo){for(const k in WO)delete WO[k];Object.assign(WO,sh.wo)}addExtras();if(Array.isArray(sh.onb)&&sh.onb.length){ONB.length=0;sh.onb.forEach(x=>ONB.push(x))}
  if(sh.libv)Object.assign(LIBV,sh.libv);if(sh.chals)S.chals=sh.chals;
  const addFoods=cf=>{for(const k in (cf||{})){const x=cf[k];FOODS[k]=x.f;if(x.br)BR[k]=x.br;if(x.sv)SV[k]=x.sv}};addFoods(sh.foods);
  C.length=0;const logsBy={};(B.logs||[]).forEach(l=>logsBy[l.client_id]=l.data||{});

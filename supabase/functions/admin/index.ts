@@ -228,6 +228,18 @@ Deno.serve(async (req) => {
     const { data: c } = await admin.from('clients').select('id, coach_id, user_id').eq('id', clientId).maybeSingle();
     if (!c || c.coach_id !== coach.id) return json({ error: 'Client not found. Save the client first, then try again.' }, 404);
 
+    if (action === 'deleteClient') {
+      if (c.user_id) await admin.auth.admin.deleteUser(c.user_id);
+      await admin.from('profiles').delete().eq('client_id', clientId);
+      for (const t of ['messages', 'client_logs', 'steps_log', 'step_tokens', 'ci_auto_log']) await admin.from(t).delete().eq('client_id', clientId);
+      try {
+        const dir = 'clients/' + clientId;
+        const { data: files } = await admin.storage.from('uploads').list(dir, { limit: 1000 });
+        if (files && files.length) await admin.storage.from('uploads').remove(files.map((f: any) => dir + '/' + f.name));
+      } catch (_e) { /* no files */ }
+      await admin.from('clients').delete().eq('id', clientId);
+      return json({ ok: true });
+    }
     if (action === 'createClientLogin') {
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: 'Enter a valid email.' }, 400);
       if (password.length < 8) return json({ error: 'Use a temporary password with at least 8 characters.' }, 400);
