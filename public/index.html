@@ -270,8 +270,17 @@ oil:['Olive oil (1 tsp ≈ 5 g)','Fat',884,0,0,100],avo:['Avocado','Fat',160,2,9
 const MAIN={Protein:3,Carbs:4,Fat:5};
 const SV={egg:[['egg',50]],eggw:[['egg white',33]],whey:[['scoop',30]],bread:[['slice',40]],wrap:[['wrap',60]],ban:[['medium banana',120]],app:[['medium apple',150]],ber:[['cup',150]],oil:[['tsp',5],['tbsp',20]],oat:[['½ cup',45],['cup',90]],rice:[['cup',185]],brice:[['cup',195]],pasta:[['cup',140]],pb:[['tbsp',20]],alm:[['handful',30]],avo:[['½ avocado',75]],milk:[['cup',250]],yog:[['small tub',170]],cott:[['½ cup',115]],tuna:[['small can',95]]};
 const BR={};
-const fname=id=>FOODS[id][0].replace(/ \([^)]*≈[^)]*\)/,'');
-const fm=(id,g)=>{const x=FOODS[id],k=g/100;return {kcal:x[2]*k,p:x[3]*k,c:x[4]*k,f:x[5]*k}};
+Object.assign(FOODS,{chkt:['Chicken thigh, skinless (cooked)','Protein',180,25,0,8.5],steak:['Lean beef steak (cooked)','Protein',190,30,0,7.5],pork:['Pork loin, lean (cooked)','Protein',170,29,0,5.5],prawn:['Prawns (cooked)','Protein',99,24,0,0.3],fish:['White fish, e.g. basa or barramundi (cooked)','Protein',110,23,0,2],ham:['Lean shaved ham','Protein',110,18,1.5,3.5],bacon:['Short cut bacon (cooked)','Protein',230,26,1,14],roo:['Kangaroo (cooked)','Protein',140,30,0,2],smsal:['Smoked salmon','Protein',120,22,0,3.5],deli:['Chicken or turkey breast, deli sliced','Protein',100,19,2,2],tempeh:['Tempeh','Protein',192,19,9,11],edam:['Edamame','Protein',121,12,9,5],vwhey:['Plant protein powder','Protein',380,70,10,6],
+chick:['Chickpeas, canned (drained)','Carbs',120,7,16,2.5],lent:['Lentils (cooked)','Carbs',116,9,20,0.4],bean:['Black or kidney beans (drained)','Carbs',125,8,22,0.5],quin:['Quinoa (cooked)','Carbs',120,4.4,21,1.9],cous:['Couscous (cooked)','Carbs',112,3.8,23,0.2],rnood:['Rice noodles (cooked)','Carbs',108,1.8,24,0.2],enood:['Egg noodles (cooked)','Carbs',138,4.5,25,2],sour:['Sourdough bread','Carbs',260,9,50,1.5],wbread:['White bread','Carbs',250,9,47,3],muff:['English muffin','Carbs',235,9,46,2],bagel:['Bagel','Carbs',260,10,50,1.5],rcake:['Rice cakes','Carbs',390,8,82,3],cthin:['Corn thins','Carbs',380,10,76,3],gran:['Granola','Carbs',450,10,64,16],weet:['Weet-Bix','Carbs',360,12,67,1.4],musl:['Muesli','Carbs',380,9,62,9],tort:['Tortilla, white','Carbs',300,8,50,7],rcrk:['Rice crackers','Carbs',400,7,83,4],
+pump:['Pumpkin (cooked)','Veg',40,1.5,8,0.5],carr:['Carrot','Veg',35,0.8,7,0.2],zuc:['Zucchini','Veg',17,1.2,2,0.3],caps:['Capsicum','Veg',26,1,5,0.3],spin:['Spinach','Veg',23,2.9,1.4,0.4],tom:['Tomato','Veg',18,0.9,3,0.2],cuc:['Cucumber','Veg',12,0.6,2,0.1],mush:['Mushrooms','Veg',22,3,0.5,0.3],onion:['Onion','Veg',40,1.1,8,0.1],gbean:['Green beans','Veg',31,1.8,5,0.2],corn:['Corn kernels','Veg',86,3.3,16,1.4],peas:['Peas','Veg',81,5,12,0.4],caul:['Cauliflower','Veg',25,1.9,3,0.3],asp:['Asparagus','Veg',20,2.2,2,0.1],lett:['Lettuce','Veg',15,1.4,2,0.2],ttom:['Diced tomatoes, canned','Veg',22,1,3.5,0.2],pass:['Passata','Veg',30,1.4,5,0.2],
+straw:['Strawberries','Fruit',32,0.7,6,0.3],blue:['Blueberries','Fruit',57,0.7,13,0.3],oran:['Orange','Fruit',47,0.9,10,0.1],mango:['Mango','Fruit',60,0.8,14,0.4],kiwi:['Kiwi fruit','Fruit',61,1.1,12,0.5],grape:['Grapes','Fruit',69,0.6,17,0.2],pine:['Pineapple','Fruit',50,0.5,12,0.1],wmel:['Watermelon','Fruit',30,0.6,7,0.2],pear:['Pear','Fruit',57,0.4,15,0.1],date:['Dates','Fruit',280,2.5,66,0.4],
+fmilk:['Full cream milk','Dairy',64,3.3,4.8,3.4],lmilk:['Lite milk','Dairy',47,3.6,5,1.3],amilk:['Almond milk, unsweetened','Dairy',15,0.5,0.3,1.2],omilk:['Oat milk','Dairy',45,0.5,7,1.5],pyog:['High protein yoghurt (e.g. YoPro)','Dairy',60,9.7,4.5,0.2],ched:['Cheddar cheese','Dairy',400,25,0.1,33],lched:['Light cheese (50% less fat)','Dairy',300,30,0.5,18],mozz:['Mozzarella','Dairy',300,22,2,22],parm:['Parmesan','Dairy',400,35,0,28],feta:['Feta','Dairy',260,17,1,21],ric:['Ricotta','Dairy',140,9,3,10],ccheese:['Light cream cheese','Dairy',200,7,6,16],butter:['Butter','Fat',720,0.8,0.6,80],
+mayo:['Mayonnaise, light','Extras',280,1,9,26],tsauce:['Tomato sauce','Extras',100,1.4,22,0.2],sweetc:['Sweet chilli sauce','Extras',220,0.5,53,0.5],soy:['Soy sauce','Extras',60,8,6,0],srir:['Sriracha','Extras',110,2,22,1],bbq:['BBQ sauce','Extras',170,1,40,0.5],humm:['Hummus','Extras',280,7,12,22],guac:['Guacamole','Extras',160,2,8,14],salsa:['Salsa','Extras',30,1,6,0.2],pesto:['Pesto','Extras',450,5,5,45],honey:['Honey','Extras',300,0.3,82,0],maple:['Maple syrup','Extras',260,0,67,0],jam:['Jam','Extras',250,0.4,62,0],dchoc:['Dark chocolate','Extras',550,7,45,38],pbar:['Protein bar','Extras',360,33,33,12],ccmilk:['Light coconut milk','Extras',120,1,3,11],
+abut:['Almond butter','Fat',610,21,9,53],nuts:['Mixed nuts','Fat',620,18,14,54],waln:['Walnuts','Fat',690,15,4,68],cash:['Cashews','Fat',580,17,27,46],chia:['Chia seeds','Fat',490,17,42,31],coil:['Coconut oil','Fat',890,0,0,99]});
+Object.assign(SV,{rcake:[['rice cake',9]],cthin:[['corn thin',6]],weet:[['biscuit',16]],muff:[['muffin',65]],bagel:[['bagel',85]],tort:[['tortilla',40]],oran:[['orange',130]],kiwi:[['kiwi fruit',75]],pear:[['pear',170]],date:[['date',8]],pbar:[['bar',60]],sour:[['slice',50]],wbread:[['slice',35]],vwhey:[['scoop',30]],ched:[['slice',20]],lched:[['slice',20]]});
+
+const fname=id=>(FOODS[id]||['Food'])[0].replace(/ \([^)]*≈[^)]*\)/,'');
+const fm=(id,g)=>{const x=FOODS[id]||['Food','',0,0,0,0],k=(+g||0)/100;return {kcal:x[2]*k,p:x[3]*k,c:x[4]*k,f:x[5]*k}};
 const sumM=items=>items.reduce((a,[id,g])=>{const m=fm(id,g);a.kcal+=m.kcal;a.p+=m.p;a.c+=m.c;a.f+=m.f;return a},{kcal:0,p:0,c:0,f:0});
 const swapG=(from,g,to)=>{const k=MAIN[FOODS[from][1]]||2,a=FOODS[from][k],b=FOODS[to][k];return b?Math.max(5,Math.round(g*a/b/5)*5):g};
 const PLAN0=[['Breakfast',[['yog',200],['ber',100],['oat',40]]],['Lunch',[['chk',130],['rice',150],['veg',150]]],['Snack',[['whey',30],['ban',120]]],['Dinner',[['beef',120],['pot',200],['sal',80],['oil',5]]]];
@@ -510,7 +519,7 @@ function alerts(){ciRefresh();autoSetup();const a=[];
   else if(c.missed)a.push({id:c.id+'-miss',c,col:'var(--alert)',t:`Missed workout: ${f}`,d:`${c.missed} was scheduled yesterday and not logged.`,acts:[['Send nudge','msg',c.id,`Hey ${f}! Missed you yesterday. ${c.missed} is still waiting for you, even a shorter version counts. You've got this 💪`]]});
   {const wd=wDays(c),lw=lastW(c);if(S.auto.wtA!==false&&wd>=WTD&&c.type!=='One-off program'&&c.type!=='One-off meal plan')a.push({id:c.id+'-wt'+Math.floor(wd/WTD),c,col:'var(--warn)',t:`No weight logged: ${f}`,d:lw?`Last weigh-in ${wd} days ago (${lw.weight} kg).`:'No weigh-ins logged yet.',acts:[['Send reminder','msg',c.id,fillT('wt',c)]]})}
   if(S.auto.mp!==false){const sg=mpSuggest(c);if(sg)a.push({id:c.id+'-mp-'+(sg.to||sg.kind)+'-'+(c.ci?c.ci.date:''),c,col:'var(--info)',t:sg.kind==='kcal'?`Meal plan update suggested: ${f}`:sg.kind==='adherence'?`Meal plan adherence low: ${f}`:`Meal plan review due: ${f}`,d:(sg.kind==='kcal'?`${sg.d>0?'Increase':'Decrease'} ${c.kcal} → ${sg.to} kcal (${sg.d>0?'+':''}${sg.d}). Waiting for your approval. `:'')+sg.why.join(' · ')+'.',acts:[['Review','open',c.id,'nutrition']]})}
-  FKEYS.forEach(([k,l])=>{const fx=(c.fa||{})[k];if(k==='welcome'&&appClient(c)&&(c.fa||{}).mealplan)return;if(fx&&(c.faSeen||{})[k]!==fx.date&&ddiff(fx.date,iso(T0))<=14)a.push({id:c.id+'-fa-'+k+'-'+fx.date,c,col:'var(--info)',t:`${l} in: ${f}`,d:k==='phase'?`Rated the phase ${fx.ans.ph_rate||'–'}/10. Next focus: ${fmtAns(fx.ans.ph_next)}.`:k==='mealplan'&&!appClient(c)?'Ready to build their meal plan from their answers.':(k==='welcome'||k==='mealplan')&&appClient(c)?(!(c.fa||{}).mealplan?'Waiting for their meal plan form, then the plan drafts itself.':!(c.fa||{}).welcome?'Waiting for their onboarding form, then the plan drafts itself.':obFlags(c.fa.mealplan.ans).length?'⚠ '+obFlags(c.fa.mealplan.ans).join(' '):c.planAt?'Their plan was set up automatically.':'Their program, macros, meal plan, calendar and habits are drafted. Tap to check and approve.'):'Their answers are on their profile.',acts:k==='welcome'||k==='mealplan'?[['Build plan','build',c.id],['Open answers','open',c.id,'forms']]:[['Open answers','open',c.id,'forms']]})});
+  FKEYS.forEach(([k,l])=>{const fx=(c.fa||{})[k];if(k==='welcome'&&appClient(c)&&(c.fa||{}).mealplan)return;if(fx&&(c.faSeen||{})[k]!==fx.date&&ddiff(fx.date,iso(T0))<=14)a.push({id:c.id+'-fa-'+k+'-'+fx.date,c,col:'var(--info)',t:`${l} in: ${f}`,d:k==='phase'?`Rated the phase ${fx.ans.ph_rate||'–'}/10. Next focus: ${fmtAns(fx.ans.ph_next)}.`:k==='mealplan'&&!appClient(c)?'Ready to build their meal plan from their answers.':(k==='welcome'||k==='mealplan')&&appClient(c)?(!(c.fa||{}).mealplan?'Their Personalised Meal Plan form was sent to them automatically. Their program drafts once it\u2019s in.':!(c.fa||{}).welcome?'Waiting for their onboarding form, then the plan drafts itself.':obFlags(c.fa.mealplan.ans).length?'⚠ '+obFlags(c.fa.mealplan.ans).join(' '):c.planAt?'Their plan was set up automatically.':'Their program, macros, meal plan, calendar and habits are drafted. Tap to check and approve.'):'Their answers are on their profile.',acts:k==='mealplan'?[['Build program','build',c.id],['Attach meal plan PDF','open',c.id,'nutrition'],['Copy answers','facopy',c.id]]:k==='welcome'?[['Open answers','open',c.id,'forms']]:[['Open answers','open',c.id,'forms']]})});
   if(isF(c)&&S.auto.cyF!==false){const cs=cycStats(c);if(cs&&cs.flags.length)a.push({id:c.id+'-cyf-'+cs.flags.length,c,col:'var(--warn)',t:`Cycle note: ${f}`,d:cs.flags[0]+'. Suggest she checks in with her GP if it continues.',acts:[['Open cycle','open',c.id,'cycle']]})}
   if(c.nut>=2)a.push({id:c.id+'-nut',c,col:'var(--warn)',t:`No food logged: ${f}`,d:`Nothing logged for ${c.nut} days.`,acts:[['Send reminder','msg',c.id,`Hi ${f}, quick reminder to log today's meals. Even a rough log helps us keep your plan on track 🍽️`]]});
   if(c.due){const ms=ciSt(c,ciMon(iso(T0)))==='miss';a.push({id:c.id+'-due',c,col:ms?'var(--alert)':'var(--warn)',t:ms?`Missed check-in: ${f}`:`Check-in due: ${f}`,d:ms?'No check-in this week, so no feedback to give yet.':'Weekly check-in form not submitted yet.',acts:[['Send reminder','msg',c.id,ms?fillT('cimiss',c):`Hey ${f}, your weekly check-in is due today. Pop in your weight, measurements and photos when you can 📸`]]})};
@@ -844,15 +853,17 @@ function profile(){const c=byId(S.sub),f=first(c.name);
   ${sg.kind==='kcal'?`<p style="margin:0"><b>${c.kcal} → ${sg.to} kcal per day</b> (${sg.d>0?'+':''}${sg.d})</p><p class="small" style="margin:4px 0 0">Approving changes the calorie target, adjusts the carb and fat foods in her plan (protein stays the same) and messages ${esc(f)} with the changes. Nothing changes until you approve.</p>`:''}
   <ul class="small" style="margin:8px 0 0;padding-left:18px">${sg.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>
   <div class="grid2" style="margin-top:10px">${sg.kind==='kcal'?`<button class="btn full" data-mpok="${c.id}|${sg.to}|${sid}">Approve</button><button class="btn full ghost" data-mpedit="${sg.to}">Edit first</button>`:`<button class="btn full" data-act2="thread|${c.id}">Message ${esc(f)}</button>`}<button class="btn full ghost" data-dismiss="${sid}">Dismiss</button></div></div>`:''}
-  <div class="card"><h2>Meal plan file</h2><p class="muted" style="margin:0">Upload the branded PDF you send now. ${esc(f)} can open it from the Food tab in the app.</p>
-  ${pd?`<div class="ex row"><div><b>${esc(pd.name)}</b><br><span class="small">Uploaded ${esc(pd.at)}</span></div>${pd.type.startsWith('image')?'':`<a class="btn sm ghost" href="${pd.url}" target="_blank" rel="noopener">Open</a>`}</div>${pd.type.startsWith('image')?`<img src="${pd.url}" alt="Meal plan" style="width:100%;border-radius:12px;margin-top:8px">`:''}`:''}
-  <label class="btn full ghost" style="font-weight:700">${pd?'Replace file':'Upload meal plan (PDF or image)'}<input type="file" accept="application/pdf,image/*" data-plandoc hidden></label></div>
+  ${impCard(c)}<div class="card"><div class="row"><h2>Meal plan PDF</h2>${pd?(pd.sent===false?'<span class="tag hot">Not sent yet</span>':'<span class="tag good">Sent</span>'):''}</div>
+  <p class="muted" style="margin:0">${(c.fa||{}).mealplan?`Make ${esc(f)}\u2019s meal plan PDF with Claude using their answers, then attach it here. The app reads the foods from it so ${esc(f)} can tick them off.`:appClient(c)?`${esc(f)} gets your Personalised Meal Plan form after their onboarding form. You\u2019ll get an alert when it\u2019s in.`:`Attach the meal plan PDF. The app reads the foods from it so ${esc(f)} can tick them off.`}</p>
+  ${(c.fa||{}).mealplan?`<button class="btn sm ghost" data-facopy="${c.id}|mealplan" style="margin-top:8px">Copy ${esc(f)}\u2019s meal plan answers for Claude</button>`:''}
+  ${pd?`<div class="ex row"><div><b>${esc(pd.name)}</b><br><span class="small">Attached ${esc(pd.at)}</span></div>${pd.type.startsWith('image')?'':`<a class="btn sm ghost" href="${pd.url}" target="_blank" rel="noopener">Open</a>`}</div>${pd.sent===false&&!S.imp?`<button class="btn full" data-imopen="${c.id}" style="margin-top:6px">Check foods and send</button>`:''}`:''}
+  <label class="btn full ghost" style="font-weight:700;margin-top:8px">${pd?'Attach a new PDF':'Attach meal plan PDF'}<input type="file" accept="application/pdf,image/*" data-plandoc hidden></label></div>
   <div class="card"><div class="row"><h2>Meal plan in the app</h2><span class="tag">${r0(t.kcal)} kcal</span></div>
   <p class="muted" style="margin:0">${esc(f)} logs food straight from this plan. All weights are cooked, except oats.</p>
   <div class="macros">${[['Protein',t.p],['Carbs',t.c],['Fat',t.f]].map(([l,v])=>`<div class="stat"><span>${l}</span><b>${r0(v)} g</b></div>`).join('')}</div>
   ${c.kcal?`<p class="small" style="margin:8px 0 0">${Math.abs(diff)<=50?'Matches':'Is '+Math.abs(diff)+' kcal '+(diff>0?'over':'under')} the ${c.kcal} kcal target.</p>`:''}
   ${c.plan.map(([mn,items],i)=>`<h3 class="sec">${esc(mn)} <span class="small" style="font-family:'DM Sans'">· ${r0(sumM(items).kcal)} kcal</span></h3>
-   ${items.map(([id,g],j)=>`<div class="fitem"><div><b>${fthumb(id,30)}${esc(FOODS[id][0])}</b><br><span class="small">${r0(fm(id,g).kcal)} kcal · ${r0(fm(id,g).p)} g protein</span></div><div class="gin"><input type="number" inputmode="numeric" min="0" step="5" value="${g}" data-pg="${i}|${j}" aria-label="${esc(FOODS[id][0])} grams"><span>g</span></div><button class="btn x" data-prm="${i}|${j}" aria-label="Remove">×</button></div>`).join('')}
+   ${items.map(([id,g],j)=>`<div class="fitem"><div><b>${fthumb(id,30)}${esc((FOODS[id]||['Food'])[0])}</b><br><span class="small">${r0(fm(id,g).kcal)} kcal · ${r0(fm(id,g).p)} g protein</span></div><div class="gin"><input type="number" inputmode="numeric" min="0" step="5" value="${g}" data-pg="${i}|${j}" aria-label="${esc((FOODS[id]||['Food'])[0])} grams"><span>g</span></div><button class="btn x" data-prm="${i}|${j}" aria-label="Remove">×</button></div>`).join('')}
    ${S.paddTo===i?`<div class="addbox"><input data-pq placeholder="Search foods" aria-label="Search foods" autocomplete="off"><div class="lib" id="pres">${foodRes('','ppick')}</div></div>`:`<button class="btn sm ghost" data-padd="${i}" style="margin-top:6px">+ Add food</button>`}`).join('')}
   <button class="btn full" data-psave>Save and notify ${esc(f)}</button></div>
   ${lg?`<div class="card"><div class="row"><h2>Today's food log</h2><span class="tag">${lg.filter(x=>x.ok).length}/${lg.length} foods</span></div><p class="muted" style="margin:0">${r0(sumM(lg.filter(x=>x.ok).map(x=>[x.f,x.g])).kcal)} kcal logged so far${lg.some(x=>x.extra)?' · includes extra foods':''}${lg.some(x=>x.sw)?' · made swaps':''}.</p></div>`:''}
@@ -945,7 +956,7 @@ function cPrograms(){const seg=`<div class="tabs"><button data-pseg="w" aria-pre
  if(S.pseg==='setup')return `<div class="hello"><h1>New client setup</h1><p>What happens automatically when you add an Online or Hybrid client</p></div>${seg}${setupCard()}${agrEditor()}`;
  if(S.pseg==='foods'){const n=Object.keys(FOODS).filter(k=>FIMG[k]||FIMG0[k]).length;return `<div class="hello"><h1>Food photos</h1><p>${n} of ${Object.keys(FOODS).length} foods have a photo. The rest show an emoji.</p></div>${seg}
   <div class="card"><p class="muted" style="margin:0">These pictures show next to each food in clients\u2019 meal plans and food logs. Most were made in Canva to match your brand. To change one, make a square image in Canva, download it as PNG or JPG and upload it here. One upload updates every client.</p></div>
-  <div class="card">${Object.keys(FOODS).map(id=>`<div class="ex row"><div class="row" style="justify-content:flex-start">${fthumb(id,48)}<div><b>${esc(FOODS[id][0])}</b><br><span class="small">${esc(FOODS[id][1])}${FIMG[id]?' · your photo':FIMG0[id]?' · Canva photo':' · emoji'}</span></div></div><span class="wrap" style="flex:none;gap:6px"><label class="btn sm ghost" style="margin:0;font-weight:700">${FIMG[id]?'Replace':'Upload'}<input type="file" accept="image/*" data-fimg="${id}" hidden></label>${FIMG[id]?`<button class="btn sm ghost" data-fimgrm="${id}" aria-label="Remove photo">×</button>`:''}</span></div>`).join('')}</div>`}
+  <div class="card">${Object.keys(FOODS).map(id=>`<div class="ex row"><div class="row" style="justify-content:flex-start">${fthumb(id,48)}<div><b>${esc((FOODS[id]||['Food'])[0])}</b><br><span class="small">${esc(FOODS[id][1])}${FIMG[id]?' · your photo':FIMG0[id]?' · Canva photo':' · emoji'}</span></div></div><span class="wrap" style="flex:none;gap:6px"><label class="btn sm ghost" style="margin:0;font-weight:700">${FIMG[id]?'Replace':'Upload'}<input type="file" accept="image/*" data-fimg="${id}" hidden></label>${FIMG[id]?`<button class="btn sm ghost" data-fimgrm="${id}" aria-label="Remove photo">×</button>`:''}</span></div>`).join('')}</div>`}
  if(S.pseg==='lib'){const q=(S.lq||'').toLowerCase(),r=LIB.filter(([n,g,eq])=>(!S.lg||g===S.lg)&&(!q||n.toLowerCase().includes(q)||eq.toLowerCase().includes(q))),nv=Object.values(LIBV).filter(v=>v&&!v.off).length;
   return `<div class="hello"><h1>Exercise library</h1><p>${LIB.length} exercises · ${nv} with demo videos</p></div>${seg}
   <div class="card"><p class="muted" style="margin:0"><b>Adding videos:</b> tap <b>Find on YouTube</b> (it opens short videos only), copy the link of one you like and tap <b>Paste link</b>. Or upload your own clip. Each video shows in every workout that uses that exercise.</p></div>
@@ -1150,7 +1161,7 @@ function avEditor(c){const tab=S.avtab||'ani';
  ${tab==='ini'?`<div class="wrap" style="margin-top:12px">${AVC.map(col=>`<button class="avsw" data-avcol="${col}" style="background:${col}" aria-label="Colour ${col}" aria-pressed="${c.avc===col&&!c.photo&&!c.ava}">${ini(c.name)}</button>`).join('')}</div>`:''}
  ${window.REAL?`<h3 class="sec">Change your password</h3><div class="send"><input id="newpw" type="password" minlength="8" autocomplete="new-password" placeholder="New password (8+ characters)" aria-label="New password"><button class="btn" type="button" data-newpw>Save</button></div>`:''}
  <p class="small" style="margin:10px 0 0">Lex sees your avatar in her client list, messages and the challenge leaderboard.</p></div>`}
-function uFood(){const c=byId(ME),t=sumM(c.plan.flatMap(m=>m[1])),e=sumM(S.flog.flat().filter(x=>x.ok).map(x=>[x.f,x.g])),pd=c.planDoc;
+function uFood(){const c=byId(ME),t=sumM(c.plan.flatMap(m=>m[1])),e=sumM(S.flog.flat().filter(x=>x.ok).map(x=>[x.f,x.g])),pd=c.planDoc&&c.planDoc.sent!==false?c.planDoc:null;
  return `<div class="hello"><h1>Food log</h1><p>${dstr(T0)} · your plan from Lex is already filled in</p></div>
  <div class="card">${[['Calories',e.kcal,t.kcal,'kcal'],['Protein',e.p,t.p,'g'],['Carbs',e.c,t.c,'g'],['Fat',e.f,t.f,'g']].map(([l,v,g,u],i)=>`<div class="mrow"><span>${l}</span><div class="meter" style="margin:0"><i style="width:${Math.min(100,v/g*100)}%;background:${['var(--brand)','var(--alert)','var(--fol)','var(--ovu)'][i]}"></i></div><b>${r0(v)} / ${r0(g)} ${u}</b></div>`).join('')}</div>
  <div class="tipbar"><b>Weigh food after cooking.</b> Every weight here is cooked (oats are dry), so nothing needs converting. Packaged foods: log by serving, like 1 tub or 1 scoop.</div>
@@ -1185,7 +1196,7 @@ const view=$('#view');
 function navItems(){return S.mode==='coach'?[['today','Today','home',alerts().length],['clients','Clients','users'],['programs','Programs','list'],['chat','Messages','chat',Object.values(S.unread||{}).reduce((a,b)=>a+b,0)],['chal','Challenge','trophy']]
  :[['today','Today','home'],['workout','Workout','dumb'],['food','Food','food'],['progress','Progress','chart'],['chat','Chat','chat',Object.values(S.unread||{}).reduce((a,b)=>a+b,0)],...(S.chals.some(x=>x.members.includes(ME))?[['chal','Challenge','trophy']]:[])]}
 const sub=()=>S.thread||S.sub||S.lead||S.onb||S.edit||S.book||S.build;
-function render(){for(const k in charts)delete charts[k];document.body.className=S.mode==='coach'?'coach':'cli';S.unread=S.unread||{};if(S.mode==='coach'&&S.thread)delete S.unread[S.thread];if(S.mode!=='coach'&&S.tab==='chat')S.unread={};
+function render(){for(const k in charts)delete charts[k];C.forEach(c=>{if(c.pfoods)for(const k in c.pfoods)if(!FOODS[k])addFoodsG({[k]:c.pfoods[k]})});document.body.className=S.mode==='coach'?'coach':'cli';S.unread=S.unread||{};if(S.mode==='coach'&&S.thread)delete S.unread[S.thread];if(S.mode!=='coach'&&S.tab==='chat')S.unread={};
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));
  let h;
  if(S.mode!=='coach'&&S.tab==='chal'&&!S.chals.some(x=>x.members.includes(ME)))S.tab='today';
@@ -1225,6 +1236,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.dismiss){S.done[d.dismiss]=1;toast('Marked as done');return render()}
  if(d.act){const [aid,i]=d.act.split('|'),x=alerts().find(a=>a.id===aid),[l,k,id,extra]=x.acts[+i];
   if(k==='msg'){send(id,extra,true);S.done[aid]=1;toast(`Sent to ${first(byId(id).name)}`);return render()}
+  if(k==='facopy'){navigator.clipboard.writeText(faText(byId(id),'mealplan')).then(()=>toast('Copied. Paste it into Claude to make the meal plan')).catch(()=>toast('Couldn\u2019t copy'));return}
   if(k==='build'){S.bd=null;(byId(id).faSeen=byId(id).faSeen||{});return go({...CLR,tab:'clients',sub:id,build:id})}
   if(k==='open')return go({...CLR,sub:id,ptab:extra});
   if(k==='thread')return go({thread:id});
@@ -1301,12 +1313,25 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if('agrsave' in d){AGR.text=$('#agr-t').value.trim();AGR.trName=$('#agr-n').value.trim()||AGR.trName;const cv=$('#sigpad');if(cv._ink>5){const sm=document.createElement('canvas');sm.width=300;sm.height=90;sm.getContext('2d').drawImage(cv,0,0,300,90);AGR.trSig=sm.toDataURL('image/png');SIGS=[]}AGR.ok=!/⚠ CHECK/.test(AGR.text);AGR.ver=(AGR.ver||1)+1;S.agrDraft=null;toast(AGR.ok?'Agreement saved and live in the app':'Saved. Replace the ⚠ CHECK sections to put it live');return render()}
  if(d.pbm){S.pbm=d.pbm;return render()}
  if(d.pbsel){const [k,n]=d.pbsel.split('|');const isC=k==='pbx',c=isC?byId(S.sub):byId(ME),all=pbList(c);let cur=((isC?c.pbx:S.upbx)||all.slice(0,4)).filter(x=>all.includes(x));cur=cur.includes(n)?cur.filter(x=>x!==n):[...cur,n];if(isC)c.pbx=cur;else S.upbx=cur;return render()}
+ if('impx' in d){S.imp=null;S.imEdit=null;return render()}
+ if(d.imopen){const c=byId(d.imopen);if(c._pdftxt)impStart(c,c._pdftxt,c.planDoc.name);else{S.imp={cid:c.id,src:c.planDoc.name,meals:[],txt:'',setT:!c.kcal};render()}return}
+ if('imre' in d){const c=byId(S.imp.cid);impStart(c,$('#imtxt').value,'the text you pasted');return}
+ if(d.imch){S.imEdit=S.imEdit===d.imch?null:d.imch;S.imQ='';return render()}
+ if(d.imsk){const [i,j]=d.imsk.split('|').map(Number),r=S.imp.meals[i][1][j];r.skip=!r.skip;return render()}
+ if(d.impick){const [i,j]=S.imEdit.split('|').map(Number),r=S.imp.meals[i][1][j];r.id=d.impick;if(!(r.g>0)&&r.q&&SV[r.id])r.g=Math.round(r.q*SV[r.id][0][1]);S.imEdit=null;return render()}
+ if(d.imnew){const [i,j]=d.imnew.split('|').map(Number),r=S.imp.meals[i][1][j],c=byId(S.imp.cid),nm=$('#imn').value.trim(),v=x=>parseFloat($(x).value);if(!nm||!(v('#imk')>=0))return toast('Add a name and kcal per 100 g');
+  const id='p'+rid();c.pfoods=c.pfoods||{};c.pfoods[id]={f:[nm,'Branded',v('#imk'),v('#imp')||0,v('#imc')||0,v('#imf')||0]};addFoodsG({[id]:c.pfoods[id]});r.id=id;S.imEdit=null;return render()}
+ if('imok' in d){const I=S.imp,c=byId(I.cid),f=first(c.name);c.plan=I.meals.map(([n,rows])=>[n,rows.filter(r=>!r.skip&&r.id&&r.g>0).map(r=>[r.id,r.g])]).filter(m=>m[1].length);
+  if(I.setT){const t=impTot();c.kcal=Math.round(t.kcal/10)*10;c.macros={p:r0(t.p),c:r0(t.c),f:r0(t.f)}}if(c.planDoc)c.planDoc.sent=true;c.onb.meal=true;c.planAt=c.planAt||iso(T0);c.autoDraft=null;S.imp=null;
+  send(c.id,`Your meal plan is ready 💜\n\nOpen the Food tab: your plan is already loaded, so just tick each food off as you eat it. Everything is weighed cooked (oats dry). The full PDF is at the top of the Food tab.`,true);toast(`Meal plan sent to ${f}`);return render()}
+ if(d.facopy){const [cid,k]=d.facopy.split('|');navigator.clipboard.writeText(faText(byId(cid),k)).then(()=>toast('Copied. Paste it into Claude to make the meal plan')).catch(()=>toast('Couldn\u2019t copy'));return}
  if('invx' in d){S.invite=null;return render()}
  if('invshare' in d){navigator.share({text:S.invite.text}).catch(()=>{});return}
  if('invcopy' in d){navigator.clipboard.writeText(S.invite.text).then(()=>toast('Copied')).catch(()=>toast('Select the text and copy it'));return}
  if('pushon' in d){pushOn();return}
  if('pushoff' in d){pushOff();return}
  if('pushhide' in d){S.pushHide=1;return render()}
+ if('imset' in d){S.imp.setT=!S.imp.setT;return render()}
  if('autoappr' in d){S.auto.autoApprove=!S.auto.autoApprove;return render()}
  if('cigrid' in d){S.ciGrid=!S.ciGrid;return render()}
  if(d.cirem){const c=byId(d.cirem);send(c.id,fillT('cimiss',c),true);S.done[c.id+'-due']=1;toast(`Reminder sent to ${first(c.name)}`);return render()}
@@ -1428,6 +1453,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.cie){S.cie=+d.cie;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
 });
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.id==='agr-t'){S.agrDraft=t.value;return}
+ if(d.imq!=null){S.imQ=t.value;const el=$('#imres');if(el)el.innerHTML=foodRes(t.value,'impick');return}
+ if(d.img!=null){const [i,j]=d.img.split('|').map(Number);S.imp.meals[i][1][j].g=parseFloat(t.value)||0;return}
+ if(d.imname!=null){S.imp.meals[+d.imname][0]=t.value;return}
  if('hn' in d)S.hdraft.name=t.value;
  if('hs' in d)S.hdraft.start=t.value;
  if('ss' in d&&t.value){S.sch.start=t.value;render()}
@@ -1448,7 +1476,7 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.id==='ag
  if('pq' in d)$('#pres').innerHTML=foodRes(t.value,'ppick');
  if('lq' in d){S.lq=t.value;const q=t.value.toLowerCase();$('#libfull').innerHTML=libRows(LIB.filter(([n,g,eq])=>(!S.lg||g===S.lg)&&(!q||n.toLowerCase().includes(q)||eq.toLowerCase().includes(q))))}
 });
-document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(d.img!=null)return render();
  if(d.sp){S.sch.pat[+d.sp]=t.value;render()}
  if(d.cal){const c=byId(S.sub);c.cal[d.cal]=t.value;toast(`${dshort(parse(d.cal))}: ${t.value==='rest'?'rest day':WO[t.value].name}`);if(c.id===ME&&d.cal===iso(T0))S.log=null}
  if('avup' in d&&t.files[0]){const c=byId(S.mode==='client'?ME:S.sub),f=t.files[0];if(!/^image\//.test(f.type))return toast('Choose an image');c.photo=keepFile(f,u=>{c.photo=u},c.id);S.avedit=false;toast('Profile picture updated');render()}
@@ -1469,18 +1497,20 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
  if(d.fqty){const [i,j]=d.fqty.split('|').map(Number),x=S.flog[i][j],v=Math.max(0,+t.value||0);if(x.u>=0&&SV[x.f]){x.q=v;x.g=v*SV[x.f][x.u][1]}else x.g=v;x.ok=true;render()}
  if(d.fu){const [i,j]=d.fu.split('|').map(Number),x=S.flog[i][j],u=+t.value;if(u>=0){const sg=SV[x.f][u][1];x.q=Math.max(0.5,Math.round(x.g/sg*2)/2);x.g=x.q*sg}else x.q=null;x.u=u;render()}
  if(d.pg){const [i,j]=d.pg.split('|').map(Number);byId(S.sub).plan[i][1][j][1]=Math.max(0,+t.value||0);render()}
- if('plandoc' in d&&t.files[0]){const f=t.files[0],c=byId(S.sub);c.planDoc={name:f.name,url:keepFile(f,u=>{if(c.planDoc)c.planDoc.url=u},c.id),type:f.type||'application/pdf',at:dshort(T0)};c.onb.meal=true;send(c.id,`Your meal plan is ready 💜 Open the Food tab in the app to view it.`,true);toast('Meal plan uploaded and client notified');render()}
+ if('plandoc' in d&&t.files[0]){const f=t.files[0],c=byId(S.sub);c.planDoc={name:f.name,url:keepFile(f,u=>{if(c.planDoc)c.planDoc.url=u},c.id),type:f.type||'application/pdf',at:dshort(T0),sent:false};S.imEdit=null;S.imQ='';
+  if(/pdf/.test(f.type)||/\.pdf$/i.test(f.name)){toast('Reading the PDF…');pdfText(f).then(tx=>{c._pdftxt=tx;impStart(c,tx,f.name)}).catch(e=>{console.error(e);S.imp={cid:c.id,src:f.name,meals:[],txt:'',setT:!c.kcal};toast('Couldn\u2019t read that PDF. Paste the meal text instead');render()})}
+  else{S.imp={cid:c.id,src:f.name,meals:[],txt:'',setT:!c.kcal};render()}t.value='';return}
  if('cyday' in d&&t.value){S.cyDay=t.value;return render()}
  if(d.cynt!=null&&t.type==='checkbox'){const c=byId(ME),nt=c.cyl.nt=c.cyl.nt||{};nt[d.cynt]=t.checked;return render()}
  if(d.cyct){const c=byId(ME);c.cyl.contra=t.value;return render()}
- if(d.fimg&&t.files[0]){const f=t.files[0],id=d.fimg;FIMG[id]=keepFile(f,u=>{FIMG[id]=u},'lib');toast('Photo added to '+FOODS[id][0]);return render()}
+ if(d.fimg&&t.files[0]){const f=t.files[0],id=d.fimg;FIMG[id]=keepFile(f,u=>{FIMG[id]=u},'lib');toast('Photo added to '+(FOODS[id]||['Food'])[0]);return render()}
  if(d.libvid&&t.files[0]){const f=t.files[0];const nm=d.libvid;LIBV[nm]={url:keepFile(f,u=>{if(LIBV[nm])LIBV[nm].url=u},'lib'),type:f.type||'image/'};toast('Demo added to '+d.libvid);render()}
  if(d.vid&&t.files[0]){const f=t.files[0];const ex=S.edit.ex[+d.vid];ex.vid={url:keepFile(f,u=>{ex.vid.url=u},'lib'),type:f.type||'image/'};toast('Demo attached');render()}
 });
 document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
  if(id==='sendf'){const v=$('#msgin').value.trim();if(!v)return;const who=S.mode==='client'?ME:S.thread;send(who,v,S.mode==='coach');render();return}
  if(id==='genf'){const k=e.target.dataset.fk,def=S.forms[k],ans=readGen(def);if(!ans)return;const c=byId(ME);c.fa=c.fa||{};c.fa[k]={date:iso(T0),ans,ph:k==='phase'&&c.phase?c.phase.name:null};if(k==='welcome')c.onb.welcome=true;S.cis={};
-  send(ME,`📝 Sent: ${def.title}`,false);const nx=k==='welcome'&&formsDue(c).includes('mealplan')?'mealplan':null;toast(nx?'Thanks! Now your meal plan questions 💜':'Sent to Lex 💜');S.tab='today';scrollTo(0,0);return go({fView:nx})}
+  send(ME,`📝 Sent: ${def.title}`,false);try{saveNow()}catch(_){}const nx=k==='welcome'&&formsDue(c).includes('mealplan');toast(nx?'Thanks! Your Personalised Meal Plan form is now on your Today screen 💜':'Sent to Lex 💜');S.tab='today';scrollTo(0,0);return go({fView:null})}
  if(id==='cif'){const def=S.forms.checkin,c=byId(ME),e={date:iso(T0),bf:null,lean:null},ans={};
   for(const q of def.q){const el=$('#ci-'+q.id);let v=null;
    if(q.type==='measure'){v=parseFloat(el.value);v=isNaN(v)?null:v;if(q.key)e[q.key]=v}
@@ -1492,7 +1522,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
   const first0=!c.ciDone;e.src='client';c.meas=c.meas.filter(m=>m.date!==e.date);c.meas.push(e);if(w!=null){if(first0)c.w.push(w);else c.w[c.w.length-1]=w}if(first0)S.pts[ME]+=15;c.due=false;c.ciDone=true;
   c.ci={date:iso(T0),m:e,ans};c.cih=[...new Set([...(c.cih||[]),iso(T0)])].slice(-60);S.cis={};S.feed.unshift([ME,'sent their <b>Thursday check-in</b>.','Just now']);
   send(ME,`📋 Thursday check-in sent${w!=null?': '+w+' kg':''}${e.waist?', waist '+e.waist+' cm':''}`,false);
-  toast(first0?'Check-in sent · Lex replies on Friday · +15 points':'Check-in updated');S.tab='today';return go({ciView:false})}
+  try{saveNow()}catch(_){}toast(first0?'Check-in sent · Lex replies on Friday · +15 points':'Check-in updated');S.tab='today';return go({ciView:false})}
  if(id==='chf'){const f=S.chform;if(!f.name.trim())return toast('Name the challenge');if(!f.members.length)return toast('Pick at least one client');
   const ch={id:'ch'+Date.now(),name:f.name.trim(),start:f.start,weeks:f.weeks,members:f.members.slice(),base:{}};f.members.forEach(id=>{ch.base[id]=0});S.chals.push(ch);
   f.members.forEach(id=>send(id,`You're in the ${ch.name}! 🏆 It starts ${dshort(parse(ch.start))} and runs ${ch.weeks} weeks. Earn points for workouts, logging food, steps and check-ins. Open the Challenge tab to see the leaderboard.`,true));
@@ -1514,7 +1544,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
  if(id==='agrf'){const c=byId(ME),cv=$('#sigpad'),nm=$('#ag-n').value.trim();if(!nm)return toast('Type your full name');if(!cv._ink||cv._ink<5)return toast('Draw your signature');if(!$('#ag-ok').checked)return toast('Tick the box to agree');
   const sm=document.createElement('canvas');sm.width=300;sm.height=90;sm.getContext('2d').drawImage(cv,0,0,300,90);
   c.sig={d:iso(T0),t:new Date().toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'}),name:nm,guardian:($('#ag-g')||{}).value||'',img:sm.toDataURL('image/png'),ver:AGR.ver,text:AGR.text};c.onb.terms=true;S.agrView=0;SIGS=[];
-  send(c.id,`✍️ I\u2019ve signed the coaching agreement (${nm}).`);toast('Signed. Thank you!');scrollTo(0,0);return render()}
+  send(c.id,`✍️ I\u2019ve signed the coaching agreement (${nm}).`);try{saveNow()}catch(_){}toast('Signed. Thank you!');scrollTo(0,0);return render()}
   if(id==='onbf'){const o=S.onb;if(!o.name.trim())return toast('Add their name');
   let cid=o.name.trim().toLowerCase().replace(/[^a-z]+/g,'-');while(byId(cid))cid+='2';const wt=parseFloat(o.weight);
   const _wt=parseFloat(o.weight);
@@ -1554,7 +1584,7 @@ function swapOpts(n){const L=libOf(n),mus=L?L[2].split(',')[0].trim().toLowerCas
 /* ---------- client forms (welcome, meal plan, end of phase) ---------- */
 const FKEYS=[['welcome','Onboarding form'],['mealplan','Personalised meal plan form'],['phase','End of phase feedback']];
 function formsDue(c){const fa=c.fa||{},fs=c.fsend||{},out=[];
- if(!fa.welcome&&!c.noWelcome&&(c.type==='Online'||c.type==='Hybrid'))out.push('welcome');if(!fa.mealplan&&!c.noMp&&(c.type==='Online'||c.type==='Hybrid'||c.type==='One-off meal plan')&&!(c.sent&&c.sent.mealplan))out.push('mealplan');
+ if(!fa.welcome&&!c.noWelcome&&(c.type==='Online'||c.type==='Hybrid'))out.push('welcome');if(!fa.mealplan&&!c.noMp&&(((c.type==='Online'||c.type==='Hybrid')&&fa.welcome)||c.type==='One-off meal plan')&&!(c.sent&&c.sent.mealplan))out.push('mealplan');
  if(fs.mealplan&&(!fa.mealplan||fa.mealplan.date<fs.mealplan))out.push('mealplan');
  const dl=daysLeft(c);if(c.phase&&((dl!=null&&dl<=7)||(fs.phase&&fs.phase>=c.phase.start))&&!(fa.phase&&fa.phase.ph===c.phase.name))out.push('phase');return out}
 function formCard(c){const due=formsDue(c);if(!due.length)return '';
@@ -1573,6 +1603,61 @@ function ansHTML(k,a){const def=S.forms[k];if(!a)return '<p class="muted" style=
 function foodNudge(c){const h=new Date().getHours(),fl=S.flog||[],nm=(c.plan||[]).map(m=>m[0]);let due=-1;
  if(h>=10)due=0;if(h>=14)due=1;if(h>=20)due=Math.max(0,fl.length-1);if(due<0||!fl[due]||!fl[due].length||fl[due].every(x=>x.ok))return '';
  return `<button class="card todo" data-tab="food" style="display:block;width:100%;text-align:left;padding:14px 16px;border:1px solid var(--warn);border-radius:18px;background:var(--warnBg);color:inherit;font:inherit;cursor:pointer"><b>🍽️ Don\u2019t forget to log ${esc((nm[due]||'your meal').toLowerCase())}</b><br><span class="small">Tap to tick it off. It takes 10 seconds.</span></button>`}
+/* ---------- meal plan PDF → tickable food log ---------- */
+const MSYN=[[/egg whites?/,'eggw'],[/\beggs?\b/,'egg'],[/chicken thigh/,'chkt'],[/chicken (breast|tenderloin)|\bchicken\b/,'chk'],[/turkey mince/,'turk'],[/(beef )?mince/,'beef'],[/steak|\bbeef\b/,'steak'],[/\blamb\b/,'lamb'],[/smoked salmon/,'smsal'],[/salmon/,'salm'],[/tuna/,'tuna'],[/prawn|shrimp/,'prawn'],[/basa|barramundi|white fish|\bfish\b|snapper|\bcod\b|whiting/,'fish'],[/\bpork\b/,'pork'],[/\bham\b/,'ham'],[/bacon/,'bacon'],[/kangaroo/,'roo'],[/deli|sliced turkey|turkey breast/,'deli'],[/tofu/,'tofu'],[/tempeh/,'tempeh'],[/edamame/,'edam'],[/(plant|vegan|pea) protein/,'vwhey'],[/whey|protein powder|protein shake|\bscoop/,'whey'],
+ [/brown rice/,'brice'],[/rice cakes?/,'rcake'],[/rice crackers?/,'rcrk'],[/rice noodle|vermicelli/,'rnood'],[/basmati|jasmine|white rice|\brice\b/,'rice'],[/sweet potato/,'swp'],[/potato/,'pot'],[/egg noodle|hokkien|\bnoodles?\b/,'enood'],[/pasta|spaghetti|penne|fusilli|macaroni/,'pasta'],[/quinoa/,'quin'],[/couscous/,'cous'],[/\boats?\b|porridge|oatmeal/,'oat'],[/weet.?bix/,'weet'],[/granola/,'gran'],[/muesli/,'musl'],[/sourdough/,'sour'],[/white bread/,'wbread'],[/english muffin|muffin/,'muff'],[/bagel/,'bagel'],[/bread|toast/,'bread'],[/corn thins?/,'cthin'],[/tortilla/,'tort'],[/\bwraps?\b|mountain bread/,'wrap'],[/chickpea/,'chick'],[/lentil/,'lent'],[/black bean|kidney bean|\bbeans\b/,'bean'],
+ [/protein yo|yopro|yo pro|chobani fit|high protein yog/,'pyog'],[/greek yo|yog(h)?urt/,'yog'],[/cottage/,'cott'],[/ricotta/,'ric'],[/cream cheese/,'ccheese'],[/feta/,'feta'],[/parmesan/,'parm'],[/mozzarella/,'mozz'],[/light cheese|lite cheese|reduced fat cheese|bega 50/,'lched'],[/cheese/,'ched'],[/almond milk/,'amilk'],[/oat milk/,'omilk'],[/coconut milk/,'ccmilk'],[/full cream milk/,'fmilk'],[/lite milk|light milk/,'lmilk'],[/\bmilk\b/,'milk'],[/peanut butter|\bpb\b/,'pb'],[/almond butter/,'abut'],[/\bbutter\b/,'butter'],
+ [/blueberr/,'blue'],[/strawberr/,'straw'],[/berries|raspberr/,'ber'],[/banana/,'ban'],[/apple/,'app'],[/orange|mandarin/,'oran'],[/mango/,'mango'],[/kiwi/,'kiwi'],[/grape/,'grape'],[/pineapple/,'pine'],[/watermelon|rockmelon|melon/,'wmel'],[/\bpears?\b/,'pear'],[/\bdates?\b/,'date'],
+ [/broccol/,'broc'],[/spinach/,'spin'],[/salad|rocket|lettuce/,'sal'],[/pumpkin/,'pump'],[/carrot/,'carr'],[/zucchini/,'zuc'],[/capsicum/,'caps'],[/diced tomato|canned tomato|tinned tomato/,'ttom'],[/passata/,'pass'],[/tomato sauce|ketchup/,'tsauce'],[/tomato/,'tom'],[/cucumber/,'cuc'],[/mushroom/,'mush'],[/onion/,'onion'],[/green bean/,'gbean'],[/\bcorn\b/,'corn'],[/\bpeas\b/,'peas'],[/cauliflower/,'caul'],[/asparagus/,'asp'],[/\bveg|stir.?fry mix/,'veg'],
+ [/guacamole/,'guac'],[/avocado|\bavo\b/,'avo'],[/coconut oil/,'coil'],[/olive oil|oil spray|cooking spray|\boil\b/,'oil'],[/almonds?/,'alm'],[/walnut/,'waln'],[/cashew/,'cash'],[/mixed nuts|\bnuts\b/,'nuts'],[/chia/,'chia'],
+ [/mayo/,'mayo'],[/sweet chilli/,'sweetc'],[/soy sauce|tamari/,'soy'],[/sriracha|hot sauce/,'srir'],[/bbq sauce|barbecue/,'bbq'],[/hummus|houmous/,'humm'],[/salsa/,'salsa'],[/pesto/,'pesto'],[/honey/,'honey'],[/maple/,'maple'],[/\bjam\b/,'jam'],[/protein bar/,'pbar'],[/chocolate/,'dchoc']];
+const MUNIT={tsp:5,teaspoon:5,teaspoons:5,tbsp:15,tablespoon:15,tablespoons:15,cup:150,cups:150,handful:30,handfuls:30};
+function matchFood(t){const n=' '+t.toLowerCase().replace(/[()\[\],]/g,' ')+' ';for(const [re,id] of MSYN)if(re.test(n)&&FOODS[id])return id;
+ const w=n.split(/[^a-z]+/).filter(x=>x.length>2&&!/^(cooked|raw|and|with|the|fresh|frozen|lean|light|lite|low|fat|free)$/.test(x)).map(x=>x.replace(/e?s$/,''));let best=null,bs=0;
+ for(const id in FOODS){const fw=(FOODS[id]||['Food'])[0].toLowerCase().split(/[^a-z]+/).map(x=>x.replace(/e?s$/,''));const sc=w.filter(x=>fw.includes(x)).length;if(sc>bs){bs=sc;best=id}}return bs>0?best:null}
+const FRAC={'½':0.5,'¼':0.25,'¾':0.75,'1/2':0.5,'1/4':0.25,'3/4':0.75,'⅓':0.33};
+function parseItem(l){let m,t,g=null,q=null,u='';
+ if((l.match(/\d+(?:\.\d+)?\s*g\b/gi)||[]).length>1&&/\b(p|c|f|protein|carbs|fat)\b/i.test(l))return null;
+ if(m=l.match(/^(\d+(?:\.\d+)?)\s*(kg|g|grams?|ml)\b\.?\s*(?:of\s+)?(.+)$/i)){g=+m[1]*(m[2].toLowerCase()==='kg'?1000:1);t=m[3]}
+ else if(m=l.match(/^(.+?)[\s:,\-–—|(]*?(\d+(?:\.\d+)?)\s*(g|grams?|ml)\b\)?\s*(.*)$/i)){g=+m[2];t=(m[1]+' '+m[4]).trim()}
+ else if(m=l.match(/^(\d+(?:\.\d+)?|½|¼|¾|⅓|1\/2|1\/4|3\/4)\s*(?:x\s*)?(scoops?|slices?|tsp|teaspoons?|tbsp|tablespoons?|cups?|handfuls?|pieces?|serves?|servings?|tubs?|cans?|tins?|medium|large|small|whole)?\b\.?\s*(?:of\s+)?(.+)$/i)){q=FRAC[m[1]]||+m[1];u=(m[2]||'').toLowerCase();t=m[3]}
+ else return null;
+ t=t.replace(/\s*[-–—:|]\s*$/,'').replace(/\(\s*\)/g,'').replace(/\s{2,}/g,' ').trim();if(!t||t.length<2||/^(kcal|cal|calories)\b/i.test(t))return null;
+ const id=matchFood(t);if(g==null&&q!=null){if(MUNIT[u])g=q*MUNIT[u];else if(id&&SV[id])g=q*SV[id][0][1];else if(/scoop/.test(u))g=q*30;else if(/slice/.test(u))g=q*40}
+ return {t,g:g!=null?Math.round(g):null,id,q,u}}
+const MEALRE=/^(?:(?:meal|option)\s*\d+\s*[:\-–—·|.]?\s*)?(breakfast|brekkie|morning tea|lunch|afternoon tea|dinner|snacks?(?:\s*\d)?|supper|dessert|pre[- ]?workout|post[- ]?workout|pre[- ]?training|post[- ]?training|meal\s*\d+)\b[^0-9]*$/i;
+function parsePlanText(txt){const lines=String(txt).split(/\r?\n/).map(l=>l.replace(/^[\s•▪◦·\-–—*●○■□✓✔☐>]+/,'').replace(/\s+/g,' ').trim()).filter(Boolean);
+ const meals=[];let cur=null;const seen=new Set();
+ for(const l of lines){if(meals.some(m=>m[1].length)&&/^(shopping|grocer|weekly shop|swaps?|substitut|food swaps|tips|notes)\b/i.test(l))break;
+  const mh=l.length<60&&l.match(MEALRE);
+  if(mh){const name=l.replace(/\s*[:\-–—|·]\s*$/,'').replace(/\s*\(.*?\)\s*$/,'').trim(),k=name.toLowerCase().replace(/[^a-z0-9]/g,'');if(seen.has(k)&&meals.some(m=>m[1].length))break;seen.add(k);cur=[name.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()).replace(/\bAnd\b/g,'and'),[]];meals.push(cur);continue}
+  if(!cur||/^(protein|carbs?|carbohydrates?|fats?|calories|energy|total|kcal|macros?|fibre|method|instructions?|recipe|prep|serves)\b/i.test(l))continue;
+  const it=parseItem(l);if(it)cur[1].push(it)}
+ return meals.filter(m=>m[1].length)}
+let PDFJS=null;
+async function pdfText(file){if(!PDFJS){PDFJS=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');PDFJS.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs'}
+ const doc=await PDFJS.getDocument({data:await file.arrayBuffer()}).promise;let out='';
+ for(let p=1;p<=doc.numPages;p++){const tc=await (await doc.getPage(p)).getTextContent();let y0=null;for(const it of tc.items){const y=it.transform[5];if(y0!==null&&Math.abs(y-y0)>2&&!out.endsWith('\n'))out+='\n';else if(out&&!out.endsWith('\n')&&!out.endsWith(' ')&&it.str&&!it.str.startsWith(' '))out+=' ';out+=it.str;if(it.hasEOL)out+='\n';y0=y}out+='\n'}return out}
+function impStart(c,txt,src){const meals=parsePlanText(txt);S.imp={cid:c.id,src,meals:meals.map(([n,it])=>[n,it.map(x=>({...x}))]),txt,setT:!c.kcal};S.imEdit=null;if(!meals.length)toast('Couldn\u2019t find meals in that. Paste the plan text below instead');render()}
+function impTot(){return sumM(S.imp.meals.flatMap(m=>m[1]).filter(r=>r.id&&r.g>0&&!r.skip).map(r=>[r.id,r.g]))}
+function impCard(c){const I=S.imp;if(!I||I.cid!==c.id)return '';const t=impTot(),bad=I.meals.flatMap(m=>m[1]).filter(r=>!r.skip&&(!r.id||!(r.g>0))).length,f=first(c.name);
+ return `<div class="card" style="border:2px solid var(--brand)"><div class="row"><h2>Check ${esc(f)}\u2019s food list</h2><button class="btn sm ghost" data-impx>Cancel</button></div>
+ <p class="small" style="margin:0 0 6px">Read from ${esc(I.src)}. Each line becomes something ${esc(f)} ticks off in their Food tab. Check each food is matched to the right item and the cooked grams are right.${bad?` <b style="color:var(--alert)">${bad} line${bad>1?'s need':' needs'} fixing (red).</b>`:''}</p>
+ ${I.meals.length?'':'<p class="muted">No meals found yet. Paste the meal plan text below.</p>'}
+ ${I.meals.map(([mn,rows],i)=>`<h3 class="sec"><input value="${esc(mn)}" data-imname="${i}" aria-label="Meal name" style="font:inherit;font-weight:700;width:auto;max-width:70%;padding:4px 8px"> <span class="small">· ${r0(sumM(rows.filter(r=>r.id&&r.g>0&&!r.skip).map(r=>[r.id,r.g])).kcal)} kcal</span></h3>
+  ${rows.map((r,j)=>{const ok=r.skip||(r.id&&r.g>0);return `<div class="ex" style="border-left:3px solid ${r.skip?'var(--line)':ok?'var(--ok)':'var(--alert)'};padding-left:8px;${r.skip?'opacity:.5':''}">
+   <div class="row" style="align-items:flex-start;gap:8px"><div style="min-width:0;flex:1"><span class="small">PDF: ${esc(r.t)}${r.q?` (${r.q}${r.u?' '+esc(r.u):''})`:''}</span><br><b>${r.id?esc(FOODS[r.id][0]):'<span style="color:var(--alert)">Not matched</span>'}</b>${r.id&&r.g>0?` <span class="small">· ${r0(fm(r.id,r.g).kcal)} kcal · ${r0(fm(r.id,r.g).p)} g protein</span>`:''}</div>
+   <div class="gin" style="flex:none"><input type="number" inputmode="numeric" min="0" step="5" value="${r.g??''}" data-img="${i}|${j}" aria-label="grams" style="width:74px"><span>g</span></div></div>
+   <div class="wrap" style="margin-top:4px"><button class="btn sm ghost" data-imch="${i}|${j}">${r.id?'Change food':'Pick food'}</button><button class="btn sm ghost" data-imsk="${i}|${j}">${r.skip?'Include':'Leave out'}</button></div>
+   ${S.imEdit===i+'|'+j?`<div class="addbox"><input data-imq="${i}|${j}" placeholder="Search foods" value="${esc(S.imQ||'')}" autocomplete="off" aria-label="Search foods"><div class="lib" id="imres">${foodRes(S.imQ||r.t.split(' ').slice(0,2).join(' '),'impick')}</div>
+    <details style="margin-top:6px"><summary class="small" style="cursor:pointer">Not in the list? Add it with its label values per 100 g</summary><div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(70px,1fr))"><input id="imn" placeholder="Name" value="${esc(r.t)}"><input id="imk" type="number" placeholder="kcal"><input id="imp" type="number" placeholder="Protein g"><input id="imc" type="number" placeholder="Carbs g"><input id="imf" type="number" placeholder="Fat g"></div><button class="btn sm" data-imnew="${i}|${j}" style="margin-top:6px">Add food</button></details></div>`:''}</div>`}).join('')}`).join('')}
+ <details style="margin-top:10px"${I.meals.length?'':' open'}><summary class="small" style="cursor:pointer">Paste the meal plan text instead</summary><textarea id="imtxt" rows="8" placeholder="Paste the meals from the PDF here, e.g.&#10;Breakfast&#10;170 g Greek yoghurt&#10;40 g rolled oats">${esc(I.txt||'')}</textarea><button class="btn sm ghost" data-imre style="margin-top:6px">Read this text</button></details>
+ <div class="macros" style="margin-top:10px">${[['Calories',t.kcal,c.kcal,''],['Protein',t.p,c.macros&&c.macros.p,' g'],['Carbs',t.c,c.macros&&c.macros.c,' g'],['Fat',t.f,c.macros&&c.macros.f,' g']].map(([l,v,g,u])=>`<div class="stat"><span>${l}</span><b>${r0(v)}${u}</b>${g?`<span class="small">target ${r0(g)}${u}</span>`:''}</div>`).join('')}</div>
+ <label class="toggle"><span>Set ${esc(f)}\u2019s calorie and macro targets to this plan\u2019s totals</span><input type="checkbox" data-imset ${I.setT?'checked':''}></label>
+ <button class="btn full" data-imok ${bad||!I.meals.length?'disabled':''} style="margin-top:8px">${bad?'Fix the red lines first':'Approve and send to '+esc(f)}</button>
+ <p class="small" style="margin:6px 0 0">Approving sends ${esc(f)} the PDF and turns their Food tab into this list, so they just tick foods off.</p></div>`}
+function faText(c,k){const def=S.forms[k],a=((c.fa||{})[k]||{}).ans||{};return `${def.title}: ${c.name}\n`+def.q.filter(q=>q.id&&a[q.id]!=null&&a[q.id]!=='').map(q=>`${q.label}: ${Array.isArray(a[q.id])?a[q.id].join(', '):a[q.id]}`).join('\n')}
+
 const faA=(c,k)=>(c.fa||{})[k]?((c.fa||{})[k].ans||{}):{};
 
 
@@ -1679,7 +1764,7 @@ const FX={meat:['chk','beef','turk','lamb'],fish:['salm','tuna'],eggs:['egg','eg
 function bdExcl(i){const x=new Set(),d=(i.diet||[]).join(' ').toLowerCase(),add=a=>a.forEach(k=>x.add(k));
  if(/vegetarian/.test(d)){add(FX.meat);add(FX.fish)}if(/vegan/.test(d)){add(FX.meat);add(FX.fish);add(FX.eggs);add(FX.dairy)}if(/pescatarian/.test(d))add(FX.meat);if(/dairy/.test(d))add(FX.dairy);if(/gluten/.test(d))add(FX.gluten);
  const words=String(i.dislike||'').toLowerCase().split(/[,;\n]| and /).map(w=>w.trim()).filter(w=>w.length>2);
- for(const id in FOODS){const nm=FOODS[id][0].toLowerCase();if(words.some(w=>nm.includes(w)||(w.length>3&&w.includes(nm.split(' ')[0]))))x.add(id)}
+ for(const id in FOODS){const nm=(FOODS[id]||['Food'])[0].toLowerCase();if(words.some(w=>nm.includes(w)||(w.length>3&&w.includes(nm.split(' ')[0]))))x.add(id)}
  if(words.some(w=>/fish|seafood/.test(w)))add(FX.fish);if(words.some(w=>/meat|beef|red meat/.test(w)))x.add('beef');if(words.some(w=>/nut/.test(w))){x.add('alm');x.add('pb')}if(words.some(w=>/egg/.test(w)))add(FX.eggs);return x}
 function buildMeals(i,m){const ex=bdExcl(i),ok=id=>FOODS[id]&&!ex.has(id),pick=(...ids)=>ids.find(ok)||null;const n=Math.min(5,Math.max(3,+i.meals||4));
  const P1=pick('chk','turk','tofu','salm','beef','eggw'),P2=pick('salm','beef','lamb','turk','chk','tofu','tuna','egg','cott'),P3=pick('tuna','chk','turk','tofu','eggw');
@@ -1730,7 +1815,7 @@ function bdDraftHTML(c,dr){const f=first(c.name),m=dr.mac,t=sumM(dr.meals.flatMa
  ${dr.prog.wos.map(w=>`<div class="bdx"><b>${wk[w.day]} · ${esc(w.name.split(' · ')[1])}</b><span class="small">${w.ex.map(e=>`${esc(e.n)} ${e.sets}×${e.reps}`).join(' · ')}</span></div>`).join('')}
  <p class="small" style="margin:8px 0 0">You can change any exercise, set or day in Programs and the client\u2019s calendar after approving.</p></div>
  <div class="card"><div class="row"><h2>Meal plan</h2><span class="tag">${r0(t.kcal)} kcal · ${r0(t.p)} P · ${r0(t.c)} C · ${r0(t.f)} F</span></div>
- ${dr.meals.map(([mn,it])=>`<h3 class="sec">${esc(mn)} <span class="small" style="font-family:'DM Sans'">· ${r0(sumM(it).kcal)} kcal</span></h3>${it.map(([id,g])=>`<div class="bdx" style="grid-template-columns:minmax(0,1fr) auto;display:grid;align-items:center"><span>${fthumb(id,30)}${esc(FOODS[id][0])}</span><b>${g} g</b></div>`).join('')}`).join('')}
+ ${dr.meals.map(([mn,it])=>`<h3 class="sec">${esc(mn)} <span class="small" style="font-family:'DM Sans'">· ${r0(sumM(it).kcal)} kcal</span></h3>${it.map(([id,g])=>`<div class="bdx" style="grid-template-columns:minmax(0,1fr) auto;display:grid;align-items:center"><span>${fthumb(id,30)}${esc((FOODS[id]||['Food'])[0])}</span><b>${g} g</b></div>`).join('')}`).join('')}
  <p class="small" style="margin:8px 0 0">All weights cooked (except oats). Fine-tune grams on the Nutrition tab after approving.</p></div>
  <button class="btn full" data-bdok>Approve & send to ${esc(f)}</button><p class="small" style="text-align:center">Replaces ${esc(f)}\u2019s current workouts, calendar pattern, calorie target and in-app meal plan.</p>`}
 function bdBuild(){const c=byId(S.build),i=S.bd.inp,keep=S.bd.draft&&S.bd.draft.macEdited?S.bd.draft.mac:null,m=keep||macroCalc(i);if(!m)return toast('Add their height and weight');
@@ -1907,7 +1992,7 @@ function applyBoot(B){
   board=function(me){const ch=S.chals.find(x=>x.members.includes(me));if(!ch)return '<p class="muted">No challenge right now.</p>';const rows=(S.lb[ch.id]||[]).map(x=>x.id===me?{...x,p:S.pts[me]-(ch.base[me]||0),you:true}:x).sort((a,b)=>b.p-a.p);
    return `<div class="hello"><h1>${esc(ch.name)}</h1><p>${chWeek(ch)}</p></div><div class="card"><h2>Leaderboard</h2>${rows.map((x,i)=>`<div class="lb${x.you?' you':''}"><span class="n">${i+1}</span>${avHTML({name:x.n,ava:x.ava,avc:x.avc},40)}<span><b>${x.you?'You':esc(x.n)}</b></span><span class="p">${x.p} pts</span></div>`).join('')}</div><div class="card"><h2>How to earn points</h2>${RULES}</div>`}}
  S.tab='today';S.sub=null;S.thread=null;S.fView=null;
- if(B.role!=='coach'){const me=byId(ME);if(me&&agrNeeded(me))S.agrView=1;const fd=me?formsDue(me):[];S.fView=fd.includes('welcome')?'welcome':fd.includes('mealplan')?'mealplan':null}
+ if(B.role!=='coach'){const me=byId(ME);if(me&&agrNeeded(me))S.agrView=1;const fd=me?formsDue(me):[];S.fView=fd.includes('welcome')?'welcome':null}
  const who=document.getElementById('whoami');if(who)who.textContent=B.role==='coach'?'Coach':'';
  if(window.__MOCK_SB)window.__dbg=x=>eval(x);
  if(window.REAL&&!window.__MOCK_SB)pushCheck().then(()=>render());setTimeout(()=>{openFromUrl(location.href);if(location.search.includes('chat='))history.replaceState(null,'','/')},0);
