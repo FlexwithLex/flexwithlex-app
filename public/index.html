@@ -988,11 +988,12 @@ function cPrograms(){const seg=`<div class="tabs"><button data-pseg="w" aria-pre
  if(S.pseg==='foods'){const n=Object.keys(FOODS).filter(k=>FIMG[k]||FIMG0[k]).length;return `<div class="hello"><h1>Food photos</h1><p>${n} of ${Object.keys(FOODS).length} foods have a photo. The rest show an emoji.</p></div>${seg}
   <div class="card"><p class="muted" style="margin:0">These pictures show next to each food in clients\u2019 meal plans and food logs. Most were made in Canva to match your brand. To change one, make a square image in Canva, download it as PNG or JPG and upload it here. One upload updates every client.</p></div>
   <div class="card">${Object.keys(FOODS).map(id=>`<div class="ex row"><div class="row" style="justify-content:flex-start">${fthumb(id,48)}<div><b>${esc((FOODS[id]||['Food'])[0])}</b><br><span class="small">${esc(FOODS[id][1])}${FIMG[id]?' · your photo':FIMG0[id]?' · Canva photo':' · emoji'}</span></div></div><span class="wrap" style="flex:none;gap:6px"><label class="btn sm ghost" style="margin:0;font-weight:700">${FIMG[id]?'Replace':'Upload'}<input type="file" accept="image/*" data-fimg="${id}" hidden></label>${FIMG[id]?`<button class="btn sm ghost" data-fimgrm="${id}" aria-label="Remove photo">×</button>`:''}</span></div>`).join('')}</div>`}
- if(S.pseg==='lib'){const q=(S.lq||'').toLowerCase(),r=LIB.filter(([n,g,eq])=>(!S.lg||g===S.lg)&&(!q||n.toLowerCase().includes(q)||eq.toLowerCase().includes(q))),nv=Object.values(LIBV).filter(v=>v&&!v.off).length;
+ if(S.pseg==='lib'){const q=(S.lq||'').toLowerCase(),inUse=new Set(Object.values(WO).flatMap(w=>(w.ex||[]).map(e=>e.n)).concat(JSON.stringify(PL).match(/"[^"]{3,}"/g).map(x=>x.slice(1,-1)))),miss=LIB.filter(([n])=>!vidOf({n})),r=(S.lmiss?miss.slice().sort((a,b)=>(inUse.has(b[0])?1:0)-(inUse.has(a[0])?1:0)):LIB).filter(([n,g,eq])=>(!S.lg||g===S.lg)&&(!q||n.toLowerCase().includes(q)||eq.toLowerCase().includes(q))),nv=LIB.length-miss.length,missUse=miss.filter(([n])=>inUse.has(n)).length;
   return `<div class="hello"><h1>Exercise library</h1><p>${LIB.length} exercises · ${nv} with demo videos</p></div>${seg}
   <div class="card"><p class="muted" style="margin:0"><b>Adding videos:</b> tap <b>Find on YouTube</b> (it opens short videos only), copy the link of one you like and tap <b>Paste link</b>. Or upload your own clip. Each video shows in every workout that uses that exercise.</p></div>
   <div class="card"><input data-lq value="${esc(S.lq||'')}" placeholder="Search by name, equipment or muscle" aria-label="Search exercises" autocomplete="off">
   <div class="tabs" style="margin-top:10px">${['All',...GROUPS].map(g=>`<button data-lg="${g==='All'?'':g}" aria-pressed="${(S.lg||'')===(g==='All'?'':g)}">${g}</button>`).join('')}</div>
+  <button class="chip" data-lmiss aria-pressed="${!!S.lmiss}" style="margin-top:8px">🎬 Missing a demo (${miss.length}, ${missUse} used in programs)</button>${S.lmiss?'<p class="small" style="margin:6px 0 0">Exercises your clients actually get are listed first.</p>':''}
   <div id="libfull">${libRows(r)}</div></div>
   <div class="card"><h2>Add your own exercise</h2><label for="nx">Name</label><input id="nx" placeholder="e.g. Kas glute bridge">
   <div class="grid2"><div><label for="ng">Category</label><select id="ng">${GROUPS.map(g=>`<option>${g}</option>`).join('')}</select></div><div><label for="ne">Muscles</label><input id="ne" placeholder="e.g. Glutes"></div></div>
@@ -1404,6 +1405,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.pbm){S.pbm=d.pbm;return render()}
  if(d.pbsel){const [k,n]=d.pbsel.split('|');const isC=k==='pbx',c=isC?byId(S.sub):byId(ME),all=pbList(c);let cur=((isC?c.pbx:S.upbx)||all.slice(0,4)).filter(x=>all.includes(x));cur=cur.includes(n)?cur.filter(x=>x!==n):[...cur,n];if(isC)c.pbx=cur;else S.upbx=cur;return render()}
  if(d.tab2){const [t,pg]=d.tab2.split('|');S.pg=pg;return go({tab:t})}
+ if('lmiss' in d){S.lmiss=!S.lmiss;return render()}
  if('bodyopen' in d){S.bodyOpen=1;return render()}
  if('dexaopen' in d){S.dexaOpen=1;return render()}
  if(d.ppose){S.ppose=d.ppose;return render()}
