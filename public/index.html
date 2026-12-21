@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{max-width:100%;overflow-x:hidden}body{position:relative}#view,.card,form,label,.ex,.row{min-width:0}#view{overflow-wrap:anywhere}input,select,textarea,button,canvas,img,video,iframe,svg{max-width:100%}input[type=file]{width:100%;font-size:14px;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{max-width:100%;overflow-x:hidden}body{position:relative}#view,.card,form,label,.ex,.row{min-width:0}#view{overflow-wrap:anywhere}input,select,textarea,button,canvas,img,video,iframe,svg{max-width:100%}input[type=file]{width:100%;font-size:14px;min-width:0}@media(max-width:700px){input,select,textarea{font-size:16px!important}}.app{width:100%;box-sizing:border-box}
 
 /* VOICE: a coach's app — warm, direct, motivating, evidence-based
    IDEA: a coach's daily clipboard: schedule, flags to action, then each client's file
@@ -583,6 +583,14 @@ function agrPage(){const c=byId(ME);return `<div class="hello"><h1>Your coaching
  <p class="small" style="margin:4px 0 8px">Signed ${dshort(T0)}. You\u2019ll find a copy under Progress any time.</p>
  <button class="btn full">Sign agreement</button></form>`}
 let SIGDRAW=false,SIGS=[];
+/* Keep the app inside the phone screen: if anything is wider than the screen, shrink it to fit. */
+window.__wide=[];
+function fitWidth(){try{const W=document.documentElement.clientWidth;if(document.documentElement.scrollWidth<=W+1&&document.body.scrollWidth<=W+1)return diag();
+ document.querySelectorAll('body *').forEach(e=>{const r=e.getBoundingClientRect();if(r.width>0&&r.right>W+1&&getComputedStyle(e).position!=='fixed'){__wide.push((e.tagName+'.'+(e.className||'')+'#'+(e.id||'')).slice(0,60)+' '+Math.round(r.right));e.style.maxWidth='100%';e.style.overflowX='hidden';e.style.boxSizing='border-box'}});__wide=__wide.slice(-12);diag()}catch(_){}}
+function diag(){if(!/diag/.test(location.search))return;let d=document.getElementById('diagbox');if(!d){d=document.createElement('pre');d.id='diagbox';d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:9999;margin:0;padding:8px;font:11px/1.35 monospace;background:#ff0;color:#000;white-space:pre-wrap;max-height:45vh;overflow:auto';document.body.appendChild(d)}
+ const vv=window.visualViewport||{};d.textContent=`screen ${screen.width}x${screen.height} dpr ${devicePixelRatio}\ninner ${innerWidth} client ${document.documentElement.clientWidth} scroll ${document.documentElement.scrollWidth}/${document.body.scrollWidth}\nvv ${Math.round(vv.width||0)} scale ${vv.scale}\napp ${Math.round(($('#appRoot')||document.body).getBoundingClientRect().width)}\nwide: ${__wide.join(' | ')||'none'}\n${navigator.userAgent}`}
+addEventListener('resize',()=>setTimeout(fitWidth,100));
+
 function sigInit(){const cv=document.getElementById('sigpad');if(!cv||cv._ok)return;cv._ok=1;const x=cv.getContext('2d');x.lineWidth=3;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#1d1030';
  const paint=()=>{x.clearRect(0,0,cv.width,cv.height);SIGS.forEach(st=>{x.beginPath();st.forEach(([a,b],k)=>k?x.lineTo(a,b):x.moveTo(a,b));x.stroke()});cv._ink=SIGS.reduce((n,st)=>n+st.length,0)};paint();
  const pt=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
@@ -1187,7 +1195,7 @@ function render(){for(const k in charts)delete charts[k];document.body.className
  else if(S.fView)h=fPage();
  else if(S.cyView&&isF(byId(ME)))h=cyPage();
  else h={today:uToday,workout:uWorkout,food:uFood,progress:uProgress,chat:()=>thread(ME,true),chal:()=>board(ME)}[S.tab]();
- view.innerHTML=h;setTimeout(sigInit,0);
+ view.innerHTML=h;setTimeout(sigInit,0);setTimeout(fitWidth,60);
  $('#nav').innerHTML=navItems().map(([k,l,ic,b])=>`<button data-tab="${k}" aria-current="${S.tab===k&&!(S.mode==='coach'&&sub())?'page':'false'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[ic]}</svg>${l}${b?`<span class="badge">${b}</span>`:''}</button>`).join('');
  drawCharts();const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight;if(typeof scheduleSave==='function')scheduleSave()}
 const CLR={sub:null,thread:null,lead:null,onb:null,edit:null,book:false,build:null};
