@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 body .btn[data-back],body .btn[data-xwback],body .btn[data-fclose],body .btn[data-impx]{background:var(--brand);color:var(--on);border:0;font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);position:sticky;top:10px;z-index:6}
 .vthumb{flex:none;width:58px;height:44px;border-radius:10px;border:2px solid var(--brand);background:var(--brand);color:#fff;position:relative;overflow:hidden;padding:0;cursor:pointer}
 .vthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}.vthumb span{position:relative;font-size:18px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6)}
@@ -984,7 +984,7 @@ function cForms(seg){const fk=S.fkey;
 const AUTO_ONB=['program','habits','meal','measure','terms','welcome'];
 function cPrograms(){const seg=`<div class="tabs"><button data-pseg="w" aria-pressed="${S.pseg==='w'||!S.pseg}">Workouts (${Object.keys(WO).length})</button><button data-pseg="lib" aria-pressed="${S.pseg==='lib'}">Exercise library (${LIB.length})</button><button data-pseg="foods" aria-pressed="${S.pseg==='foods'}">Food photos</button><button data-pseg="forms" aria-pressed="${S.pseg==='forms'}">Forms</button><button data-pseg="setup" aria-pressed="${S.pseg==='setup'}">New client setup</button></div>`;
  if(S.pseg==='forms')return cForms(seg);
- if(S.pseg==='setup')return `<div class="hello"><h1>New client setup</h1><p>What happens automatically when you add an Online or Hybrid client</p></div>${seg}${setupCard()}${agrEditor()}`;
+ if(S.pseg==='setup')return `<div class="hello"><h1>New client setup</h1><p>What happens automatically when you add an Online or Hybrid client</p></div>${seg}${setupCard()}${stepsCoachCard()}${agrEditor()}`;
  if(S.pseg==='foods'){const n=Object.keys(FOODS).filter(k=>FIMG[k]||FIMG0[k]).length;return `<div class="hello"><h1>Food photos</h1><p>${n} of ${Object.keys(FOODS).length} foods have a photo. The rest show an emoji.</p></div>${seg}
   <div class="card"><p class="muted" style="margin:0">These pictures show next to each food in clients\u2019 meal plans and food logs. Most were made in Canva to match your brand. To change one, make a square image in Canva, download it as PNG or JPG and upload it here. One upload updates every client.</p></div>
   <div class="card">${Object.keys(FOODS).map(id=>`<div class="ex row"><div class="row" style="justify-content:flex-start">${fthumb(id,48)}<div><b>${esc((FOODS[id]||['Food'])[0])}</b><br><span class="small">${esc(FOODS[id][1])}${FIMG[id]?' · your photo':FIMG0[id]?' · Canva photo':' · emoji'}</span></div></div><span class="wrap" style="flex:none;gap:6px"><label class="btn sm ghost" style="margin:0;font-weight:700">${FIMG[id]?'Replace':'Upload'}<input type="file" accept="image/*" data-fimg="${id}" hidden></label>${FIMG[id]?`<button class="btn sm ghost" data-fimgrm="${id}" aria-label="Remove photo">×</button>`:''}</span></div>`).join('')}</div>`}
@@ -1102,7 +1102,7 @@ function cyStrip(cs){let o='';for(let i=0;i<28;i++){const d=addD(T0,i),k=iso(d),
  return `<div style="display:flex;gap:2px;align-items:flex-end;margin:12px 0 4px">${o}</div><div class="row small" style="color:#e6dcff"><span>Today</span><span>4 weeks</span></div>`}
 function uToday(){const c=byId(ME),wid=wOn(c,T0),w=WO[wid],mon=addD(T0,-((T0.getDay()+6)%7));
  return `<div class="hello row"><div><h1>Hey ${esc(first(c.name))} 👋</h1><p>${dstr(T0)}</p></div><button class="avbtn" data-avedit aria-label="Change profile picture">${avHTML(c,60)}<span class="avcam">Edit</span></button></div>
- ${pushCard()}${(()=>{const t=sumM(c.plan.flatMap(m=>m[1])),e=sumM(S.flog.flat().filter(x=>x.ok).map(x=>[x.f,x.g])),sh=c.habits.find(h=>h.goal&&h.goal.type==='steps'),items=[
+ ${pushCard()}${isIOS&&STSC.url&&!(c.sth||{})[iso(T0)]?(stDone()?(new Date().getHours()>=12?`<a class="card row" href="${stRun()}" style="text-decoration:none;color:inherit;border-color:var(--fol)"><span><b>🔄 Sync today\u2019s steps</b><br><span class="small">One tap. It also syncs by itself at 9 pm.</span></span><span class="btn sm">Sync</span></a>`:''):`<button class="card row" data-tab2="progress|steps" style="width:100%;text-align:left;border-color:var(--fol)"><span><b>👟 Turn on automatic steps</b><br><span class="small">1-minute setup. No more typing steps in.</span></span><span class="btn sm">Set up</span></button>`):''}${(()=>{const t=sumM(c.plan.flatMap(m=>m[1])),e=sumM(S.flog.flat().filter(x=>x.ok).map(x=>[x.f,x.g])),sh=c.habits.find(h=>h.goal&&h.goal.type==='steps'),items=[
   ['Hit your nutrition goal',`${r0(e.kcal)} / ${r0(t.kcal)} kcal`,e.kcal/t.kcal,e.kcal>=t.kcal*0.95,'food'],['Drink your water',`${S.water.toFixed(2)} / ${WG(c)} L`,S.water/WG(c),S.water>=WG(c),'today'],
   ...(w?[[w.name,S.sum&&S.sum.wid===wid?'Completed':'Your scheduled workout',S.sum&&S.sum.wid===wid?1:0,!!(S.sum&&S.sum.wid===wid),'workout']]:[]),
   ...(sh?[['Hit 10,000 steps',`${S.steps.toLocaleString()} steps`,S.steps/10000,S.steps>=10000,'today']]:[]),
@@ -1251,17 +1251,41 @@ function photosTab(c,coach){const P=allPics(c),poses=['Front','Side','Back'];con
  ${cmp.length?`<div class="card"><h2>Before and now</h2>${cmp.map(([po,a,b])=>`<p class="small" style="margin:8px 0 4px"><b>${po}</b> · ${dsh(a.d)} → ${dsh(b.d)}</p><div class="grid2"><img src="${a.url}" alt="${po} ${dsh(a.d)}" class="pimg"><img src="${b.url}" alt="${po} ${dsh(b.d)}" class="pimg"></div>`).join('')}</div>`:''}
  ${dates.length?dates.slice().reverse().map(d=>`<div class="card"><div class="row"><h2 style="font-size:18px">${dsh(d)}</h2></div><div class="pgrid">${P.filter(p=>p.d===d).map(p=>`<figure style="margin:0;position:relative"><img src="${p.url}" alt="${p.pose} ${dsh(d)}" class="pimg"><figcaption class="small">${p.pose}</figcaption>${(coach?(c.cpics||[]).includes(p):(c.pics||[]).includes(p))?`<button class="btn x" data-picrm="${c.id}|${coach?1:0}|${esc(p.url)}" aria-label="Delete photo" style="position:absolute;top:4px;right:4px">×</button>`:''}</figure>`).join('')}</div></div>`).join(''):`<div class="card"><p class="muted" style="margin:0">No photos yet. ${coach?'Photos from the first session and any the client adds show here.':'Lex takes your first ones at your first session.'}</p></div>`}`}
 function stepsTab(c,coach){const H=c.sth||{},days=[...Array(28)].map((_,i)=>iso(addD(T0,-27+i))),vals=days.map(d=>H[d]||0),wk=vals.slice(-7),avg=Math.round(wk.reduce((a,b)=>a+b,0)/7),hit=wk.filter(v=>v>=10000).length;
- return `<div class="card"><div class="row"><h2>Steps</h2><span class="tag">${avg.toLocaleString()} a day this week</span></div>
+ return `${!coach&&isIOS&&STSC.url&&!stDone()?appsCard(c):''}<div class="card"><div class="row"><h2>Steps</h2><span class="tag">${avg.toLocaleString()} a day this week</span></div>
  ${chart('st'+(coach?'c':'u'),vals,days.map(d=>dsh(d)),'var(--fol)','')}
  <p class="small" style="margin:6px 0 0">10,000+ on ${hit} of the last 7 days${H[iso(T0)]?` · today ${(+H[iso(T0)]).toLocaleString()}`:''}</p>
- ${coach?'':`<form id="stepf" class="row" style="gap:8px;margin-top:10px"><input type="number" inputmode="numeric" id="st-n" placeholder="Today\u2019s steps" value="${H[iso(T0)]||''}" aria-label="Today's steps"><button class="btn" style="flex:none">Save</button></form>`}</div>
- ${coach?'':appsCard(c)}`}
-function appsCard(c){const t=S.stok;return `<div class="card"><h2>Connected apps</h2>
- <div class="ex"><div class="row"><b>Apple Health & Apple Watch (iPhone)</b><span class="tag ${(c.sth||{})[iso(T0)]&&c._stsrc==='apple'?'good':''}">${S.stok?'Link ready':'Set up once'}</span></div>
- <p class="small" style="margin:4px 0 8px">Your steps send to the app automatically every evening using the free Shortcuts app on your iPhone. Your Apple Watch steps are included because they\u2019re saved in Apple Health.</p>
- ${t?`<ol class="small" style="margin:0 0 8px;padding-left:18px;line-height:1.6"><li>Open <b>Shortcuts</b> → <b>Automation</b> → <b>+</b> → <b>Time of Day</b>: 9:00 pm, Daily, <b>Run Immediately</b>.</li><li>Add action <b>Find Health Samples</b>: Type <b>Steps</b>, Start Date <b>is today</b>.</li><li>Add action <b>Calculate Statistics</b>: <b>Sum</b> of Health Samples.</li><li>Add action <b>URL</b> and paste your link below, then tap at the end and insert the <b>Statistics Result</b> variable.</li><li>Add action <b>Get Contents of URL</b>. Done.</li></ol>
-  <p class="small" style="margin:0 0 4px">Your personal link (keep it private):</p><input readonly value="${esc(t)}" onclick="this.select()" style="font-size:12px"><button class="btn sm ghost" data-stcopy style="margin-top:6px">Copy link</button>`:`<button class="btn full" data-stlink>Set up step syncing</button>`}</div>
- <div class="ex"><b>Android (Samsung Health, Google Fit, Fitbit, Garmin)</b><p class="small" style="margin:4px 0 0">Phone browsers can\u2019t read these apps directly, so type in your steps above each evening. It takes 5 seconds.</p></div></div>`}
+ ${coach?'':`${isIOS&&STSC.url?'<details style="margin-top:8px"><summary class="small" style="cursor:pointer">Add steps by hand instead</summary>':''}<form id="stepf" class="row" style="gap:8px;margin-top:10px"><input type="number" inputmode="numeric" id="st-n" placeholder="Today\u2019s steps" value="${H[iso(T0)]||''}" aria-label="Today's steps"><button class="btn" style="flex:none">Save</button></form>${isIOS&&STSC.url?'</details>':''}`}</div>
+ ${coach?`<div class="card"><p class="small" style="margin:0">${Object.keys(c.sth||{}).length?`Last steps received ${dsh(Object.keys(c.sth).sort().at(-1))}${c._stsrc==='apple'?' · syncing automatically from Apple Health':''}.`:`No steps yet. ${esc(first(c.name))} turns on automatic steps in their Progress → Steps tab.`}</p></div>`:(isIOS&&STSC.url&&!stDone()?'':appsCard(c))}`}
+let STSC={url:'',name:'FlexWithLex Steps'};
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(_){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
+const stDone=()=>lsGet('fwl_st_on')==='1';
+const stRun=()=>'shortcuts://run-shortcut?name='+encodeURIComponent(STSC.name||'FlexWithLex Steps')+'&x-success='+encodeURIComponent(location.origin+'/?synced=1');
+function stCode(){if(S.stcode)return Promise.resolve(S.stcode);if(!window.REAL)return Promise.resolve('demo-code');return REAL.admin('stepToken',{}).then(r=>{if(r.error)throw new Error(r.error);const m=String(r.url).match(/t=([a-f0-9]{32})/);S.stcode=m?m[1]:'';S.stok=r.url;return S.stcode})}
+function appsCard(c){const ios=isIOS,ready=!!STSC.url,on=stDone(),today=(c.sth||{})[iso(T0)];
+ const step=(n,t,body,done)=>`<div class="ex" style="display:flex;gap:10px;align-items:flex-start"><span class="badge" style="position:static;min-width:26px;height:26px;display:inline-grid;place-items:center;background:${done?'var(--ok)':'var(--brand)'}">${done?'✓':n}</span><div style="flex:1;min-width:0"><b>${t}</b>${body}</div></div>`;
+ if(!ios)return `<div class="card"><h2>Automatic steps</h2><p class="small" style="margin:0">Automatic syncing works on iPhone with Apple Health and Apple Watch. Android phones can\u2019t share steps with web apps yet, so add yours above. Lex is working on a fix.</p></div>`;
+ if(!ready)return `<div class="card"><h2>Automatic steps</h2><p class="small" style="margin:0">Lex is setting up automatic step syncing from Apple Health. You\u2019ll see a simple 3-tap setup here soon. Until then, add your steps above.</p></div>`;
+ if(on)return `<div class="card"><div class="row"><h2>Automatic steps</h2><span class="tag good">On</span></div><p class="small" style="margin:0 0 8px">Your iPhone sends your Apple Health steps (including Apple Watch) every evening.${today?` Today so far: <b>${(+today).toLocaleString()}</b>.`:''}</p>
+  <a class="btn full" href="${stRun()}">🔄 Sync now</a><button class="btn sm ghost" data-stredo style="margin-top:8px">Set up again</button></div>`;
+ return `<div class="card"><h2>Turn on automatic steps</h2><p class="small" style="margin:0 0 8px">One-minute setup, then your steps send by themselves every evening. Your Apple Watch steps are included.</p>
+ ${step(1,'Copy your code',`<br><button class="btn sm" data-stcode style="margin-top:6px">${S.stcode?'✓ Copied · copy again':'Copy my code'}</button>`,!!S.stcode)}
+ ${step(2,'Add the FlexWithLex shortcut',`<p class="small" style="margin:2px 0 6px">Tap below, then <b>Add Shortcut</b>. When it asks for your code, paste it.</p><a class="btn sm${S.stcode?'':' ghost'}" href="${esc(STSC.url)}" target="_blank" rel="noopener" data-stadd>Add shortcut</a>`,!!S.stadded)}
+ ${step(3,'Turn on daily sync',`<p class="small" style="margin:2px 0 6px">In the <b>Shortcuts</b> app: <b>Automation</b> → <b>+</b> → <b>Time of Day</b> → 9:00 pm, <b>Daily</b>, <b>Run Immediately</b> → <b>Next</b> → pick <b>${esc(STSC.name)}</b> → <b>Done</b>.</p><div class="wrap"><a class="btn sm ghost" href="shortcuts://">Open Shortcuts</a><a class="btn sm" href="${stRun()}" data-stfin>Test it now</a></div>`,false)}
+ <p class="small" style="margin:8px 0 0">The test sends today\u2019s steps and brings you back here. If it works you\u2019re done.</p></div>`}
+function stepsCoachCard(){return `<div class="card"><div class="row"><h2>Automatic steps (iPhone)</h2>${STSC.url?'<span class="tag good">Live for clients</span>':'<span class="tag hot">Needs your shortcut link</span>'}</div>
+ <p class="small" style="margin:0 0 6px">Apple Health can only be read by an app on the iPhone, so steps come in through Apple\u2019s free Shortcuts app. Build the shortcut once on your iPhone (about 5 minutes), share it, and paste the link here. Each client then does a 3-tap setup in their Progress → Steps tab.</p>
+ <details${STSC.url?'':' open'}><summary class="small" style="cursor:pointer;font-weight:700">How to build it (once)</summary><ol class="small" style="padding-left:18px;line-height:1.65;margin:6px 0">
+ <li>Shortcuts app → <b>+</b>. Name it <b>${esc(STSC.name)}</b>.</li>
+ <li>Add <b>Text</b>. Type <b>CODE</b> in it.</li>
+ <li>Add <b>Find Health Samples</b>: Type <b>Steps</b>, filter <b>Start Date is today</b>.</li>
+ <li>Add <b>Calculate Statistics</b>: <b>Sum</b> of <b>Health Samples</b>.</li>
+ <li>Add <b>URL</b> and type <b>${esc((window.REAL&&REAL.url?REAL.url:'https://wfpfsqaosjzugtgrhstl.supabase.co')+'/functions/v1/steps?t=')}</b>, then insert the <b>Text</b> variable, type <b>&amp;s=</b>, then insert <b>Statistics Result</b>.</li>
+ <li>Add <b>Get Contents of URL</b>.</li>
+ <li>Tap the <b>ⓘ</b> → <b>Set Up Import Questions</b>: turn on the <b>Text</b> action and write “Paste your FlexWithLex code”. Then remove the word CODE from the Text action.</li>
+ <li>Tap <b>Share</b> → <b>Copy iCloud Link</b>, and paste it below.</li></ol></details>
+ <label for="sc-url">Shortcut iCloud link</label><input id="sc-url" placeholder="https://www.icloud.com/shortcuts/…" value="${esc(STSC.url)}">
+ <label for="sc-name">Shortcut name (exactly as in Shortcuts)</label><input id="sc-name" value="${esc(STSC.name)}">
+ <button class="btn full" data-scsave style="margin-top:10px">Save</button></div>`}
 function progressView(c,coach){const T=coach?(S.cpg||'body'):(S.pg||'body'),tabs=[['body','Body'],['photos','Photos'],['lifts','Lifts'],['steps',coach?'Steps':'Steps & apps']];
  const bar=`<div class="tabs">${tabs.map(([k,l])=>`<button data-${coach?'cpg':'pg'}="${k}" aria-pressed="${T===k}">${l}</button>`).join('')}</div>`;
  return bar+(T==='photos'?photosTab(c,coach):T==='lifts'?pbCard(c,coach):T==='steps'?stepsTab(c,coach):bodyTab(c,coach))}
@@ -1405,6 +1429,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.pbm){S.pbm=d.pbm;return render()}
  if(d.pbsel){const [k,n]=d.pbsel.split('|');const isC=k==='pbx',c=isC?byId(S.sub):byId(ME),all=pbList(c);let cur=((isC?c.pbx:S.upbx)||all.slice(0,4)).filter(x=>all.includes(x));cur=cur.includes(n)?cur.filter(x=>x!==n):[...cur,n];if(isC)c.pbx=cur;else S.upbx=cur;return render()}
  if(d.tab2){const [t,pg]=d.tab2.split('|');S.pg=pg;return go({tab:t})}
+ if('stcode' in d){stCode().then(code=>{navigator.clipboard.writeText(code).then(()=>toast('Code copied. Now tap Add shortcut')).catch(()=>{prompt('Copy your code',code)});render()}).catch(e=>toast(e.message||'Try again'));return}
+ if('stadd' in d){S.stadded=1;setTimeout(render,300);return}
+ if('stfin' in d){lsSet('fwl_st_on','1');return}
+ if('stredo' in d){lsSet('fwl_st_on','');S.stadded=0;return render()}
+ if('scsave' in d){const u=$('#sc-url').value.trim();if(u&&!/^https:\/\/(www\.)?icloud\.com\/shortcuts\//.test(u))return toast('Paste the iCloud link from Share → Copy iCloud Link');STSC.url=u;STSC.name=$('#sc-name').value.trim()||'FlexWithLex Steps';toast(u?'Saved. Clients can now turn on automatic steps':'Saved');return render()}
  if('lmiss' in d){S.lmiss=!S.lmiss;return render()}
  if('bodyopen' in d){S.bodyOpen=1;return render()}
  if('dexaopen' in d){S.dexaOpen=1;return render()}
@@ -2043,7 +2072,7 @@ function buildDocs(){const d={};
   d.state=clean({leads:S.leads,sched:S.sched,tpl:S.tpl,auto:S.auto,autolog:S.autolog,done:S.done,ah:S.ah});
   const lb={};S.chals.forEach(ch=>{lb[ch.id]=ch.members.map(id=>byId(id)).filter(Boolean).map(c=>({id:c.id,n:first(c.name)+' '+((c.name.split(' ')[1]||'')[0]||'')+'.',p:(S.pts[c.id]||0)-(ch.base[c.id]||0),ava:c.ava||null,avc:c.avc||null}))});
   const cf={};Object.keys(FOODS).filter(k=>/^c\d/.test(k)).forEach(k=>cf[k]={f:FOODS[k],br:BR[k]||null,sv:SV[k]||null});
-  d.shared=clean({agr:AGR,fimg:FIMG,forms:S.forms,wo:WO,chals:S.chals,onb:ONB,libv:LIBV,foods:cf,lb});
+  d.shared=clean({stsc:STSC,agr:AGR,fimg:FIMG,forms:S.forms,wo:WO,chals:S.chals,onb:ONB,libv:LIBV,foods:cf,lb});
   C.forEach(c=>{const o={};for(const k in c)if(!LOGK.includes(k))o[k]=c[k];d['c:'+c.id]={email:c.email||null,data:clean(o)}});
  }else{const c=byId(ME);const cf={};Object.keys(FOODS).filter(k=>/^c\d/.test(k)).forEach(k=>cf[k]={f:FOODS[k],br:BR[k]||null,sv:SV[k]||null});
   d.logs=clean({fa:c.fa||null,hh:S.hh||{},cyl:c.cyl||null,sex:c.sex||null,ci:c.ci||null,cih:c.cih||[],sig:c.sig||null,lh:c.lh||{},pics:c.pics||[],udexa:c.udexa||[],photo:c.photo||null,ava:c.ava||null,avc:c.avc||null,avSet:true,meas:c.meas.filter(m=>m.src==='client'),lastWorkout:c.lastWorkout||null,rpe:c.rpe,pb:c.pb||null,lifts:c.lifts||{},pts:S.pts[ME]||0,
@@ -2087,7 +2116,7 @@ function confirmBox(c){if(S._rmok===c.id){S._rmok=null;return true}S._rmok=c.id;
 function applyBoot(B){
  if(window.__URLS)for(const p in window.__URLS)URLMAP[window.__URLS[p]]='sb://'+p;
  SESS.length=0;S.sched=[];S.leads=[];S.feed=[];S.autolog=[];S.done={};S.chals=[];S.msgs={};S.pts={};S.checkins=[];S.sum=null;S.steps=0;S.water=0;S.hdone={};S.recent=[];S.fbonus=false;S.ah=false;
- const sh=B.shared||{};if(sh.agr)AGR=Object.assign(AGR,sh.agr);if(sh.forms)S.forms=sh.forms;for(const k in FORMS)if(!S.forms[k])S.forms[k]=JSON.parse(JSON.stringify(FORMS[k]));if(!S.forms.welcome.q.some(q=>q.id==='ob_why'))S.forms.welcome=JSON.parse(JSON.stringify(FORMS.welcome));['mealplan','phase','feedback'].forEach(k=>{if(!S.forms[k]||S.forms[k].v!==FORMS[k].v)S.forms[k]=JSON.parse(JSON.stringify(FORMS[k]))});if(sh.fimg)Object.assign(FIMG,sh.fimg);if(sh.wo){for(const k in WO)delete WO[k];Object.assign(WO,sh.wo)}addExtras();if(Array.isArray(sh.onb)&&sh.onb.length){ONB.length=0;sh.onb.forEach(x=>ONB.push(x))}
+ const sh=B.shared||{};if(sh.agr)AGR=Object.assign(AGR,sh.agr);if(sh.stsc)STSC=Object.assign(STSC,sh.stsc);if(sh.forms)S.forms=sh.forms;for(const k in FORMS)if(!S.forms[k])S.forms[k]=JSON.parse(JSON.stringify(FORMS[k]));if(!S.forms.welcome.q.some(q=>q.id==='ob_why'))S.forms.welcome=JSON.parse(JSON.stringify(FORMS.welcome));['mealplan','phase','feedback'].forEach(k=>{if(!S.forms[k]||S.forms[k].v!==FORMS[k].v)S.forms[k]=JSON.parse(JSON.stringify(FORMS[k]))});if(sh.fimg)Object.assign(FIMG,sh.fimg);if(sh.wo){for(const k in WO)delete WO[k];Object.assign(WO,sh.wo)}addExtras();if(Array.isArray(sh.onb)&&sh.onb.length){ONB.length=0;sh.onb.forEach(x=>ONB.push(x))}
  if(sh.libv)Object.assign(LIBV,sh.libv);if(sh.chals)S.chals=sh.chals;
  const addFoods=cf=>{for(const k in (cf||{})){const x=cf[k];FOODS[k]=x.f;if(x.br)BR[k]=x.br;if(x.sv)SV[k]=x.sv}};addFoods(sh.foods);
  C.length=0;const logsBy={};(B.logs||[]).forEach(l=>logsBy[l.client_id]=l.data||{});
@@ -2107,7 +2136,7 @@ function applyBoot(B){
  if(B.role!=='coach'){const me=byId(ME);if(me&&agrNeeded(me))S.agrView=1;const fd=me?formsDue(me):[];S.fView=fd.includes('welcome')?'welcome':null}
  const who=document.getElementById('whoami');if(who)who.textContent=B.role==='coach'?'Coach':'';
  if(window.__MOCK_SB)window.__dbg=x=>eval(x);
- if(window.REAL&&!window.__MOCK_SB)pushCheck().then(()=>render());setTimeout(()=>{openFromUrl(location.href);if(location.search.includes('chat='))history.replaceState(null,'','/')},0);
+ if(window.REAL&&!window.__MOCK_SB)pushCheck().then(()=>render());if(/synced=1/.test(location.search)){lsSet('fwl_st_on','1');setTimeout(()=>{toast('Steps synced ✓');loadSteps();history.replaceState(null,'','/')},400)}setTimeout(()=>{openFromUrl(location.href);if(location.search.includes('chat='))history.replaceState(null,'','/')},0);
  LOADED=true;loadSteps();const d=buildDocs();for(const k in d)SAVED[k]=JSON.stringify(d[k]);setSave('All changes saved ✓')}
 window.__onMessage=(m)=>{if(!m||!m.client_id)return;if(S.mode==='coach'&&m.sender==='coach')return;if(S.mode==='client'&&m.sender==='client')return;
  (S.msgs[m.client_id]=S.msgs[m.client_id]||[]).push([m.sender==='coach'?'me':'them',m.body,new Date(m.created_at).toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'})]);
