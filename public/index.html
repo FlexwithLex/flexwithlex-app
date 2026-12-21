@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{max-width:100%;overflow-x:hidden}body{position:relative}#view,.card,form,label,.ex,.row{min-width:0}#view{overflow-wrap:anywhere}input,select,textarea,button,canvas,img,video,iframe,svg{max-width:100%}input[type=file]{width:100%;font-size:14px;min-width:0}@media(max-width:700px){input,select,textarea{font-size:16px!important}}.app{width:100%;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{max-width:100%;overflow-x:hidden}body{position:relative}#view,.card,form,label,.ex,.row{min-width:0}#view{overflow-wrap:anywhere}input,select,textarea,button,canvas,img,video,iframe,svg{max-width:100%}input[type=file]{width:100%;font-size:14px;min-width:0}@media(max-width:700px){input,select,textarea{font-size:16px!important}}
 
 /* VOICE: a coach's app — warm, direct, motivating, evidence-based
    IDEA: a coach's daily clipboard: schedule, flags to action, then each client's file
@@ -1185,7 +1185,7 @@ const view=$('#view');
 function navItems(){return S.mode==='coach'?[['today','Today','home',alerts().length],['clients','Clients','users'],['programs','Programs','list'],['chat','Messages','chat',Object.values(S.unread||{}).reduce((a,b)=>a+b,0)],['chal','Challenge','trophy']]
  :[['today','Today','home'],['workout','Workout','dumb'],['food','Food','food'],['progress','Progress','chart'],['chat','Chat','chat',Object.values(S.unread||{}).reduce((a,b)=>a+b,0)],...(S.chals.some(x=>x.members.includes(ME))?[['chal','Challenge','trophy']]:[])]}
 const sub=()=>S.thread||S.sub||S.lead||S.onb||S.edit||S.book||S.build;
-function render(){for(const k in charts)delete charts[k];document.body.className=S.mode;S.unread=S.unread||{};if(S.mode==='coach'&&S.thread)delete S.unread[S.thread];if(S.mode!=='coach'&&S.tab==='chat')S.unread={};
+function render(){for(const k in charts)delete charts[k];document.body.className=S.mode==='coach'?'coach':'cli';S.unread=S.unread||{};if(S.mode==='coach'&&S.thread)delete S.unread[S.thread];if(S.mode!=='coach'&&S.tab==='chat')S.unread={};
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));
  let h;
  if(S.mode!=='coach'&&S.tab==='chal'&&!S.chals.some(x=>x.members.includes(ME)))S.tab='today';
