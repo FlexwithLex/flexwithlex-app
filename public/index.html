@@ -1185,7 +1185,7 @@ function cChal(){const f=S.chform;
  ${form}`}
 
 /* ---------- client views (as Mia) ---------- */
-function wCard(c){const lw=lastW(c),wd=wDays(c),due=!lw||wd>=WTD,td=lw&&lw.date===iso(T0);
+function wCard(c){const lw=lastW(c),wd=wDays(c),td=lw&&lw.date===iso(T0),due=!lw||wd>=WTD||(T0.getDay()===1&&!td);
  return `<div class="card"${due?' style="border-color:var(--warn);background:var(--warnBg)"':''}><div class="row"><div><h2 style="margin:0">${due?'Time for a weigh-in ⚖️':'Weight'}</h2><span class="small">${lw?`${lw.weight} kg · ${td?'logged today':wd+' day'+(wd===1?'':'s')+' ago'}`:'No weigh-ins yet'}</span></div><button class="btn sm${due?'':' ghost'}" data-wq>${td?'Update':'Log weight'}</button></div>
  ${S.wq?`<div class="addbox"><label for="wq">Today\u2019s weight (kg)</label><input id="wq" type="number" inputmode="decimal" step="0.1" value="${td?lw.weight:''}" placeholder="${lw?lw.weight:'e.g. 68.5'}"><p class="small" style="margin:4px 0 8px">Best first thing in the morning, after the bathroom and before food or drink. Day-to-day changes are normal; Lex looks at the weekly trend.</p><button class="btn full" data-wsave>Save</button></div>`:''}</div>`}
 function cyToday(c){const cs=cycStats(c),cl=c.cyl||{};
@@ -1229,7 +1229,7 @@ function uToday(){const c=byId(ME),wid=wOn(c,T0),w=WO[wid],dnT=wlogOn(c,iso(T0))
   ['Hit your nutrition goal',`${r0(e.kcal)} / ${r0(t.kcal)} kcal`,e.kcal/t.kcal,e.kcal>=t.kcal*0.95,'food'],['Drink your water',`${S.water.toFixed(2)} / ${WG(c)} L`,S.water/WG(c),S.water>=WG(c),'today'],
   ...(w||dnT.length?[[dnT.length?dnT.map(k=>WO[k].name).join(' + '):w.name,dnT.length?'Completed':'Or pick another workout',dnT.length?1:0,!!dnT.length,'workout']]:[]),
   ...(sh?[['Hit 10,000 steps',`${S.steps.toLocaleString()} steps`,S.steps/10000,S.steps>=10000,'today']]:[]),
-  ...(wDays(c)>=WTD||!lastW(c)?[['Log your weight',lastW(c)?wDays(c)+' days since your last weigh-in':'No weigh-ins yet',0,false,'wq']]:[]),
+  ...(T0.getDay()===1?(d=>[['Track your weight',d?`Monday weigh-in done \u00b7 ${lastW(c).weight} kg`:'Monday weigh-in, best before breakfast',d?1:0,d,'wq']])((lastW(c)||{}).date===iso(T0)):wDays(c)>=WTD||!lastW(c)?[['Log your weight',lastW(c)?wDays(c)+' days since your last weigh-in':'No weigh-ins yet',0,false,'wq']]:[]),
   ...(T0.getDay()===4?[['Thursday check-in form',c.ciDone?'Sent':'Due today',c.ciDone?1:0,!!c.ciDone,'ciform']]:[])];
   return `<div class="card"><div class="row"><h2>Things to do today</h2><span class="tag">${items.filter(x=>x[3]).length}/${items.length}</span></div>${items.map(([l,sub,p,dn,tab])=>`<button class="todo" ${tab==='ciform'?'data-ciform':tab==='wq'?'data-wq':`data-tab="${tab}"`}><span class="ring${dn?' done':''}">${dn?'✓':''}</span><span><b>${esc(l)}</b><br><span class="small">${sub}</span>${!dn&&p>0?`<span class="meter" style="margin-top:4px"><i style="width:${Math.min(100,p*100)}%"></i></span>`:''}</span></button>`).join('')}</div>`})()}
  ${S.avedit?avEditor(c):''}
