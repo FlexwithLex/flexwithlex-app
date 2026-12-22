@@ -1,0 +1,1 @@
+-- 007: check-in messages only go to clients who have signed in at least once. Applied 22 Dec 2026 as checkin_auto_only_signed_in_clients (adds: join auth.users u on u.id=c.user_id and u.last_sign_in_at is not null).

@@ -842,13 +842,13 @@ function onbView(){const o=S.onb;const ch=(k,opts)=>`<div class="wrap">${opts.ma
  <button class="btn full" style="margin-top:14px">${app?'Add client & create invite':'Add client & build plan'}</button></form>`}
 
 function profile(){const c=byId(S.sub),f=first(c.name);
- const tabs=['overview','measurements','onboarding','sessions','calendar','habits','training','nutrition','forms',...(isF(c)?['cycle']:[]),'details'];if(S.ptab==='cycle'&&!isF(c))S.ptab='overview';let body='';
- if(S.ptab==='overview'){const _bd=inviteCard(c)+(c.planDoc&&c.planDoc.sent!==false?'':`<div class="card row"><div><h2 style="margin:0">Meal plan PDF</h2><span class="small">${c.planDoc?'Attached, not sent yet':'Attach the PDF and it becomes their tick-off food list'}</span></div><button class="btn sm ghost" data-ptab="nutrition">${c.planDoc?'Check and send':'Add PDF'}</button></div>`)+`<div class="card row" style="border-color:var(--brand)"><div><h2 style="margin:0">Program, macros & meal plan</h2><span class="small">${c.onb.program&&c.onb.meal?'Rebuild from their latest answers and your brief':'Build everything in one go, then approve'}</span></div><button class="btn sm" data-build="${c.id}">${c.onb.program&&c.onb.meal?'Rebuild':'Build plan'}</button></div>`;const avgS=c.steps.length?Math.round(c.steps.reduce((x,y)=>x+y)/c.steps.length):0,ch=c.w.length>1?+(c.w.at(-1)-c.w[0]).toFixed(1):0;
+ const f2=c.type==='Face to Face',tabs=['overview','measurements','onboarding','sessions','calendar',...(f2?[]:['habits']),'training',...(f2?[]:['nutrition','forms']),...(isF(c)&&!f2?['cycle']:[]),'details'];if(!tabs.includes(S.ptab))S.ptab='overview';let body='';
+ if(S.ptab==='overview'){const _bd=(f2?'':inviteCard(c))+(f2||(c.planDoc&&c.planDoc.sent!==false)?'':`<div class="card row"><div><h2 style="margin:0">Meal plan PDF</h2><span class="small">${c.planDoc?'Attached, not sent yet':'Attach the PDF and it becomes their tick-off food list'}</span></div><button class="btn sm ghost" data-ptab="nutrition">${c.planDoc?'Check and send':'Add PDF'}</button></div>`)+`<div class="card row" style="border-color:var(--brand)"><div><h2 style="margin:0">Program, macros & meal plan</h2><span class="small">${c.onb.program&&c.onb.meal?'Rebuild from their latest answers and your brief':'Build everything in one go, then approve'}</span></div><button class="btn sm" data-build="${c.id}">${c.onb.program&&c.onb.meal?'Rebuild':'Build plan'}</button></div>`;const avgS=c.steps.length?Math.round(c.steps.reduce((x,y)=>x+y)/c.steps.length):0,ch=c.w.length>1?+(c.w.at(-1)-c.w[0]).toFixed(1):0;
   body=_bd+`<div class="card"><div class="row"><h2>Weight</h2>${c.w.length>1?`<span class="tag">${ch>0?'+':''}${ch} kg</span>`:''}</div>${chart('cw',c.w,W.slice(0,c.w.length),'var(--brand)','kg')}
   ${pl(c)?'<p class="small" style="color:var(--alert);font-weight:700">Plateau detected: last 4 check-ins within 0.3 kg.</p>':''}</div>
-  <div class="card"><div class="row"><h2>Daily steps</h2><span class="tag">Apple Watch · sample</span></div>${c.steps.length?chart('cs',c.steps,['M','T','W','T','F','S','S'],'var(--fol)',''):'<p class="muted">No steps synced yet.</p>'}
+  <div class="card"><div class="row"><h2>Daily steps</h2></div>${c.steps.length?chart('cs',c.steps,['M','T','W','T','F','S','S'],'var(--fol)',''):'<p class="muted">No steps synced yet.</p>'}
   <div class="grid2" style="margin-top:10px"><div class="stat"><span>Avg steps</span><b>${avgS?avgS.toLocaleString():'–'}</b></div><div class="stat"><span>Avg water</span><b>${c.water?c.water+' L':'–'}</b></div>
-  <div class="stat"><span>Avg sleep</span><b>${c.steps.length?(7+((c.id.length%3)-1)*0.4).toFixed(1)+' h':'–'}</b></div><div class="stat"><span>Resting heart rate</span><b>${c.steps.length?58+c.id.length*2+' bpm':'–'}</b></div>
+  
   <div class="stat"><span>Last session effort</span><b>${c.rpe?c.rpe+'/10':'–'}</b></div><div class="stat"><span>Challenge</span><b>${S.chals.some(x=>x.members.includes(c.id))?S.pts[c.id]+' pts':'Not in one'}</b></div></div></div>`}
  if(S.ptab==='calendar'){const y=S.calM.getFullYear(),m=S.calM.getMonth(),f1=new Date(y,m,1),g0=addD(f1,-((f1.getDay()+6)%7)),yest=iso(addD(T0,-1));
   const cnt={};let cells='';
@@ -1748,7 +1748,7 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.id==='ag
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(d.img!=null)return render();
  if('cimpf' in d&&t.files[0]){t.files[0].text().then(tx=>{const rows=impParse(tx);S.cimp={...(S.cimp||{type:'Hybrid'}),rows,done:null};if(!rows.length)toast('Couldn\u2019t find any names in that file');render()});t.value='';return}
  if(d.cimpon!=null){S.cimp.rows[+d.cimpon].on=t.checked;return render()}
- if(d.qe){const c=byId(d.qid),v=t.value.trim();if(!c)return;if(d.qe==='name'&&!v){t.value=c.name;return toast('A name is needed')}c[d.qe]=d.qe==='phone'?fixPh(v):v;if(d.qe==='phone')t.value=c.phone;if(d.qe==='sex'&&v==='Female'&&!c.cyl)c.cyl={periods:[],nt:{}};scheduleSave();return toast('Saved')}
+ if(d.qe){const c=byId(d.qid),v=t.value.trim();if(!c)return;if(d.qe==='name'&&!v){t.value=c.name;return toast('A name is needed')}c[d.qe]=d.qe==='phone'?fixPh(v):v;if(d.qe==='phone')t.value=c.phone;if(d.qe==='sex'&&v==='Female'&&!c.cyl)c.cyl={periods:[],nt:{}};if(d.qe==='type')dropLogin(c);scheduleSave();return toast('Saved')}
  if(d.cimpt!=null){S.cimp.rows[+d.cimpt].type=t.value;return}
  if(d.cimps!=null){S.cimp.rows[+d.cimps].sex=t.value;return}
  if('cimplog' in d){S.cimp.logins=t.checked;return}
@@ -2109,8 +2109,8 @@ function bdApprove(){const c=byId(S.build),dr=S.bd.draft,i=S.bd.inp,f=first(c.na
  S.bd=null;toast(`Plan approved and sent to ${f}`);return go({build:null,sub:c.id,ptab:'overview'})}
 
 /* ---------- live Google Calendar (read-only) ---------- */
-function findClient(nm){const f=first(String(nm||'')).toLowerCase();return f?C.find(c=>first(c.name).toLowerCase()===f):null}
-function liveSess(c){if(LIVE.state!=='ok')return [];const f=first(c.name).toLowerCase();return LIVE.sess.filter(x=>first(x.name).toLowerCase()===f).map(x=>({...x,att:null})).sort((a,b)=>a.date.localeCompare(b.date)||a.m-b.m)}
+function findClient(nm){const f=first(String(nm||'')).toLowerCase();return f?C.find(c=>(c.gcn||'').toLowerCase()===f)||C.find(c=>first(c.name).toLowerCase()===f):null}
+function liveSess(c){if(LIVE.state!=='ok')return [];return LIVE.sess.filter(x=>findClient(x.name)===c).map(x=>({...x,att:null})).sort((a,b)=>a.date.localeCompare(b.date)||a.m-b.m)}
 function calSess(c){const l=liveSess(c);return l.length?l:sessOf(c.id)}
 function ensureLead(x){if(!x)return;let l=S.leads.find(y=>y.id===x.id);const past=x.date<iso(T0);
  const when=(x.date===iso(T0)?'Today ':dshort(parse(x.date))+' ')+tfmt(x.m);
@@ -2231,7 +2231,7 @@ async function saveNow(){if(saving){again=true;return}saving=true;clearTimeout(s
 window.__flushSave=saveNow;
 document.addEventListener('input',()=>scheduleSave());document.addEventListener('change',()=>scheduleSave());
 function loginCard(c){if(!window.REAL)return '';const has=!!c._userId,f=first(c.name);
- if(c.type==='Face to Face'&&!has)return `<div class="card"><h2>App access</h2><p class="muted" style="margin:0">Face to Face clients don\u2019t get app access. Change their service to Online or Hybrid to give them a login.</p></div>`;
+ if(c.type==='Face to Face'&&!has)return '';
  const share=S.lgShare&&S.lgShare.id===c.id?S.lgShare:null;
  return `<div class="card"><div class="row"><h2>App access</h2>${has?'<span class="tag good">Has a login</span>':'<span class="tag">No login yet</span>'}</div>
  ${has?`<p class="muted" style="margin:0">${esc(f)} signs in with ${esc(c.email||'their email')}.</p>
@@ -2257,6 +2257,7 @@ async function loginAction(kind){const c=byId(S.sub),pw=($('#lg-pw')||{}).value|
  if(kind==='remove'){c._userId=null;S.lgShare=null;toast('App access removed');return render()}
  c._userId=c._userId||'yes';S._tpw=null;S.lgShare={id:c.id,text:inviteText(c,pw)};S.invite={cid:c.id,text:S.lgShare.text};
  toast(kind==='create'?'Login created':'Password reset');render()}
+async function dropLogin(c){if(c.type!=='Face to Face'||!c._userId||!window.REAL)return;await saveNow();const r=await REAL.admin('removeClientLogin',{clientId:c.id});if(r.error)return toast(r.error);c._userId=null;toast(`${first(c.name)}\u2019s app access removed`);render()}
 function confirmBox(c){if(S._rmok===c.id){S._rmok=null;return true}S._rmok=c.id;toast('Tap Remove access again to confirm');return false}
 function applyBoot(B){
  if(window.__URLS)for(const p in window.__URLS)URLMAP[window.__URLS[p]]='sb://'+p;
