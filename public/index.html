@@ -198,6 +198,12 @@ table.mt{border-collapse:collapse;font-size:14px;min-width:640px;width:100%}.mt 
 .avrow{display:flex;align-items:center}.avrow button{border:0;background:none;padding:0;margin-right:-8px}.avrow .av{border:2px solid var(--card)}.avrow .more{margin-left:14px;font-size:14px;color:var(--mute)}
 .grid2c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.grid2c .card{margin-top:14px}
 .ph{display:block;margin-top:4px}.ph .meter,.todo .meter{display:block;max-width:280px}.ph .small{display:block}
+.wstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.wstrip button{border:1.5px solid transparent;border-radius:14px;background:none;color:inherit;font:inherit;display:grid;justify-items:center;gap:2px;padding:8px 0;min-height:78px;cursor:pointer}.wstrip span{font-size:13px;color:var(--mute)}.wstrip b{font-size:19px}.wstrip .now b{color:var(--brand)}.wstrip .now span{color:var(--brand);font-weight:700}.wstrip [aria-pressed=true]{background:var(--glow);border-color:var(--brand)}.wstrip i{font-style:normal;display:flex;gap:3px;min-height:18px;font-size:13px}.wstrip i.n{font-weight:700;color:var(--brand)}.wstrip em{font-style:normal;width:16px;height:16px;border-radius:50%;border:2.5px solid var(--c);display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff}.wstrip em.st-done,.wstrip em.st-made{background:var(--ok);border-color:var(--ok);color:var(--on)}.wstrip em.st-miss{background:var(--alert);border-color:var(--alert);color:var(--on)}
+.dcd.now{border:2px solid var(--brand)}.dcd h2 .small{font-size:15px;margin-left:4px}.cit{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:12px;margin-top:10px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}.cit .cic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:700;font-size:14px}.cin{flex:1;min-width:130px;display:grid}.cin b{font-size:17px;line-height:1.25}.cin span{font-size:14px;color:var(--mute)}.cib{display:flex;gap:8px;margin-left:auto}.cib .btn,.cit>.btn{margin:0;min-height:40px}
+.cit.wk{border-left:6px solid var(--c)}.cit.wk .cic{border:2.5px solid var(--c)}.cit.st-done .cic,.cit.st-made .cic,.cit.ok .cic{background:var(--ok);border-color:var(--ok);color:var(--on)}.cit.wk.st-done,.cit.wk.st-made{border-left-color:var(--ok)}.cit.wk.st-miss{border-left-color:var(--alert);background:var(--alertBg)}.cit.st-miss .cic{background:var(--alert);border-color:var(--alert);color:var(--on)}.cit.st-miss .cin span{color:var(--alert);font-weight:700}.cit.ptc .cic{background:var(--brand);color:var(--on);font-size:12px}
+.chh{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.chb{display:flex;align-items:center;gap:12px;padding:8px 0;font-size:16px;min-height:44px}.chb>span:nth-child(2){flex:1}.chb .btn{margin:0}.cht{width:28px;height:28px;border-radius:50%;border:2.5px solid var(--warn);background:none;display:grid;place-items:center;font-weight:700;flex:none;padding:0;color:var(--on)}.cht[aria-pressed=true]{background:var(--ok);border-color:var(--ok)}.chb.done>span:nth-child(2){color:var(--mute)}
+.mvgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.mvgrid button{border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit;text-align:left;padding:10px 12px;display:grid;cursor:pointer;align-content:start}.mvgrid button:disabled{opacity:.45}.mvgrid span{font-size:13px;color:var(--mute)}.mvgrid .free{color:var(--ok);font-weight:700}.addw{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.addw i{width:12px;height:12px;border-radius:50%;flex:none}.addw span{flex:1}.addw b{color:var(--brand);font-size:14px}.addw:disabled{opacity:.5}
+@media(max-width:899px){nav div:has(button:nth-child(7)) button{font-size:11px;letter-spacing:-.1px}nav div:has(button:nth-child(8)) button{font-size:9.5px}}
 .todo{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0}.todo:first-of-type{border-top:0}
 .ring{width:32px;height:32px;border-radius:50%;border:2.5px solid var(--warn);display:grid;place-items:center;font-weight:700;color:var(--on)}.ring.done{background:var(--ok);border-color:var(--ok)}
 @media(max-width:420px){.grid2c{grid-template-columns:1fr}}
@@ -269,7 +275,7 @@ const tnow=()=>new Date().toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-d
 const ini=n=>n.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();
 const first=n=>n.split(' ')[0];
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)};
-const ICON={food:'<path d="M7 3v8M4.5 3v4.5a2.5 2.5 0 005 0V3M7 11v10M17 21V3c-2.5 1.5-3.5 5-3.5 8h3.5"/>',home:'<path d="M4 11l8-7 8 7v9H4z"/>',users:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 15c3 0 6 2 6 5"/>',
+const ICON={cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',food:'<path d="M7 3v8M4.5 3v4.5a2.5 2.5 0 005 0V3M7 11v10M17 21V3c-2.5 1.5-3.5 5-3.5 8h3.5"/>',home:'<path d="M4 11l8-7 8 7v9H4z"/>',users:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 15c3 0 6 2 6 5"/>',
 chat:'<path d="M4 5h16v11H9l-5 4z"/>',trophy:'<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H4c0 3 2 4 4 4M16 6h4c0 3-2 4-4 4M12 13v4M8 20h8"/>',
 dumb:'<path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/>',chart:'<path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/>'};
 const PLAY='<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="25" fill="none" stroke="currentColor" stroke-width="2"/><path d="M21 16l16 10-16 10z" fill="currentColor"/></svg>';
@@ -519,7 +525,8 @@ const mchips=(key,attr)=>`<div class="tabs">${MK.map(([k,l])=>`<button data-${at
 C.forEach(c=>c.habits=[hb('Drink 2.5 L of water',ALL,72),hb('Log all meals',ALL,60)]);
 C[0].habits=[hb('Hit 10,000 steps',ALL,68,4),hb('Drink 2.5 L of water',ALL,86,9),hb('Sleep 8 hours',ALL,64,2),hb('2 serves of veg at dinner',WKD,71),hb('10 minute walk after lunch',[1,3,5],50)];
 const daysTxt=d=>d.length===7?'Every day':d.join()===WKD.join()?'Weekdays':d.length===2&&d.includes(0)&&d.includes(6)?'Weekends':d.slice().sort((a,b)=>((a+6)%7)-((b+6)%7)).map(x=>DN[x]).join(', ');
-const habOn=(c,d)=>c.habits.filter(h=>h.days.includes(d.getDay())&&parse(h.start)<=d);
+const hOnD=(h,d)=>{const k=iso(d);return h.on?h.on===k:(h.days||ALL).includes(d.getDay())&&(!h.start||h.start<=k)&&!(h.skip||[]).includes(k)};
+const habOn=(c,d)=>c.habits.filter(h=>hOnD(h,d));
 const nextMon=()=>addD(T0,(8-T0.getDay())%7||7);
 C[0].cal[iso(T0)]='lba';C[0].cal[iso(addD(T0,-1))]='box';C[0].cal[iso(addD(T0,-2))]='rest';C[0].cal[iso(addD(T0,-3))]='uba';
 const byId=id=>C.find(c=>c.id===id);
@@ -527,7 +534,10 @@ const SESS=[];
 [['mia',[1,4],360,'PT session','Anytime Fitness Ed.Square'],['hannah',[2,4],450,'Boxing session','Anytime Fitness Ed.Square'],['sophie',[1,4],1110,'PT session','Anytime Fitness Ed.Square'],['jade',[4],1050,'Weekly check-in call','Video call'],['priya',[3],1020,'Hybrid PT session','Anytime Fitness Ed.Square']]
  .forEach(([cid,days,m,what,where])=>{for(let i=-14;i<=35;i++){const d=addD(T0,i);if(days.includes(d.getDay()))SESS.push({cid,date:iso(d),m,what,where,att:i<0?!(cid==='sophie'&&i===-3):null})}});
 const sessOf=(cid)=>SESS.filter(x=>x.cid===cid).sort((a,b)=>a.date.localeCompare(b.date)||a.m-b.m);
-const offOn=(c,k)=>(c.off||[]).find(o=>k>=o[0]&&k<=o[1]);const offNow=c=>[0,-1,-2].some(i=>offOn(c,iso(addD(T0,i))));const wOn=(c,d)=>offOn(c,iso(d))?'rest':wBase(c,d);
+const offOn=(c,k)=>(c.off||[]).find(o=>k>=o[0]&&k<=o[1]);const offNow=c=>[0,-1,-2].some(i=>offOn(c,iso(addD(T0,i))));const mvAll=c=>{const T=c.mvT;return [...(c.mv||[]),...(c.mvL||[])].filter(m=>!T||m.t>=T.t||(m.to||m.from)<T.d).sort((a,b)=>a.t-b.t)};
+const woOn=(c,d)=>{const k=iso(d);if(offOn(c,k))return [];const b=wBase(c,d),out=[];if(b!=='rest'&&WO[b])out.push(b);
+ [...(c.cx||[]).filter(x=>x.d===k).map(x=>({w:x.w,to:k,t:x.t||0})),...mvAll(c)].sort((a,b)=>a.t-b.t).forEach(m=>{if(m.from===k&&out.includes(m.w))out.splice(out.indexOf(m.w),1);if(m.to===k&&WO[m.w]&&!out.includes(m.w))out.push(m.w)});return out};
+const wOn=(c,d)=>woOn(c,d)[0]||'rest';
 const wBase=(c,d)=>{const k=iso(d);if(k in c.cal)return c.cal[k];const p=c.pat||PAT[c.days]||PAT[3],v=p[d.getDay()];return v&&WO[v]?v:'rest'};
 const lastW=c=>{const m=c.meas.filter(x=>x.weight!=null&&x.weight!=='').sort((a,b)=>a.date.localeCompare(b.date)).at(-1);return m||null};
 const wDays=c=>{const m=lastW(c);return m?ddiff(m.date,iso(T0)):(c.start&&c.start<=iso(T0)?ddiff(c.start,iso(T0)):0)};
@@ -883,26 +893,7 @@ function profile(){const c=byId(S.sub),f=first(c.name);
   <div class="grid2" style="margin-top:10px"><div class="stat"><span>Avg steps</span><b>${avgS?avgS.toLocaleString():'–'}</b></div><div class="stat"><span>Avg water</span><b>${c.water?c.water+' L':'–'}</b></div>
   
   <div class="stat"><span>Last session effort</span><b>${c.rpe?c.rpe+'/10':'–'}</b></div><div class="stat"><span>Challenge</span><b>${S.chals.some(x=>x.members.includes(c.id))?S.pts[c.id]+' pts':'Not in one'}</b></div></div></div>`}
- if(S.ptab==='calendar'){const y=S.calM.getFullYear(),m=S.calM.getMonth(),f1=new Date(y,m,1),g0=addD(f1,-((f1.getDay()+6)%7)),yest=iso(addD(T0,-1));
-  const cnt={};let cells='';
-  for(let i=0;i<42;i++){const d=addD(g0,i);if(i>=35&&d.getMonth()!==m)break;const k=iso(d),v=wOn(c,d),inM=d.getMonth()===m,w=WO[v];
-   if(inM&&w)cnt[v]=(cnt[v]||0)+1;
-   const past=d<T0,did=wlogOn(c,k).length,st=did&&d<=T0?'<span class="st ok" aria-label="done">✓</span>':past&&w&&k>=wFrom(c)?'<span class="st miss" aria-label="missed">✗</span>':'';
-   const ss=calSess(c).some(x=>x.date===k);
-   cells+=`<button class="mc${inM?'':' out'}${w?' on':''}${k===iso(T0)?' today':''}${S.calSel===k?' sel':''}" data-day="${k}" aria-label="${dshort(d)}: ${w?esc(w.name):'Rest day'}"${w?` style="background:${w.col};border-color:${w.col}"`:''}><span class="dn">${d.getDate()}${st}</span><span class="wk${w?'':' rest'}">${w?esc(shortOf(w)):offOn(c,k)?'Away':'Rest'}</span>${ss?'<span class="pt">PT</span>':''}</button>`}
-  const sd=S.calSel?parse(S.calSel):null,sv=sd?wOn(c,sd):null;
-  const pastIn=[];for(let d=new Date(y,m,1);d<T0&&d.getMonth()===m;d=addD(d,1))pastIn.push(d);const ym=`${y}-${String(m+1).padStart(2,'0')}`,inYm=k=>k.startsWith(ym),LG=c._logs||{},wDone=Object.keys(c.wlog||{}).filter(inYm).reduce((n,k)=>n+c.wlog[k].length,0),ms=c.meas.filter(x=>parse(x.date).getMonth()===m&&parse(x.date).getFullYear()===y).length;
-  body=`<div class="card"><h2>Completed in ${f1.toLocaleDateString('en-AU',{month:'long'})}</h2><div class="grid3">${[['Workouts',wDone],['PT sessions',calSess(c).filter(x=>x.date<iso(T0)&&parse(x.date).getMonth()===m).length],['Check-ins',(c.cih||[]).filter(inYm).length],['Body stats',ms],['Food days',Object.keys(LG.fhist||{}).filter(k=>inYm(k)&&(LG.fhist[k].items||[]).flat().some(x=>x&&x.ok)).length],['Habits ticked',Object.keys(LG.hh||{}).filter(inYm).reduce((n,k)=>n+(LG.hh[k]||[]).length,0)]].map(([l,v])=>`<div class="stat"><span>${l}</span><b>${v}</b></div>`).join('')}</div></div>
-  <div class="card"><div class="row" style="margin-bottom:10px"><button class="btn x" data-calm="-1" aria-label="Previous month">‹</button><h2 style="margin:0">${f1.toLocaleDateString('en-AU',{month:'long',year:'numeric'})}</h2><button class="btn x" data-calm="1" aria-label="Next month">›</button></div>
-  <div class="mcal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(h=>`<div class="h">${h}</div>`).join('')}${cells}</div>
-  <div class="legend2">${Object.entries(WO).filter(([k])=>cnt[k]).map(([k,o])=>`<span><i style="background:${o.col}"></i>${esc(o.name)}${cnt[k]?' <b>×'+cnt[k]+'</b>':''}</span>`).join('')}<span><i style="background:var(--line)"></i>Rest</span></div>
-  <p class="small" style="margin:8px 0 0"><span class="pt" style="position:static;display:inline-block">PT</span> session in your calendar · ✓ completed · <span style="color:var(--alert);font-weight:700">✗</span> missed · tap a day to change it</p></div>
-  ${sd?`<div class="card"><h2>${dstr(sd)}</h2>${offOn(c,iso(sd))?`<p class="muted" style="margin:0">\ud83c\udf34 ${esc(f)} is on holiday this day. Change the dates in the Holiday box below.</p>`:`<p class="muted" style="margin:0 0 10px">Choose what ${esc(f)} does this day.</p><div class="wrap">
-  ${Object.entries(WO).filter(([k])=>!k.startsWith('p_')||k.startsWith('p_'+c.id+'_')||k===sv).map(([k,o])=>`<button class="chip pick" data-setday="${k}" aria-pressed="${sv===k}" style="--c:${o.col}"><i class="dot" style="background:${o.col}"></i>${esc(o.name)}</button>`).join('')}
-  <button class="chip pick" data-setday="rest" aria-pressed="${sv==='rest'}" style="--c:var(--mute)">Rest day</button></div>`}
-  ${calSess(c).filter(x=>x.date===S.calSel).map(x=>`<p class="small" style="margin:12px 0 0"><b>${esc(x.what)}:</b> ${tfmt(x.m)}, ${esc(x.where)} (Google Calendar)</p>`).join('')}<p class="small" style="margin:12px 0 0"><b>Habits this day:</b> ${habOn(c,sd).map(h=>esc(h.name)).join(' · ')||'none'}</p></div>`:''}
-  ${offCard(c)}${S.sch?schForm(c):`<button class="btn full" data-schopen>Schedule a program</button>`}
-  <div class="grid2"><button class="btn full ghost" data-copyweek>Copy to next week</button><button class="btn full ghost" data-rep4>Repeat for 4 weeks</button></div>`}
+ if(S.ptab==='calendar'){body=calBody(c,true)+offCard(c)+(S.sch?schForm(c):`<button class="btn full" data-schopen>Schedule a program</button>`)+`<div class="grid2"><button class="btn full ghost" data-copyweek>Copy to next week</button><button class="btn full ghost" data-rep4>Repeat for 4 weeks</button></div>`}
  if(S.ptab==='training'){const ph=c.phase,dl=daysLeft(c),phc=ph?`<div class="card"><div class="row"><h2>${esc(ph.name)}</h2><span class="tag ${dl<=7?'hot':''}">${phTag(c)}</span></div><p class="small" style="margin:0">${dshort(parse(ph.start))} to ${dshort(parse(ph.end))}</p><div class="meter"><i style="width:${phPct(c)}%"></i></div><p class="small" style="margin:6px 0 0">${phPct(c)}% through</p>${dl<=7?`<button class="btn full" data-ptab="calendar">Schedule next phase</button>`:''}</div>`:'';const ids=myWorkouts(c);
   body=phc+offCard(c)+ids.map(id=>`<div class="card"><div class="row"><h2>${esc(WO[id].name)}</h2><button class="btn sm ghost" data-editw="${id}">Edit</button></div><p class="small" style="margin:0 0 4px">About ${estMin(WO[id])} min · ${WO[id].ex.length} exercises · ${lastDone(c,id)?'last done '+dsh(lastDone(c,id)):'not done yet'}</p>
   ${woLines(WO[id])}</div>`).join('')||'<div class="card"><p class="muted">No workouts in their program yet.</p></div>'}
@@ -913,7 +904,7 @@ function profile(){const c=byId(S.sub),f=first(c.name);
   ${past.length?`<div class="card"><div class="row"><h2>Past sessions</h2>${isLive?`<span class="tag">${past.length} in the last 2 weeks</span>`:`<span class="tag">${att}/${past.length} attended</span>`}</div>${past.slice(0,6).map(row).join('')}</div>`:''}`}
  if(S.ptab==='habits'){const hd=S.hdraft;
   body=`<div class="card"><h2>Habits</h2><p class="muted" style="margin:0">Shown on ${esc(f)}'s Today screen on the days you choose. Adherence is the last 4 weeks.</p>
-  ${c.habits.length?c.habits.map(h=>{const hh=c.id===ME?S.hh:(c._logs&&c._logs.hh)||{},st=hStreak(c,h,hh),ad=hAdh(c,h,hh);if(ad!=null)h.adh=ad;return `<div class="ex"><div class="row"><div><b>${hName(h)}</b><br><span class="small">${daysTxt(h.days)} · from ${dshort(parse(h.start))}${st?` · <span class="streak${st>=7?' hot':''}">🔥 ${st} day streak</span>`:''}</span></div><button class="btn x" data-hrm="${h.id}" aria-label="Remove ${esc(h.name)}">×</button></div>
+  ${c.habits.some(h=>!h.on||h.on>=iso(T0))?c.habits.filter(h=>!h.on||h.on>=iso(T0)).map(h=>{const hh=c.id===ME?S.hh:(c._logs&&c._logs.hh)||{},st=hStreak(c,h,hh),ad=hAdh(c,h,hh);if(ad!=null)h.adh=ad;return `<div class="ex"><div class="row"><div><b>${hName(h)}</b><br><span class="small">${h.on?'Once · '+dshort(parse(h.on)):`${daysTxt(h.days)} · from ${dshort(parse(h.start))}`}${st?` · <span class="streak${st>=7?' hot':''}">🔥 ${st} day streak</span>`:''}</span></div><button class="btn x" data-hrm="${h.id}" aria-label="Remove ${esc(h.name)}">×</button></div>
   ${h.adh!=null?`<div class="row" style="margin-top:6px"><div class="meter" style="flex:1;margin:0"><i style="width:${h.adh}%;background:${h.adh>=70?'var(--ok)':h.adh>=50?'var(--fol)':'var(--alert)'}"></i></div><b style="font-size:14px;width:40px;text-align:right">${h.adh}%</b></div>`:'<span class="small">New: no data yet</span>'}</div>`}).join(''):'<p class="muted">No habits yet.</p>'}</div>
   <div class="card"><h2>Add a habit</h2>
   <label for="hn">Habit</label><input id="hn" data-hn value="${esc(hd.name)}" placeholder="e.g. Drink 2 L of water">
@@ -1228,11 +1219,11 @@ function cyPage(){const c=byId(ME),cl=c.cyl=c.cyl||{periods:[],nt:{},days:{}},cs
 function cyStrip(cs){let o='';for(let i=0;i<28;i++){const d=addD(T0,i),k=iso(d),cd=((cs.day-1+i)%cs.len)+1,ph=cs.late?(i===0?'lut':phaseOf(i,cs.len)):(cs.on&&cd<=Math.max(cs.per,cs.day)?'men':phaseOf(cd,cs.len)),pr=k>=cs.next&&ddiff(cs.next,k)<cs.per;
  o+=`<span title="${dshort(d)}" style="flex:1;height:${i===0?22:14}px;border-radius:4px;background:${pr?'var(--men)':PH[ph][1]};opacity:${i===0?1:.75}"></span>`}
  return `<div style="display:flex;gap:2px;align-items:flex-end;margin:12px 0 4px">${o}</div><div class="row small" style="color:#e6dcff"><span>Today</span><span>4 weeks</span></div>`}
-function uToday(){const c=byId(ME),wid=wOn(c,T0),w=WO[wid],dnT=wlogOn(c,iso(T0)).filter(k=>WO[k]),mon=addD(T0,-((T0.getDay()+6)%7));
+function uToday(){const c=byId(ME),pl0=woOn(c,T0),wid=pl0.find(k=>!wlogOn(c,iso(T0)).includes(k))||pl0[0]||'rest',more=pl0.filter(k=>k!==wid&&!wlogOn(c,iso(T0)).includes(k)),w=WO[wid],dnT=wlogOn(c,iso(T0)).filter(k=>WO[k]),mon=addD(T0,-((T0.getDay()+6)%7));
  return `<div class="hello row"><div><h1>Hey ${esc(first(c.name))} 👋</h1><p>${dstr(T0)}</p></div><button class="avbtn" data-avedit aria-label="Change profile picture">${avHTML(c,60)}<span class="avcam">Edit</span></button></div>
  ${pushCard()}${isIOS&&STSC.url&&!(c.sth||{})[iso(T0)]?(stDone()?(new Date().getHours()>=12?`<a class="card row" href="${stRun()}" style="text-decoration:none;color:inherit;border-color:var(--fol)"><span><b>🔄 Sync today\u2019s steps</b><br><span class="small">One tap. It also syncs by itself at 9 pm.</span></span><span class="btn sm">Sync</span></a>`:''):`<button class="card row" data-tab2="progress|steps" style="width:100%;text-align:left;border-color:var(--fol)"><span><b>👟 Turn on automatic steps</b><br><span class="small">1-minute setup. No more typing steps in.</span></span><span class="btn sm">Set up</span></button>`):''}${(()=>{const t=planT(c),e=sumM(S.flog.flat().filter(x=>x.ok).map(x=>[x.f,x.g])),sh=c.habits.find(h=>h.goal&&h.goal.type==='steps'),items=[
   ['Hit your nutrition goal',`${r0(e.kcal)} / ${r0(t.kcal)} kcal`,e.kcal/t.kcal,e.kcal>=t.kcal*0.95,'food'],['Drink your water',`${S.water.toFixed(2)} / ${WG(c)} L`,S.water/WG(c),S.water>=WG(c),'today'],
-  ...(w||dnT.length?[[dnT.length?dnT.map(k=>WO[k].name).join(' + '):w.name,dnT.length?'Completed':'Or pick another workout',dnT.length?1:0,!!dnT.length,'workout']]:[]),
+  ...(w||dnT.length?[[dnT.length?dnT.map(k=>WO[k].name).join(' + '):w.name,dnT.length?'Completed':'Or pick another workout',dnT.length?1:0,!!dnT.length,'workout']]:[]),...more.map(k=>[WO[k].name,'Also on today',0,false,'workout']),
   ...(sh?[[`Hit ${(+sh.goal.goal||10000).toLocaleString()} steps`,`${S.steps.toLocaleString()} steps`,S.steps/(+sh.goal.goal||10000),S.steps>=(+sh.goal.goal||10000),'today']]:[]),
   ...(T0.getDay()===1?(d=>[['Track your weight',d?`Monday weigh-in done \u00b7 ${lastW(c).weight} kg`:'Monday weigh-in, best before breakfast',d?1:0,d,'wq']])((lastW(c)||{}).date===iso(T0)):wDays(c)>=WTD||!lastW(c)?[['Log your weight',lastW(c)?wDays(c)+' days since your last weigh-in':'No weigh-ins yet',0,false,'wq']]:[]),
   ...(T0.getDay()===4?[['Thursday check-in form',c.ciDone?'Sent':'Due today',c.ciDone?1:0,!!c.ciDone,'ciform']]:[])];
@@ -1243,8 +1234,8 @@ function uToday(){const c=byId(ME),wid=wOn(c,T0),w=WO[wid],dnT=wlogOn(c,iso(T0))
  <span class="small" style="color:#e6dcff">Today's workout</span><h1 style="color:#fff">${w?esc(w.name):offOn(c,iso(T0))?'On holiday \ud83c\udf34':'Rest day'}</h1><p style="margin:4px 0 0;color:#e6dcff">${w?w.ex.length+' exercises':offOn(c,iso(T0))?'Enjoy your break. Back on '+dshort(addD(parse(offOn(c,iso(T0))[1]),1))+'.':'Recover well. A walk counts towards your steps.'}${(()=>{const n=sessOf(ME).find(x=>x.date>=iso(T0));return n?`<br><b style="color:#fff">Next PT session with Lex: ${n.date===iso(T0)?'today':dshort(parse(n.date))}, ${tfmt(n.m)}</b>`:''})()}</p>
  ${dnT.length?`<p style="font-weight:700">✓ Done today: ${dnT.map(k=>esc(WO[k].name)).join(', ')}</p>`:w?`<button class="btn full" data-xw="${wid}" style="background:#fff;color:#22093f">Start this workout</button>`:''}<button class="btn full" data-tab="workout" data-wall style="background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);margin-top:8px">${w&&!dnT.length?'Pick a different workout':'See all workouts'}</button>
  <div class="week">${Array.from({length:7},(_,i)=>{const d=addD(mon,i),x=wOn(c,d),o=WO[x],td=iso(d)===iso(T0);return `<div style="background:${o?o.col:'rgba(255,255,255,.08)'};border-color:${td?'#fff':'transparent'};border-width:${td?2:1}px;color:#fff"><b>${d.toLocaleDateString('en-AU',{weekday:'narrow'})}</b>${o?esc(shortOf(o)):'Rest'}</div>`}).join('')}</div>
- <button class="btn full" data-ucal style="background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)">${S.ucal?'Hide my calendar':'See my calendar'}</button></div>
- ${S.ucal?uCal(c):''}
+ <button class="btn full" data-tab="calendar" style="background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)">See my calendar or move a workout</button></div>
+ 
  ${c.fbk?`<div class="card fbk"><div class="row"><h2>Feedback from Lex</h2><span class="small">${esc(c.fbk.date)}</span></div><p style="margin:4px 0 0;white-space:pre-wrap">${esc(c.fbk.text)}</p></div>`:''}
  ${T0.getDay()===4&&!c.ciDone?`<div class="card" style="border-color:var(--brand)"><div class="row"><div><h2 style="margin:0">Check-in day</h2><span class="small">Every Thursday · Lex sends feedback on Friday</span></div><button class="btn sm" data-ciform>Start</button></div></div>`:c.ciDone?`<div class="card"><b>✓ Check-in sent.</b> <span class="muted">Lex will send your feedback on Friday.</span></div>`:`<div class="card row"><span class="muted">Next check-in: Thursday ${dshort(addD(T0,(4-T0.getDay()+7)%7||7))}</span></div>`}
  ${wCard(c)}${isF(c)?cyToday(c):''}
@@ -1282,12 +1273,12 @@ const wFrom=c=>Object.keys(c.wlog||{}).sort()[0]||'9999';
 function wRow(c,k,today){const w=WO[k],n=setsTicked(k),tot=w.ex.reduce((a,e)=>a+(+e.sets||0),0),dn=wlogOn(c,iso(T0)).includes(k),ld=lastDone(c,k);
  return `<button class="wrow" data-xw="${k}"><span class="wbar" style="background:${w.col||'var(--brand)'}"></span><span style="flex:1;min-width:0"><b>${esc(w.name)}</b>${today?' <span class="tag good">Today</span>':''}<br><span class="small">${w.extra&&w.note?esc(w.note)+' ':`about ${estMin(w)} min · `}${w.ex.length} exercises</span><br><span class="small">${dn?'<b style="color:var(--ok)">✓ Done today</b>':n?`<b style="color:var(--warn)">${n} of ${tot} sets ticked</b>`:ld?'Last done '+dsh(ld):'Not done yet'}</span></span><span class="btn sm${dn?' ghost':''}">${dn?'Again':n?'Continue':'Start'}</span></button>`}
 function uWorkout(){const c=byId(ME);if(S.sum&&!S.sum.saved&&WO[S.sum.wid])S.xw=S.sum.wid;if(S.xw&&WO[S.xw])return uWorkout0();
- const sched=wOn(c,T0),ids=myWorkouts(c),T=S.wtab||'mine',list=ids.includes(sched)?[sched,...ids.filter(x=>x!==sched)]:ids;
+ const sched=wOn(c,T0),ids=myWorkouts(c),T=S.wtab||'mine',_t=woOn(c,T0),list=_t.length?[..._t,...ids.filter(x=>!_t.includes(x))]:ids.includes(sched)?[sched,...ids.filter(x=>x!==sched)]:ids;
  return `<div class="hello"><h1>Workouts</h1><p>${T==='mine'&&offOn(c,iso(T0))?'Nothing planned while you\u2019re away':T==='mine'?'Pick the one you\u2019re doing today. Any order is fine.':'Home, stretching and recovery sessions you can do any time'}</p></div>
  <div class="tabs">${[['mine','My workouts'],['extras','Extras']].map(([k,l])=>`<button data-wtab="${k}" aria-pressed="${T===k}">${l}</button>`).join('')}</div>
  ${T==='extras'?`<div class="card">${XKEYS.filter(k=>WO[k]).map(k=>wRow(c,k)).join('')}</div>`
  :`${c.phase?`<div class="card"><div class="row"><h2>${esc(c.phase.name)}</h2><span class="tag">${phTag(c)}</span></div><p class="small" style="margin:0">${dshort(parse(c.phase.start))} to ${dshort(parse(c.phase.end))}</p><div class="meter"><i style="width:${phPct(c)}%"></i></div>${offUp(c).map(o=>`<p style="margin:8px 0 0">\ud83c\udf34 ${offTxt(o)}</p>`).join('')}</div>`:''}
- <div class="card">${offOn(c,iso(T0))?`<h2>\ud83c\udf34 You\u2019re on holiday</h2><p style="margin:0">Enjoy your break. Your program is back ${dshort(addD(parse(offOn(c,iso(T0))[1]),1))}.</p><p class="small" style="margin:8px 0 0">Feel like moving? There are home and stretching sessions in Extras.</p>`:list.length?list.map(k=>wRow(c,k,k===sched)).join(''):'<p class="muted" style="margin:0">Lex is putting your program together. Try something from Extras while you wait.</p>'}${list.length&&!WO[sched]&&!offOn(c,iso(T0))?'<p class="small" style="margin:10px 0 0">Today is a rest day on your calendar, but you can still do any of these.</p>':''}</div>`}`}
+ <div class="card">${offOn(c,iso(T0))?`<h2>\ud83c\udf34 You\u2019re on holiday</h2><p style="margin:0">Enjoy your break. Your program is back ${dshort(addD(parse(offOn(c,iso(T0))[1]),1))}.</p><p class="small" style="margin:8px 0 0">Feel like moving? There are home and stretching sessions in Extras.</p>`:list.length?list.map(k=>wRow(c,k,_t.includes(k))).join(''):'<p class="muted" style="margin:0">Lex is putting your program together. Try something from Extras while you wait.</p>'}${list.length&&!WO[sched]&&!offOn(c,iso(T0))?'<p class="small" style="margin:10px 0 0">Today is a rest day on your calendar, but you can still do any of these.</p>':''}</div>`}`}
 function uWorkout0(){const sched=wOn(byId(ME),T0),wid=S.xw,w=WO[wid];
  if(S.sum&&S.sum.wid===wid){const s=S.sum;return `<div class="hello"><h1>Workout complete 🎉</h1><p>${esc(w.name)}${s.min?' · '+s.min+' min':''}${s.vol?' · '+s.vol.toLocaleString()+' kg lifted':''}</p></div>
  <div class="card"><h2>Personal bests</h2>${s.pbs.length?s.pbs.map(p=>`<div class="pb"><b>PB</b><div><b style="font:inherit;font-weight:700">${esc(p.n)}</b><br><span class="small">${p.kg} kg × ${p.r} (previous best ${p.ob[0]} kg × ${p.ob[1]})</span></div></div>`).join(''):'<p class="muted">No new PBs this time. Consistency is what builds them.</p>'}</div>
@@ -1330,14 +1321,106 @@ function customForm(i){return `<div class="addbox"><b>Add a branded food</b><p c
  <h3 class="sec" style="font-size:17px">Per 100 g</h3><div class="grid2">${[['kcal','Energy (kcal)'],['p','Protein (g)'],['c','Carbs (g)'],['f','Fat (g)']].map(([k,l])=>`<div><label for="cf-${k}">${l}</label><input id="cf-${k}" type="number" step="0.1" inputmode="decimal"></div>`).join('')}</div>
  <p class="small" style="margin:6px 0 0">Label only shows kJ? Divide by 4.184 to get kcal.</p>
  <div class="grid2"><button class="btn full ghost" data-cfcancel>Cancel</button><button class="btn full" data-cfsave="${i}">Save and log</button></div></div>`}
-function uCal(c){const y=S.calM.getFullYear(),m=S.calM.getMonth(),f1=new Date(y,m,1),g0=addD(f1,-((f1.getDay()+6)%7));let cells='';
- for(let i=0;i<42;i++){const d=addD(g0,i);if(i>=35&&d.getMonth()!==m)break;const k=iso(d),v=wOn(c,d),w=WO[v],inM=d.getMonth()===m,pt=calSess(c).some(x=>x.date===k),ci=d.getDay()===4;
-  cells+=`<button class="mc${inM?'':' out'}${w?' on':''}${k===iso(T0)?' today':''}${S.uday===k?' sel':''}" data-uday="${k}" ${w?`style="background:${w.col};border-color:${w.col}"`:''} aria-label="${dshort(d)}"><span class="dn">${d.getDate()}</span><span class="wk${w?'':' rest'}">${w?esc(shortOf(w)):offOn(c,k)?'Away':'Rest'}</span>${pt?'<span class="pt">PT</span>':''}${ci&&!pt?'<span class="pt" style="background:var(--glow);color:var(--ink)">Check-in</span>':''}</button>`}
- const sd=S.uday?parse(S.uday):null;
- return `<div class="card"><div class="row" style="margin-bottom:10px"><button class="btn x" data-calm="-1" aria-label="Previous month">‹</button><h2 style="margin:0">${f1.toLocaleDateString('en-AU',{month:'long',year:'numeric'})}</h2><button class="btn x" data-calm="1" aria-label="Next month">›</button></div>
- <div class="mcal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(h=>`<div class="h">${h}</div>`).join('')}${cells}</div>
- <div class="legend2">${myWorkouts(c).map(k=>WO[k]).map(o=>`<span><i style="background:${o.col}"></i>${esc(o.name)}</span>`).join('')}</div>
- ${sd?`<div class="addbox"><b>${dstr(sd)}</b><p class="small" style="margin:4px 0 0">${WO[wOn(c,sd)]?esc(WO[wOn(c,sd)].name):offOn(c,iso(sd))?'On holiday':'Rest day'}${calSess(c).filter(x=>x.date===S.uday).map(x=>` · PT session ${tfmt(x.m)}`).join('')}${sd.getDay()===4?' · Weekly check-in':''}</p><p class="small" style="margin:4px 0 0"><b>Habits:</b> ${habOn(c,sd).map(h=>esc(h.name)).join(' · ')||'none'}</p></div>`:'<p class="small" style="margin:8px 0 0">Tap a day to see what\u2019s planned.</p>'}</div>`}
+/* ---------- calendar: easy week list, add, move, make up ---------- */
+const calWho=()=>S.mode==='coach'?byId(S.sub||S.calC):byId(ME);
+const wName=(c,id)=>{const n=WO[id]?WO[id].name:'Workout';return n.startsWith(first(c.name)+' · ')?n.slice(first(c.name).length+3):n};
+const missFrom=c=>{const a=wFrom(c),b=c.phase?c.phase.start:'';return a>b?a:b};
+const relDay=k=>{const n=ddiff(iso(T0),k);return n===0?'Today':n===1?'Tomorrow':n===-1?'Yesterday':parse(k).toLocaleDateString('en-AU',{weekday:'long'})};
+/* what happened with a workout planned on day k: done / made (made up later) / miss / todo */
+function wStat(c,k,wid){const td=iso(T0);if(wlogOn(c,k).includes(wid))return {s:'done'};if(k>=td)return {s:'todo'};
+ for(let i=1;i<=6;i++){const n=iso(addD(parse(k),i));if(n>td)break;if(wlogOn(c,n).includes(wid)&&!woOn(c,parse(n)).includes(wid))return {s:'made',on:n}}
+ return {s:k>=missFrom(c)?'miss':'old'}}
+function dayW(c,k){const d=parse(k),plan=woOn(c,d),out=plan.map(w=>({w,...wStat(c,k,w)})).filter(x=>x.s!=='old');wlogOn(c,k).forEach(w=>{if(WO[w]&&!plan.includes(w))out.push({w,s:'done',extra:true})});return out}
+const missedW=c=>{const out=[];for(let i=7;i>=1;i--){const k=iso(addD(T0,-i));dayW(c,k).forEach(x=>{if(x.s==='miss')out.push({k,w:x.w})})}return out};
+const movedFrom=(c,k,w)=>{const m=mvAll(c).filter(x=>x.w===w&&x.to===k).at(-1);return m||null};
+function moveSheet(c,k,wid,coach){const opts=[];for(let i=0;i<8;i++){const t=iso(addD(T0,i));if(t!==k&&!offOn(c,t))opts.push(t)}
+ return `<div class="addbox"><b>Move ${esc(wName(c,wid))} to</b><div class="mvgrid">${opts.map(t=>{const has=woOn(c,parse(t));return `<button data-mvt="${t}" ${has.includes(wid)?'disabled':''}><b>${esc(relDay(t))}</b><span>${dsh(t)}</span><span class="${has.length?'':'free'}">${has.length?has.map(x=>esc(wName(c,x))).join(' + '):'Free day'}</span></button>`}).join('')}</div>
+ <label for="mv-d">Or pick another date</label><div class="row" style="gap:8px"><input id="mv-d" type="date" min="${iso(T0)}" style="flex:1"><button class="btn" data-mvd>Move</button></div>
+ <div class="row" style="margin-top:10px">${coach?`<button class="btn sm ghost" data-mvrm style="color:var(--alert)">Take it off this day</button>`:'<span></span>'}<button class="btn sm ghost" data-mvx>Close</button></div></div>`}
+function habSheet(c,k,h){const one=!!h.on;return `<div class="addbox"><b>${hName(h)}</b>
+ ${one?'':`<p class="small" style="margin:8px 0 0">Which days? Tap to change.</p><div class="grid7">${[1,2,3,4,5,6,0].map(x=>`<button class="chip" data-hbd="${x}" aria-pressed="${h.days.includes(x)}" aria-label="${DN[x]}">${DN[x][0]}</button>`).join('')}</div>`}
+ <label for="hb-d">${one?'Move it to':'Move just this one to'}</label><div class="row" style="gap:8px"><input id="hb-d" type="date" min="${iso(T0)}" style="flex:1"><button class="btn" data-hbmv>Move</button></div>
+ <div class="wrap" style="margin-top:10px">${one?'':`<button class="btn sm ghost" data-hbskip>Skip this day only</button>`}<button class="btn sm ghost" data-hbdel style="color:var(--alert)">${one?'Delete':'Delete from every day'}</button><button class="btn sm ghost" data-mvx>Close</button></div></div>`}
+function addSheet(c,k){const a=S.calAdd,f2=c.type==='Face to Face',on=woOn(c,parse(k)),mine=Object.keys(WO).filter(x=>x.startsWith('p_'+c.id+'_')),oth=Object.keys(WO).filter(x=>!x.startsWith('p_')),wd=parse(k).toLocaleDateString('en-AU',{weekday:'long'});
+ const btn=x=>`<button class="addw" data-addw="${x}" ${on.includes(x)?'disabled':''}><i style="background:${WO[x].col||'var(--brand)'}"></i><span>${esc(wName(c,x))}</span><b>${on.includes(x)?'Added':'+ Add'}</b></button>`;
+ return `<div class="addbox"><div class="row"><b>Add to ${esc(relDay(k))}, ${dsh(k)}</b><button class="btn x" data-mvx aria-label="Close">×</button></div>
+ <div class="tabs" style="margin-top:8px">${[['w','Workout'],...(f2?[]:[['h','Habit or to-do']]),['o','Holiday']].map(([t,l])=>`<button data-addt="${t}" aria-pressed="${a.t===t}">${l}</button>`).join('')}</div>
+ ${a.t==='w'?`${offOn(c,k)?'<p class="small">They\u2019re on holiday this day, so workouts won\u2019t show.</p>':`${mine.length?`<p class="small" style="margin:10px 0 0"><b>${esc(first(c.name))}\u2019s program</b></p>${mine.map(btn).join('')}`:''}<p class="small" style="margin:12px 0 0"><b>Templates and extras</b></p>${oth.map(btn).join('')}`}`
+ :a.t==='h'?`<label for="ah-n">What is it?</label><input id="ah-n" data-ahn value="${esc(a.n||'')}" placeholder="e.g. Book DEXA scan, 10 minute walk">
+  <div class="wrap" style="margin-top:8px">${HPRE.filter(p=>!c.habits.some(h=>h.name===p&&!h.on)).slice(0,8).map(p=>`<button class="chip" data-ahp="${esc(p)}">${esc(p)}</button>`).join('')}</div>
+  <label>How often?</label><div class="opts">${[['once',`Just ${wd} ${dsh(k)}`],['week',`Every ${wd}`],['day','Every day'],['wkd','Weekdays']].map(([v,l])=>`<button class="opt" data-ahr="${v}" aria-pressed="${(a.r||'once')===v}"><span class="rad"></span>${l}</button>`).join('')}</div>
+  <button class="btn full" data-ahsave>Add to calendar</button>`
+ :`<label for="ao-b">First day away: ${dsh(k)}. Last day away</label><input id="ao-b" type="date" min="${k}"><button class="btn full" data-aosave>Save holiday</button>`}</div>`}
+function dayCard(c,k,coach){const d=parse(k),td=iso(T0),ws=dayW(c,k),off=offOn(c,k),f2=c.type==='Face to Face',hs=f2?[]:habOn(c,d),hh=coach?((c._logs&&c._logs.hh)||{}):S.hh||{},hdn=h=>!coach&&k===td?hDone(c,h):(hh[k]||[]).includes(h.id),
+  pt=calSess(c).filter(x=>x.date===k),wt=c.meas.find(m=>m.date===k&&m.weight!=null&&m.weight!==''),ci=!f2&&d.getDay()===4&&!off,ciD=(c.cih||[]).some(x=>x>=k&&x<=iso(addD(d,3)));
+ const row=(cls,ic,t,sub,act)=>`<div class="cit ${cls}"><span class="cic">${ic}</span><span class="cin"><b>${t}</b>${sub?`<span>${sub}</span>`:''}</span>${act||''}</div>`;
+ const wr=ws.map(x=>{const w=WO[x.w],op=S.calMv&&S.calMv.k===k&&S.calMv.w===x.w,mf=movedFrom(c,k,x.w),can=!x.extra&&(x.s==='todo'||x.s==='miss');
+  const sub=x.s==='done'?'Completed':x.s==='made'?`Made up on ${relDay(x.on)==='Today'?'today':dshort(parse(x.on))}`:x.s==='miss'?'Missed':`About ${estMin(w)} min · ${w.ex.length} exercise${w.ex.length===1?'':'s'}`;
+  return `<div class="cit wk st-${x.s}" style="--c:${w.col||'var(--brand)'}"><span class="cic">${x.s==='done'||x.s==='made'?'✓':x.s==='miss'?'!':''}</span><span class="cin"><b>${esc(wName(c,x.w))}</b><span>${sub}${mf&&x.s!=='done'?` · moved from ${dsh(mf.from)}`:''}</span></span>${can?`<span class="cib">${!coach&&k===td?`<button class="btn sm" data-xw="${x.w}" data-calstart>Start</button>`:''}${x.s==='miss'?`<button class="btn sm" data-mvnow="${k}|${x.w}">Do today</button>`:''}<button class="btn sm ghost" data-mvo="${k}|${x.w}" aria-expanded="${!!op}">Move</button></span>`:''}</div>${op?moveSheet(c,k,x.w,coach):''}`}).join('');
+ const hr=hs.map(h=>{const dn=hdn(h),op=coach&&S.calHb&&S.calHb.k===k&&S.calHb.id===h.id,live=!coach&&k===td&&!/Log all my meals/.test(h.name);
+  const tick=live?`<button class="cht" ${h.goal?'data-watick':'data-hdone2'}="${h.id}" aria-pressed="${dn}" aria-label="Tick off ${esc(h.name)}">${dn?'✓':''}</button>`:`<span class="cht" aria-pressed="${dn}" role="img" aria-label="${dn?'Done':'Not done'}">${dn?'✓':''}</span>`;
+  return `<div class="chb${dn?' done':''}">${tick}<span>${hName(h)}</span>${coach?`<button class="btn sm ghost" data-hbo="${k}|${h.id}">Edit</button>`:''}</div>${op?habSheet(c,k,h):''}`}).join('');
+ return `<section class="card dcd${k===td?' now':''}" id="day-${k}"><div class="row"><h2>${esc(relDay(k))} <span class="small">${dsh(k)}</span></h2>${coach?`<button class="btn sm" data-addo="${k}">+ Add</button>`:''}</div>
+ ${coach&&S.calAdd&&S.calAdd.k===k?addSheet(c,k):''}
+ ${off?row('hol','🌴','On holiday',`Back ${dshort(addD(parse(off[1]),1))}`):''}
+ ${pt.map(x=>row('ptc','PT','PT session with Lex',`${tfmt(x.m)}${x.where?' · '+esc(x.where):''}`)).join('')}${wr}
+ ${wt?row('ok','✓',`Weighed in: ${wt.weight} kg`):!off&&!f2&&d.getDay()===1&&k>=td?row('','⚖️','Weigh-in','Best before breakfast'):''}
+ ${ci&&(k>=td||ciD)?row(ciD?'ok':'',ciD?'✓':'📋','Weekly check-in',ciD?'Sent':'Lex sends feedback on Friday',!coach&&k===td&&!ciD?'<button class="btn sm" data-ciform>Start</button>':''):''}
+ ${!ws.length&&!off&&!pt.length?`<p class="muted" style="margin:6px 0 0">${k>=td?'Rest day':'No workout'}</p>`:''}
+ ${hs.length?`<div class="chh"><b>Habits</b><span class="small">${k<=td?hs.filter(hdn).length+' of '+hs.length+' done':hs.length+' planned'}</span></div>${hr}`:''}</section>`}
+function calBody(c,coach){const td=iso(T0),sel=S.calDay||td,mon=ciMon(sel),v=S.calV||'week',mw=missedW(c);
+ const strip=(()=>`<div class="wstrip">${Array.from({length:7},(_,i)=>{const d=addD(parse(mon),i),k=iso(d),ws=dayW(c,k);return `<button data-cday="${k}" class="${k===td?'now':''}" aria-pressed="${k===sel}" aria-label="${dshort(d)}"><span>${DN[d.getDay()]}</span><b>${d.getDate()}</b><i>${offOn(c,k)?'🌴':ws.slice(0,2).map(x=>`<em class="st-${x.s}" style="--c:${WO[x.w].col||'var(--brand)'}">${x.s==='done'||x.s==='made'?'✓':x.s==='miss'?'!':''}</em>`).join('')}</i></button>`}).join('')}</div>`)();
+ const lab=mon===ciMon(td)?'This week':mon===ciMon(iso(addD(T0,7)))?'Next week':mon===ciMon(iso(addD(T0,-7)))?'Last week':`${dsh(mon)} to ${dsh(iso(addD(parse(mon),6)))}`;
+ const head=`<div class="card"><div class="row"><div class="tabs" style="margin:0">${[['week','Week'],['month','Month']].map(([k,l])=>`<button data-cv="${k}" aria-pressed="${v===k}">${l}</button>`).join('')}</div>${sel!==td||v==='month'?'<button class="btn sm ghost" data-ctoday>Today</button>':''}</div>`;
+ if(v==='month'){const y=S.calM.getFullYear(),m=S.calM.getMonth(),f1=new Date(y,m,1),g0=addD(f1,-((f1.getDay()+6)%7));let cells='';
+  for(let i=0;i<42;i++){const d=addD(g0,i);if(i>=35&&d.getMonth()!==m)break;const k=iso(d),ws=dayW(c,k),x=ws[0],w=x&&WO[x.w];
+   cells+=`<button class="mc${d.getMonth()===m?'':' out'}${w?' on':''}${k===td?' today':''}" data-cday="${k}" aria-label="${dshort(d)}: ${w?esc(wName(c,x.w)):'Rest day'}"${w?` style="background:${w.col};border-color:${w.col}"`:''}><span class="dn">${d.getDate()}${x&&(x.s==='done'||x.s==='made')?'<span class="st ok" aria-label="done">✓</span>':x&&x.s==='miss'?'<span class="st miss" aria-label="missed">✗</span>':''}</span><span class="wk${w?'':' rest'}">${w?esc(shortOf(w))+(ws.length>1?' +'+(ws.length-1):''):offOn(c,k)?'Away':'Rest'}</span>${calSess(c).some(s=>s.date===k)?'<span class="pt">PT</span>':''}</button>`}
+  return head+`<div class="row" style="margin:12px 0 10px"><button class="btn x" data-calm="-1" aria-label="Previous month">‹</button><h2 style="margin:0">${f1.toLocaleDateString('en-AU',{month:'long',year:'numeric'})}</h2><button class="btn x" data-calm="1" aria-label="Next month">›</button></div>
+  <div class="mcal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(h=>`<div class="h">${h}</div>`).join('')}${cells}</div><p class="small" style="margin:10px 0 0">Tap a day to open it.</p></div>`}
+ return head+`<div class="row" style="margin:12px 0 10px"><button class="btn x" data-cw="-7" aria-label="Previous week">‹</button><h2 style="margin:0">${lab}</h2><button class="btn x" data-cw="7" aria-label="Next week">›</button></div>${strip}</div>
+ ${mw.length&&sel>=td&&!offOn(c,td)?`<div class="card misc"><h2>${coach?'Missed workouts':'Missed one? Make it up'}</h2><p class="small" style="margin:0 0 4px">From the last 7 days</p>${mw.map(x=>`<div class="cit wk st-miss" style="--c:${WO[x.w].col||'var(--brand)'}"><span class="cic">!</span><span class="cin"><b>${esc(wName(c,x.w))}</b><span>${dshort(parse(x.k))}</span></span><span class="cib"><button class="btn sm" data-mvnow="${x.k}|${x.w}">Do today</button><button class="btn sm ghost" data-mvo="${x.k}|${x.w}">Move</button></span></div>${S.calMv&&S.calMv.k===x.k&&S.calMv.w===x.w?moveSheet(c,x.k,x.w,coach):''}`).join('')}</div>`:''}
+ ${Array.from({length:7},(_,i)=>dayCard(c,iso(addD(parse(sel),i)),coach)).join('')}`}
+function uCalTab(){return `<div class="hello"><h1>Calendar</h1><p>Tap Move if a day doesn\u2019t suit. Any order is fine.</p></div>${calBody(byId(ME),false)}`}
+function cCal(){const L=ACTIVE().filter(c=>!/One-off/.test(c.type||'')).slice().sort((a,b)=>a.name.localeCompare(b.name));if(S.calC&&!L.some(c=>c.id===S.calC))S.calC=null;const c=S.calC?byId(S.calC):null,td=iso(T0);
+ const pick=`<div class="card"><label for="calc" style="margin-top:0">Whose calendar?</label><select id="calc" data-calc><option value="">Everyone</option>${L.map(x=>`<option value="${x.id}" ${S.calC===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>`;
+ if(c)return `<div class="hello"><h1>Calendar</h1></div>${pick}${calBody(c,true)}<div class="grid2"><button class="btn full ghost" data-calprof="${c.id}">Schedule a program</button><button class="btn full ghost" data-open="${c.id}">Open profile</button></div>`;
+ const k=S.calDay||td,mon=ciMon(k),R=[],rest=[],away=[];L.forEach(x=>{const ws=dayW(x,k),pt=calSess(x).filter(s=>s.date===k);if(offOn(x,k))away.push(x);else if(ws.length||pt.length)R.push([x,ws,pt]);else rest.push(x)});
+ return `<div class="hello"><h1>Calendar</h1></div>${pick}<div class="card"><div class="row" style="margin-bottom:10px"><button class="btn x" data-cw="-7" aria-label="Previous week">‹</button><h2 style="margin:0">${esc(relDay(k))} ${dsh(k)}</h2><button class="btn x" data-cw="7" aria-label="Next week">›</button></div>
+ <div class="wstrip">${Array.from({length:7},(_,i)=>{const d=addD(parse(mon),i),q=iso(d),n=L.filter(x=>dayW(x,q).length).length;return `<button data-cday="${q}" class="${q===td?'now':''}" aria-pressed="${q===k}" aria-label="${dshort(d)}, ${n} training"><span>${DN[d.getDay()]}</span><b>${d.getDate()}</b><i class="n">${n||''}</i></button>`}).join('')}</div></div>
+ <div class="card"><h2>Training ${k===td?'today':'this day'}</h2>${R.map(([x,ws,pt])=>`<button class="wrow" data-calpick="${x.id}">${avHTML(x,40)}<span style="flex:1;min-width:0"><b>${esc(x.name)}</b><br><span class="small">${[...pt.map(s=>'PT '+tfmt(s.m)),...ws.map(w=>esc(wName(x,w.w)))].join(' · ')}</span></span>${ws.length?`<span class="tag ${ws.every(w=>w.s==='done'||w.s==='made')?'okl':ws.some(w=>w.s==='miss')?'hot':''}">${ws.every(w=>w.s==='done'||w.s==='made')?'✓ Done':ws.some(w=>w.s==='miss')?'Missed':'Planned'}</span>`:''}</button>`).join('')||'<p class="muted" style="margin:0">Nobody has a workout this day.</p>'}
+ ${away.length?`<p class="small" style="margin:12px 0 0"><b>🌴 On holiday:</b> ${away.map(x=>esc(first(x.name))).join(', ')}</p>`:''}${rest.length?`<p class="small" style="margin:8px 0 0"><b>Rest day:</b> ${rest.map(x=>esc(first(x.name))).join(', ')}</p>`:''}</div>`}
+function addMove(c,w,from,to){const m={w,from,to,t:Date.now()},cut=iso(addD(T0,-90)),f=S.mode==='coach'?'mv':'mvL';c[f]=[...(c[f]||[]).filter(x=>(x.to||x.from)>=cut||x.from>=cut),m]}
+function doMove(k,w,to){const c=calWho();if(!to)return toast('Pick a date');if(to<iso(T0))return toast('Pick today or a later date');if(offOn(c,to))return toast('That day is in their holiday');if(woOn(c,parse(to)).includes(w))return toast('That workout is already on that day');
+ addMove(c,w,k,to);S.calMv=null;toast(`Moved to ${relDay(to)==='Today'?'today':dshort(parse(to))}`);render()}
+function calClick(d){const c=calWho();
+ if(d.cv){S.calV=d.cv;const x=parse(S.calDay||iso(T0));S.calM=new Date(x.getFullYear(),x.getMonth(),1);return render(),true}
+ if('ctoday' in d){S.calDay=null;S.calV='week';return render(),true}
+ if(d.cday){S.calDay=d.cday;S.calV='week';S.calMv=S.calHb=S.calAdd=null;return render(),true}
+ if(d.cw){const m=iso(addD(parse(ciMon(S.calDay||iso(T0))),+d.cw));S.calDay=m===ciMon(iso(T0))?null:m;S.calMv=S.calHb=S.calAdd=null;return render(),true}
+ if(d.calpick){S.calC=d.calpick;render();scrollTo(0,0);return true}
+ if(d.calprof){go({...CLR,tab:'clients',sub:d.calprof,ptab:'calendar'});return true}
+ if(d.mvo){const [k,w]=d.mvo.split('|'),o=S.calMv;S.calMv=o&&o.k===k&&o.w===w?null:{k,w};S.calHb=S.calAdd=null;return render(),true}
+ if(d.mvnow){const [k,w]=d.mvnow.split('|');doMove(k,w,iso(T0));return true}
+ if(d.mvt){doMove(S.calMv.k,S.calMv.w,d.mvt);return true}
+ if('mvd' in d){doMove(S.calMv.k,S.calMv.w,$('#mv-d').value);return true}
+ if('mvrm' in d){addMove(c,S.calMv.w,S.calMv.k,null);S.calMv=null;toast('Taken off this day');return render(),true}
+ if('mvx' in d){S.calMv=S.calHb=S.calAdd=null;return render(),true}
+ if(d.addo){S.calAdd=S.calAdd&&S.calAdd.k===d.addo?null:{k:d.addo,t:'w'};S.calMv=S.calHb=null;return render(),true}
+ if(d.addt){S.calAdd.t=d.addt;return render(),true}
+ if(d.addw){c.cx=[...(c.cx||[]).filter(x=>x.d>=iso(addD(T0,-90))),{d:S.calAdd.k,w:d.addw,t:Date.now()}];toast(`${wName(c,d.addw)} added to ${dshort(parse(S.calAdd.k))}`);S.calAdd=null;return render(),true}
+ if(d.ahp){S.calAdd.n=d.ahp;return render(),true}
+ if(d.ahr){S.calAdd.r=d.ahr;return render(),true}
+ if('ahsave' in d){const a=S.calAdd,n=(a.n||'').trim(),r=a.r||'once';if(!n)return toast('Type what it is first'),true;const dw=parse(a.k).getDay();
+  c.habits.push({id:'h'+Date.now(),name:n,goal:r==='once'?null:hgoal(n),streak:0,adh:null,start:a.k,days:r==='once'?[]:r==='week'?[dw]:r==='day'?ALL.slice():WKD.slice(),...(r==='once'?{on:a.k}:{})});c.onb.habits=true;S.calAdd=null;toast('Added to their calendar');return render(),true}
+ if('aosave' in d){const a=S.calAdd.k,b=$('#ao-b').value;if(!b||b<a)return toast('Pick the last day away'),true;if((c.off||[]).some(o=>a<=o[1]&&b>=o[0]))return toast('Those dates overlap a holiday already saved'),true;c.off=[...(c.off||[]),[a,b]];S.calAdd=null;toast(`Holiday saved. Program is back ${dshort(addD(parse(b),1))}`);return render(),true}
+ if(d.hbo){const [k,id]=d.hbo.split('|'),o=S.calHb;S.calHb=o&&o.k===k&&o.id===id?null:{k,id};S.calMv=S.calAdd=null;return render(),true}
+ if(S.calHb&&('hbskip' in d||'hbdel' in d||'hbmv' in d||d.hbd)){const {k,id}=S.calHb,h=c.habits.find(x=>x.id===id);if(!h)return true;
+  if(d.hbd){const x=+d.hbd,n=h.days.includes(x)?h.days.filter(y=>y!==x):[...h.days,x].sort();if(!n.length)return toast('Keep at least one day, or delete it'),true;h.days=n;return render(),true}
+  if('hbdel' in d){if(!h.on&&S.hbSure!==id){S.hbSure=id;return toast('Tap delete again to remove it from every day'),true}S.hbSure=null;c.habits=c.habits.filter(x=>x.id!==id);toast('Deleted')}
+  if('hbskip' in d){h.skip=[...(h.skip||[]),k];toast('Skipped for that day only')}
+  if('hbmv' in d){const to=$('#hb-d').value;if(!to)return toast('Pick a date'),true;if(h.on)h.on=h.start=to;else{h.skip=[...(h.skip||[]),k];c.habits.push({id:'h'+Date.now(),name:h.name,goal:null,streak:0,adh:null,start:to,days:[],on:to})}toast(`Moved to ${dshort(parse(to))}`)}
+  S.calHb=null;return render(),true}
+ return false}
 function avEditor(c){const tab=S.avtab||'ani';
  return `<div class="card"><div class="row"><h2>Your avatar</h2><button class="btn x" data-avedit aria-label="Close">×</button></div>
  <div class="tabs" style="margin-top:4px">${[['ani','Animals & characters'],['photo','Photo'],['ini','Initials']].map(([k,l])=>`<button data-avtab="${k}" aria-pressed="${tab===k}">${l}</button>`).join('')}</div>
@@ -1544,20 +1627,20 @@ function delClientCard(c){const f=first(c.name);return `<div class="card" style=
 
 /* ---------- render ---------- */
 const view=$('#view');
-function navItems(){return S.mode==='coach'?[['today','Today','home',alerts().length],['clients','Clients','users'],['programs','Settings','list'],['chat','Messages','chat',Object.values(S.unread||{}).reduce((a,b)=>a+b,0)],['chal','Challenge','trophy']]
- :[['today','Today','home'],['workout','Workout','dumb'],['food','Food','food'],['progress','Progress','chart'],['forms','Forms','list',formsDue(byId(ME)||{}).length+(byId(ME)&&!byId(ME).ciDone&&T0.getDay()>=4?1:0)],['chat','Chat','chat',Object.values(S.unread||{}).reduce((a,b)=>a+b,0)],...(S.chals.some(x=>x.members.includes(ME))?[['chal','Challenge','trophy']]:[])]}
+function navItems(){return S.mode==='coach'?[['today','Today','home',alerts().length],['clients','Clients','users'],['calendar','Calendar','cal'],['chat','Messages','chat',Object.values(S.unread||{}).reduce((a,b)=>a+b,0)],['chal','Challenge','trophy'],['programs','Settings','list']]
+ :[['today','Today','home'],['calendar','Calendar','cal'],['workout','Workout','dumb'],['food','Food','food'],['progress','Progress','chart'],['forms','Forms','list',formsDue(byId(ME)||{}).length+(byId(ME)&&!byId(ME).ciDone&&T0.getDay()>=4?1:0)],['chat','Chat','chat',Object.values(S.unread||{}).reduce((a,b)=>a+b,0)],...(S.chals.some(x=>x.members.includes(ME))?[['chal','Challenge','trophy']]:[])]}
 const sub=()=>S.thread||S.sub||S.lead||S.onb||S.edit||S.book||S.build;
 function render(){for(const k in charts)delete charts[k];C.forEach(c=>{if(c.pfoods)for(const k in c.pfoods)if(!FOODS[k])addFoodsG({[k]:c.pfoods[k]})});document.body.className=S.mode==='coach'?(S.edit?'coach wbon':'coach'):'cli';S.unread=S.unread||{};if(S.mode==='coach'&&S.thread)delete S.unread[S.thread];if(S.mode!=='coach'&&S.tab==='chat')S.unread={};
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));
  let h;
  if(S.mode!=='coach'&&S.tab==='chal'&&!S.chals.some(x=>x.members.includes(ME)))S.tab='today';
- if(S.mode==='coach')h=S.thread?thread(S.thread,false):S.edit&&S.edit.draft!=null?editView():S.cimpView?importView():S.qeView?quickView():S.mpView?pdfsView():S.build?builderView():S.onb?onbView():S.edit?editView():S.book?bookForm():S.sub?profile():S.lead?leadView():{today:cToday,clients:cClients,programs:cPrograms,chat:cChat,chal:cChal}[S.tab]();
+ if(S.mode==='coach')h=S.thread?thread(S.thread,false):S.edit&&S.edit.draft!=null?editView():S.cimpView?importView():S.qeView?quickView():S.mpView?pdfsView():S.build?builderView():S.onb?onbView():S.edit?editView():S.book?bookForm():S.sub?profile():S.lead?leadView():{today:cToday,clients:cClients,programs:cPrograms,calendar:cCal,chat:cChat,chal:cChal}[S.tab]();
  else if(privNeeded(byId(ME)))h=privPage();
  else if(S.agrView&&agrNeeded(byId(ME)))h=agrPage();
  else if(S.ciView)h=ciPage();
  else if(S.fView)h=fPage();
  else if(S.cyView&&isF(byId(ME)))h=cyPage();
- else h={today:uToday,workout:uWorkout,food:uFood,progress:uProgress,forms:uForms,chat:()=>thread(ME,true),chal:()=>board(ME)}[S.tab]();
+ else h={today:uToday,calendar:uCalTab,workout:uWorkout,food:uFood,progress:uProgress,forms:uForms,chat:()=>thread(ME,true),chal:()=>board(ME)}[S.tab]();
  view.innerHTML=h;setTimeout(sigInit,0);setTimeout(fitWidth,60);
  $('#nav').innerHTML=navItems().map(([k,l,ic,b])=>`<button data-tab="${k}" aria-current="${S.tab===k&&!(S.mode==='coach'&&sub())?'page':'false'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[ic]}</svg>${l}${b?`<span class="badge">${b}</span>`:''}</button>`).join('');
  drawCharts();const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight;if(typeof scheduleSave==='function')scheduleSave()}
@@ -1569,14 +1652,15 @@ function startOnb(l){S.onb={from:l&&l.id?l.id:null,name:l?l.name:'',email:l?l.em
 function saveLeadFields(){const l=S.leads.find(x=>x.id===S.lead);document.querySelectorAll('[data-lf]').forEach(i=>l[i.dataset.lf]=i.value)}
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(('calstart' in d?(S.tab='workout',false):calClick(d)))return;
  if(d.mode)return go({ciView:false,mode:d.mode,tab:'today',...CLR});
  if('wall' in d){draftSave();S.xw=null;S.wtab='mine'}
- if(d.tab){if(d.tab==='programs')S.pseg='home';return go({tab:d.tab,ciView:false,...CLR})}
+ if(d.tab){if(d.tab==='calendar'){S.calDay=null;S.calV='week';S.calMv=S.calHb=S.calAdd=null}if(d.tab==='programs')S.pseg='home';return go({tab:d.tab,ciView:false,...CLR})}
  if(d.open)return go({...CLR,sub:d.open,ptab:'overview',calSel:null,calM:new Date(T0.getFullYear(),T0.getMonth(),1)});
  if(d.lead){return go({...CLR,lead:d.lead})}
  if(d.thread)return go({thread:d.thread});
  if('back' in d)return back();
- if(d.ptab){S.sch=null;S.hdraft={name:'',days:ALL.slice(),start:iso(T0)};return go({ptab:d.ptab})}
+ if(d.ptab){S.sch=null;S.calDay=null;S.calV='week';S.calMv=S.calHb=S.calAdd=null;S.hdraft={name:'',days:ALL.slice(),start:iso(T0)};return go({ptab:d.ptab})}
  if(d.cseg)return go({cseg:d.cseg});
  if('book' in d)return go({book:true});
  if('newclient' in d)return startOnb(null);
@@ -1607,7 +1691,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if('schopen' in d){const c=byId(S.sub),mon=addD(T0,-((T0.getDay()+6)%7)),pat={};ALL.forEach(x=>pat[x]=wBase(c,addD(mon,(x+6)%7)));S.sch={start:iso(nextMon()),weeks:8,pat};return render()}
  if('schclose' in d){S.sch=null;return render()}
  if(d.sw){S.sch.weeks=+d.sw;return render()}
- if('schapply' in d){const c=byId(S.sub);c.onb.program=true;const o=S.sch,st=parse(o.start);c.phase={name:o.name||'New phase',start:o.start,end:iso(addD(st,o.weeks*7-1))};for(let i=0;i<o.weeks*7;i++){const dd=addD(st,i);c.cal[iso(dd)]=o.pat[dd.getDay()]||'rest'}
+ if('schapply' in d){const c=byId(S.sub);c.onb.program=true;const o=S.sch,st=parse(o.start);c.mvT={t:Date.now(),d:o.start};c.cx=(c.cx||[]).filter(x=>x.d<o.start);c.mv=(c.mv||[]).filter(x=>(x.to||x.from)<o.start);c.phase={name:o.name||'New phase',start:o.start,end:iso(addD(st,o.weeks*7-1))};for(let i=0;i<o.weeks*7;i++){const dd=addD(st,i);c.cal[iso(dd)]=o.pat[dd.getDay()]||'rest'}
   send(c.id,`Your new ${o.weeks}-week program starts ${dshort(st)}! Check your calendar in the app 💪`,true);S.calM=new Date(st.getFullYear(),st.getMonth(),1);S.sch=null;if(c.id===ME)S.log=null;toast(`${o.weeks} weeks added to the calendar`);return render()}
  if(d.hpre){S.hdraft.name=d.hpre;S.hdraft.emoji=null;if(HSUN.some(x=>d.hpre.includes(x)))S.hdraft.days=[0];return render()}
  if(d.hemo){S.hdraft.emoji=S.hdraft.emoji===d.hemo?null:d.hemo;return render()}
@@ -1741,16 +1825,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.fbsend){const c=byId(d.fbsend),v=($('#fb-'+c.id).value||'').trim();if(!v)return toast('Write your feedback first');c.ci.fb=v;c.fbk={text:v,date:dshort(T0),for:c.ci.date};(c.fbh=c.fbh||{})[ciMon(c.ci.date)]=iso(T0);send(c.id,'📝 Your check-in feedback: '+v,true);S.ciOpen=null;toast(`Feedback sent to ${first(c.name)}`);return render()}
  if(d.hdone2){const c=byId(ME),h=c.habits.find(x=>x.id===d.hdone2);S.hdone[d.hdone2]=!S.hdone[d.hdone2];habitSync(c);
   if(S.hdone[d.hdone2]&&h){const st=hStreak(c,h,S.hh),CH=['🙌','💪','✨','🔥','🎉','💜','⭐'];toast([3,7,14,21,30,50,100].includes(st)?`🔥 ${st}-day streak on ${hName(h,1)}! Keep it going`:`${CH[Math.floor(Math.random()*CH.length)]} Nice! ${hName(h,1)} ticked off`)}return render()}
- if('ucal' in d){S.ucal=!S.ucal;return render()}
  if(d.uday){S.uday=S.uday===d.uday?null:d.uday;return render()}
  if(d.mkey){S.mkey=d.mkey;return render()}
  if(d.umkey){S.umkey=d.umkey;return render()}
  if(d.pseg){S.pseg=d.pseg;render();scrollTo(0,0);return}
  if(d.lg!==undefined&&b.closest('.tabs')&&S.pseg==='lib'){S.lg=d.lg;return render()}
  if('newex' in d){const n=$('#nx').value.trim();if(!n)return toast('Name the exercise');if(LIB.some(x=>x[0].toLowerCase()===n.toLowerCase()))return toast('Already in the library');LIB.unshift([n,$('#ng').value,$('#ne').value.trim()||'Other']);S.lq=n;S.lg='';toast('Added to your library');return render()}
- if(d.day){S.calSel=S.calSel===d.day?null:d.day;return render()}
  if(d.calm){S.uday=null;S.calM=new Date(S.calM.getFullYear(),S.calM.getMonth()+Number(d.calm),1);S.calSel=null;return render()}
- if(d.setday){const c=byId(S.sub);c.cal[S.calSel]=d.setday;if(c.id===ME&&S.calSel===iso(T0))S.log=null;toast(`${dshort(parse(S.calSel))}: ${d.setday==='rest'?'rest day':WO[d.setday].name}`);return render()}
  if('rep4' in d){const c=byId(S.sub),mon=addD(T0,-((T0.getDay()+6)%7));for(let w=1;w<4;w++)for(let i=0;i<7;i++)c.cal[iso(addD(mon,w*7+i))]=wBase(c,addD(mon,i));toast('Repeated for the next 3 weeks');return render()}
  if('offopen' in d){S.offadd=true;return render()}
  if('offcancel' in d){S.offadd=false;return render()}
@@ -1880,7 +1961,7 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.id==='ag
  if(d.rcg){S.imp.tgt=S.imp.tgt||{};S.imp.tgt[d.rcg]=+t.value||0;return}
  if(d.img!=null){const [i,j]=d.img.split('|').map(Number);S.imp.meals[i][1][j].g=parseFloat(t.value)||0;return}
  if(d.imname!=null){S.imp.meals[+d.imname][0]=t.value;return}
- if('hn' in d)S.hdraft.name=t.value;
+ if('hn' in d)S.hdraft.name=t.value;if('ahn' in d&&S.calAdd)S.calAdd.n=t.value;if('calc' in d&&S.calC!==(t.value||null)){S.calC=t.value||null;S.calMv=S.calHb=S.calAdd=null;return render()}
  if('hs' in d)S.hdraft.start=t.value;
  if('ss' in d&&t.value){S.sch.start=t.value;render()}
  if(d.hdone){S.hdone[d.hdone]=t.checked;render()}
@@ -2011,8 +2092,8 @@ function habitSync(c){if(!c||S.mode==='coach')return;S.hh=S.hh||{};const td=iso(
  const cut=iso(addD(T0,-90));for(const k in S.hh)if(k<cut)delete S.hh[k]}
 function hStreak(c,h,hh){hh=hh||{};if(!Object.keys(hh).length&&!window.REAL)return (h.streak||0)+(S.mode!=='coach'&&hDone(c,h)?1:0);let n=0,d=T0;const td=iso(T0);
  if(!(hh[td]||[]).includes(h.id))d=addD(T0,-1);
- for(let i=0;i<400;i++){const k=iso(d);if(k<h.start)break;if((h.days||ALL).includes(d.getDay())){if((hh[k]||[]).includes(h.id))n++;else break}d=addD(d,-1)}return n}
-function hAdh(c,h,hh){if(!hh||!Object.keys(hh).length)return null;let tot=0,ok=0;for(let i=1;i<=28;i++){const d=addD(T0,-i),k=iso(d);if(k<h.start)break;if((h.days||ALL).includes(d.getDay())){tot++;if((hh[k]||[]).includes(h.id))ok++}}return tot?Math.round(ok/tot*100):null}
+ for(let i=0;i<400;i++){const k=iso(d);if(k<h.start)break;if(hOnD(h,d)){if((hh[k]||[]).includes(h.id))n++;else break}d=addD(d,-1)}return n}
+function hAdh(c,h,hh){if(!hh||!Object.keys(hh).length)return null;let tot=0,ok=0;for(let i=1;i<=28;i++){const d=addD(T0,-i),k=iso(d);if(k<h.start)break;if(hOnD(h,d)){tot++;if((hh[k]||[]).includes(h.id))ok++}}return tot?Math.round(ok/tot*100):null}
 
 /* ---------- food pictures ---------- */
 const FEMO={chk:'🍗',beef:'🥩',turk:'🍗',lamb:'🍖',salm:'🐟',tuna:'🐟',egg:'🥚',eggw:'🥚',tofu:'🍢',whey:'🥤',rice:'🍚',brice:'🍚',pot:'🥔',swp:'🍠',pasta:'🍝',oat:'🥣',bread:'🍞',wrap:'🌯',yog:'🥛',cott:'🧀',milk:'🥛',ber:'🫐',ban:'🍌',app:'🍎',veg:'🥕',broc:'🥦',sal:'🥗',oil:'🫒',avo:'🥑',alm:'🌰',pb:'🥜'};
@@ -2449,7 +2530,7 @@ function keepFile(file,onUrl,scope){const tmp=URL.createObjectURL(file);if(!wind
  setSave('Uploading…');REAL.upload(path,file).then(u=>{URLMAP[u]='sb://'+path;onUrl(u);setSave('Uploaded ✓');scheduleSave();render()}).catch(e=>{setSave('Upload failed');toast('Couldn\u2019t upload that file. Try again')});return tmp}
 const clean=o=>JSON.parse(JSON.stringify(o,(k,v)=>typeof v==='string'?(URLMAP[v]||(v.startsWith('blob:')?null:v)):v));
 const isThisWeek=d=>{const mon=addD(T0,-((T0.getDay()+6)%7));return !!d&&parse(d)>=mon};
-const LOGK=['wlog','priv','ci','cih','sig','lh','pics','udexa','ciDone','_logs','lifts','lastWorkout','cyl','fa'];
+const LOGK=['wlog','priv','ci','cih','sig','lh','pics','udexa','ciDone','_logs','lifts','lastWorkout','cyl','fa','mvL'];
 const fixPh=v=>String(v||'').trim().replace(/^4\d{8}$/,'0$&');
 function normC(c){if(c.phone)c.phone=fixPh(c.phone);if(c.sex==null)c.sex=c.cyc||c.cyl?'Female':'';const d={w:[],meas:[],steps:[],habits:[],cal:{},onb:{},cyc:null,days:3,type:'Online',goal:'General fitness',kcal:0,water:0,nut:0,missed:null,rpe:null,pb:null,due:false,email:'',phone:'',start:'',height:''};
  for(const k in d)if(c[k]==null)c[k]=JSON.parse(JSON.stringify(d[k]));if(!c.plan)c.plan=[['Breakfast',[]],['Lunch',[]],['Snack',[]],['Dinner',[]]];return c}
@@ -2462,7 +2543,7 @@ function mergeLogs(c,L){c._logs=L||{};if(!L)return c;addFoodsG(L.foods);
  if(L.lastWorkout){c.lastWorkout=L.lastWorkout;c.last=Math.round((T0-parse(L.lastWorkout))/864e5)}
  if(L.cyl)c.cyl=L.cyl;if(L.fa)c.fa=L.fa;
  {const ob=faA(c,'welcome'),mp=faA(c,'mealplan');if(mp.mp_sex)c.sex=mp.mp_sex;if(mp.mp_ht&&!c.height)c.height=mp.mp_ht;if(ob.ob_days)c.days=+ob.ob_days}
- if(L.rpe!=null)c.rpe=L.rpe;if(L.pb)c.pb=L.pb;if(L.lifts)c.lifts=L.lifts;if(L.sig)c.sig=L.sig;if(L.lh)c.lh=L.lh;if(L.pics)c.pics=L.pics;if(L.priv)c.priv=L.priv;if(L.wlog)c.wlog=L.wlog;if(L.udexa)c.udexa=L.udexa;return c}
+ if(L.rpe!=null)c.rpe=L.rpe;if(L.pb)c.pb=L.pb;if(L.lifts)c.lifts=L.lifts;if(L.sig)c.sig=L.sig;if(L.lh)c.lh=L.lh;if(L.pics)c.pics=L.pics;if(L.priv)c.priv=L.priv;if(L.wlog)c.wlog=L.wlog;c.mvL=L.mv||[];if(L.udexa)c.udexa=L.udexa;return c}
 async function resolveFiles(obj){const paths=new Set();JSON.stringify(obj,(k,v)=>{if(typeof v==='string'&&v.startsWith('sb://'))paths.add(v.slice(5));return v});
  if(!paths.size)return obj;let map={};try{map=await REAL.sign([...paths])}catch(e){}
  const swap=x=>{if(Array.isArray(x))return x.map(swap);if(x&&typeof x==='object'){for(const k in x)x[k]=swap(x[k]);return x}if(typeof x==='string'&&x.startsWith('sb://')){const u=map[x.slice(5)];if(u){URLMAP[u]=x;return u}return null}return x};return swap(obj)}
@@ -2474,7 +2555,7 @@ function buildDocs(){const d={};
   d.shared=clean({priv:PRIV,stsc:STSC,agr:AGR,fimg:FIMG,forms:S.forms,wo:WO,chals:S.chals,onb:ONB,libv:LIBV,foods:cf,lb});
   C.forEach(c=>{const o={};for(const k in c)if(!LOGK.includes(k))o[k]=c[k];d['c:'+c.id]={email:c.email||null,data:clean(o)}});
  }else{const c=byId(ME);const cf={};Object.keys(FOODS).filter(k=>/^c\d/.test(k)).forEach(k=>cf[k]={f:FOODS[k],br:BR[k]||null,sv:SV[k]||null});
-  d.logs=clean({fa:c.fa||null,hh:S.hh||{},cyl:c.cyl||null,sex:c.sex||null,ci:c.ci||null,cih:c.cih||[],wlog:c.wlog||{},priv:c.priv||null,sig:c.sig||null,lh:c.lh||{},pics:c.pics||[],udexa:c.udexa||[],photo:c.photo||null,ava:c.ava||null,avc:c.avc||null,avSet:true,meas:c.meas.filter(m=>m.src==='client'),lastWorkout:c.lastWorkout||null,rpe:c.rpe,pb:c.pb||null,lifts:c.lifts||{},pts:S.pts[ME]||0,
+  d.logs=clean({mv:c.mvL||[],fa:c.fa||null,hh:S.hh||{},cyl:c.cyl||null,sex:c.sex||null,ci:c.ci||null,cih:c.cih||[],wlog:c.wlog||{},priv:c.priv||null,sig:c.sig||null,lh:c.lh||{},pics:c.pics||[],udexa:c.udexa||[],photo:c.photo||null,ava:c.ava||null,avc:c.avc||null,avSet:true,meas:c.meas.filter(m=>m.src==='client'),lastWorkout:c.lastWorkout||null,rpe:c.rpe,pb:c.pb||null,lifts:c.lifts||{},pts:S.pts[ME]||0,
    flog:{date:iso(T0),items:S.flog,pk:c.planK||null},fhist:fhSave(c),water:{date:iso(T0),v:S.water},hdone:{date:iso(T0),map:S.hdone},recent:S.recent,foods:cf,sum:S.sum?{...S.sum,date:iso(T0)}:null});}
  return d}
 function scheduleSave(){if(!LOADED||!window.REAL)return;clearTimeout(saveT);saveT=setTimeout(saveNow,1200)}
