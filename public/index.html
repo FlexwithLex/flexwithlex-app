@@ -808,7 +808,7 @@ function cClients(){
  ${extra.length?`<div class="card"><div class="row"><h2>In your calendar, not in the app</h2>${gcTag()}</div><p class="muted" style="margin:0">These people have PT sessions booked. Tap to set them up.</p>
  ${extra.map(nm=>{const ss=LIVE.sess.filter(x=>x.name===nm&&x.date>=iso(T0));return `<button class="client" data-addcal="${esc(nm)}"><span class="av">${ini(nm)}</span><span><b>${esc(nm)}</b><br><span class="small">${ss.length?ss.length+' upcoming session'+(ss.length>1?'s':'')+' · next '+dshort(parse(ss[0].date))+' '+tfmt(ss[0].m):'Past sessions only'}</span></span><span class="tag">Add</span></button>`}).join('')}</div>`:''}
  ${C.some(c=>c.status==='ended')?`<div class="card"><h2>Past clients</h2>${C.filter(c=>c.status==='ended').map(c=>`<button class="client" data-open="${c.id}">${avHTML(c)}<span><b>${esc(c.name)}</b><br><span class="small">Ended ${c.endD?dshort(parse(c.endD)):''}${c.endR?' · '+esc(c.endR):''}</span></span><span class="tag">Archived</span></button>`).join('')}</div>`:''}
- <div class="grid2"><button class="btn full" data-newclient>+ Add new client</button><button class="btn full ghost" data-cimpopen>⇪ Import clients</button></div>`}
+ <div class="grid2"><button class="btn full" data-newclient>+ Add new client</button><button class="btn full ghost" data-cimpopen>⇪ Import clients</button></div><button class="btn full ghost" style="margin-top:8px" data-qeopen>✎ Quick edit all clients</button>`}
 
 function leadView(){const l=S.leads.find(x=>x.id===S.lead);const f=(id,lab,v,rows)=>`<label for="${id}">${lab}</label>${rows?`<textarea id="${id}" data-lf="${id}" rows="${rows}">${esc(v)}</textarea>`:`<input id="${id}" data-lf="${id}" value="${esc(v)}">`}`;
  return `<div class="hello"><button class="btn sm ghost" data-back>‹ Back</button></div>
@@ -1391,6 +1391,9 @@ function impParse(t){const R=csvRows(t);if(R.length<2)return [];const H=R[0].map
 function newClientObj(o){let cid=o.name.trim().toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'')||'client';while(byId(cid))cid+='2';
  return {...base,isNew:true,plan:[['Breakfast',[]],['Lunch',[]],['Snack',[]],['Dinner',[]]],meas:[],id:cid,name:o.name.trim(),goal:o.goal||'Fat loss',type:o.type||'Hybrid',kcal:0,w:[],sex:o.sex||'',cyc:null,cyl:{periods:[],contra:'',nt:{due:true,phase:true,tips:true},days:{}},steps:[],water:0,nut:0,missed:null,rpe:null,pb:null,due:false,
   days:3,cal:{},email:o.email||'',phone:o.phone||'',start:o.start||iso(T0),height:'',habits:[],onb:{consult:true,screen:false,terms:false,pay:false,measure:false,program:false,habits:false,meal:false,app:false,first:false,checkin:false,welcome:true}}}
+function quickView(){const L=C.slice().sort((a,b)=>a.name.localeCompare(b.name));
+ return `<div class="hello"><button class="btn sm ghost" data-back>‹ Back</button><h1 style="margin-top:10px">Quick edit</h1><p>Fix names, phones, service and sex for everyone in one place. Changes save by themselves.</p></div>
+ <div class="card">${L.map(c=>`<div style="border-bottom:1px solid var(--line);padding:10px 0"><div class="grid2"><input data-qe="name" data-qid="${c.id}" value="${esc(c.name)}" aria-label="Name"><input data-qe="phone" data-qid="${c.id}" value="${esc(c.phone||'')}" type="tel" placeholder="Phone" aria-label="Phone for ${esc(c.name)}"></div><p class="small" style="margin:4px 0">${esc(c.email||'no email')}</p><div class="grid2"><select data-qe="type" data-qid="${c.id}" aria-label="Service for ${esc(c.name)}">${SERV.map(v=>`<option ${c.type===v?'selected':''}>${v}</option>`).join('')}</select><select data-qe="sex" data-qid="${c.id}" aria-label="Sex of ${esc(c.name)}"><option value="" ${c.sex?'':'selected'}>Sex: not set</option>${['Female','Male','Prefer not to say'].map(v=>`<option ${c.sex===v?'selected':''}>${v}</option>`).join('')}</select></div></div>`).join('')}</div>`}
 function importView(){const I=S.cimp||{rows:[],type:'Hybrid'};const n=I.rows.filter(r=>r.on).length;
  return `<div class="hello"><button class="btn sm ghost" data-back>‹ Back</button><h1 style="margin-top:10px">Import clients</h1><p>Bring your clients across from Trainerize in one go</p></div>
  <div class="card"><h2>1. Export from Trainerize</h2><p class="small" style="margin:0">In Trainerize on a computer: <b>Clients</b> → tick the box at the top → <b>•••</b> → <b>Export</b>. It downloads a CSV. Any spreadsheet with a name column works too, e.g. Google Sheets → File → Download → CSV.</p>
@@ -1423,7 +1426,7 @@ function render(){for(const k in charts)delete charts[k];C.forEach(c=>{if(c.pfoo
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));
  let h;
  if(S.mode!=='coach'&&S.tab==='chal'&&!S.chals.some(x=>x.members.includes(ME)))S.tab='today';
- if(S.mode==='coach')h=S.thread?thread(S.thread,false):S.cimpView?importView():S.build?builderView():S.onb?onbView():S.edit?editView():S.book?bookForm():S.sub?profile():S.lead?leadView():{today:cToday,clients:cClients,programs:cPrograms,chat:cChat,chal:cChal}[S.tab]();
+ if(S.mode==='coach')h=S.thread?thread(S.thread,false):S.cimpView?importView():S.qeView?quickView():S.build?builderView():S.onb?onbView():S.edit?editView():S.book?bookForm():S.sub?profile():S.lead?leadView():{today:cToday,clients:cClients,programs:cPrograms,chat:cChat,chal:cChal}[S.tab]();
  else if(privNeeded(byId(ME)))h=privPage();
  else if(S.agrView&&agrNeeded(byId(ME)))h=agrPage();
  else if(S.ciView)h=ciPage();
@@ -1433,7 +1436,7 @@ function render(){for(const k in charts)delete charts[k];C.forEach(c=>{if(c.pfoo
  view.innerHTML=h;setTimeout(sigInit,0);setTimeout(fitWidth,60);
  $('#nav').innerHTML=navItems().map(([k,l,ic,b])=>`<button data-tab="${k}" aria-current="${S.tab===k&&!(S.mode==='coach'&&sub())?'page':'false'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[ic]}</svg>${l}${b?`<span class="badge">${b}</span>`:''}</button>`).join('');
  drawCharts();const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight;if(typeof scheduleSave==='function')scheduleSave()}
-const CLR={sub:null,thread:null,lead:null,onb:null,edit:null,book:false,build:null,cimpView:false};
+const CLR={sub:null,thread:null,lead:null,onb:null,edit:null,book:false,build:null,cimpView:false,qeView:false};
 const go=o=>{Object.assign(S,o);render();scrollTo(0,0)};
 function send(id,text,fromCoach){(S.msgs[id]=S.msgs[id]||[]).push([fromCoach?'me':'them',text,tnow()]);if(window.REAL)REAL.msg(id,fromCoach?'coach':'client',text)}
 function back(){S.fdDate=null;if(S.build)return go({build:null});if(S.thread&&S.sub)return go({thread:null});if(S.edit&&S.sub)return go({edit:null});if(S.onb&&S.lead)return go({onb:null});if(S.book)return go({book:false});go({...CLR})}
@@ -1549,6 +1552,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if('scsave' in d){const u=$('#sc-url').value.trim();if(u&&!/^https:\/\/(www\.)?icloud\.com\/shortcuts\//.test(u))return toast('Paste the iCloud link from Share → Copy iCloud Link');STSC.url=u;STSC.name=$('#sc-name').value.trim()||'FlexWithLex Steps';toast(u?'Saved. Clients can now turn on automatic steps':'Saved');return render()}
  if('pvsave' in d){const t=$('#pv-t').value.trim();if(t.length<200)return toast('That looks too short for a privacy notice');if(t!==PRIV.text){PRIV.text=t;PRIV.ver=(PRIV.ver||1)+1}S.privDraft=null;toast('Saved. Clients will be asked to agree to the new version');return render()}
  if('backup' in d){doBackup();return}
+ if('qeopen' in d){return go({qeView:true})}
  if('cimpopen' in d){S.cimp={rows:[],type:'Hybrid'};return go({cimpView:true})}
  if('cimpread' in d){const rows=impParse($('#cimp-t').value);S.cimp={...S.cimp,rows,done:null};if(!rows.length)toast('Add a header row first, e.g. Name,Email,Phone');return render()}
  if(d.cimpty){S.cimp.type=d.cimpty;return render()}
@@ -1744,6 +1748,7 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.id==='ag
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(d.img!=null)return render();
  if('cimpf' in d&&t.files[0]){t.files[0].text().then(tx=>{const rows=impParse(tx);S.cimp={...(S.cimp||{type:'Hybrid'}),rows,done:null};if(!rows.length)toast('Couldn\u2019t find any names in that file');render()});t.value='';return}
  if(d.cimpon!=null){S.cimp.rows[+d.cimpon].on=t.checked;return render()}
+ if(d.qe){const c=byId(d.qid),v=t.value.trim();if(!c)return;if(d.qe==='name'&&!v){t.value=c.name;return toast('A name is needed')}c[d.qe]=d.qe==='phone'?fixPh(v):v;if(d.qe==='phone')t.value=c.phone;if(d.qe==='sex'&&v==='Female'&&!c.cyl)c.cyl={periods:[],nt:{}};scheduleSave();return toast('Saved')}
  if(d.cimpt!=null){S.cimp.rows[+d.cimpt].type=t.value;return}
  if(d.cimps!=null){S.cimp.rows[+d.cimps].sex=t.value;return}
  if('cimplog' in d){S.cimp.logins=t.checked;return}
@@ -2191,7 +2196,8 @@ function keepFile(file,onUrl,scope){const tmp=URL.createObjectURL(file);if(!wind
 const clean=o=>JSON.parse(JSON.stringify(o,(k,v)=>typeof v==='string'?(URLMAP[v]||(v.startsWith('blob:')?null:v)):v));
 const isThisWeek=d=>{const mon=addD(T0,-((T0.getDay()+6)%7));return !!d&&parse(d)>=mon};
 const LOGK=['wlog','priv','ci','cih','sig','lh','pics','udexa','ciDone','_logs','lifts','lastWorkout','cyl','fa'];
-function normC(c){if(c.sex==null)c.sex=c.cyc||c.cyl?'Female':'';const d={w:[],meas:[],steps:[],habits:[],cal:{},onb:{},cyc:null,days:3,type:'Online',goal:'General fitness',kcal:0,water:0,nut:0,missed:null,rpe:null,pb:null,due:false,email:'',phone:'',start:'',height:''};
+const fixPh=v=>String(v||'').trim().replace(/^4\d{8}$/,'0$&');
+function normC(c){if(c.phone)c.phone=fixPh(c.phone);if(c.sex==null)c.sex=c.cyc||c.cyl?'Female':'';const d={w:[],meas:[],steps:[],habits:[],cal:{},onb:{},cyc:null,days:3,type:'Online',goal:'General fitness',kcal:0,water:0,nut:0,missed:null,rpe:null,pb:null,due:false,email:'',phone:'',start:'',height:''};
  for(const k in d)if(c[k]==null)c[k]=JSON.parse(JSON.stringify(d[k]));if(!c.plan)c.plan=[['Breakfast',[]],['Lunch',[]],['Snack',[]],['Dinner',[]]];return c}
 function mergeLogs(c,L){c._logs=L||{};if(!L)return c;addFoodsG(L.foods);
  if(L.ci){const fb=c.fbk&&c.fbk.for===L.ci.date?c.fbk.text:null;c.ci={...L.ci,...(fb?{fb}:{})};c.ciDone=isThisWeek(L.ci.date)}
