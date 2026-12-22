@@ -1,0 +1,1 @@
+-- 009: ci_auto_run() skips clients whose holiday (clients.data->'off') covers today. Applied 22 Dec 2026.

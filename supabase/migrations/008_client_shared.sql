@@ -8,4 +8,4 @@ create or replace function public.client_shared() returns jsonb language sql sta
 $f$;
 revoke all on function public.client_shared() from public, anon;
 grant execute on function public.client_shared() to authenticated;
-drop policy if exists "clients read coach shared" on public.shared;
+-- STILL TO DO (needs Lex to approve): drop policy "clients read coach shared" on public.shared
