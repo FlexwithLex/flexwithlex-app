@@ -538,7 +538,7 @@ const offOn=(c,k)=>(c.off||[]).find(o=>k>=o[0]&&k<=o[1]);const offNow=c=>[0,-1,-
 const woOn=(c,d)=>{const k=iso(d);if(offOn(c,k))return [];const b=wBase(c,d),out=[];if(b!=='rest'&&WO[b])out.push(b);
  [...(c.cx||[]).filter(x=>x.d===k).map(x=>({w:x.w,to:k,t:x.t||0})),...mvAll(c)].sort((a,b)=>a.t-b.t).forEach(m=>{if(m.from===k&&out.includes(m.w))out.splice(out.indexOf(m.w),1);if(m.to===k&&WO[m.w]&&!out.includes(m.w))out.push(m.w)});return out};
 const wOn=(c,d)=>woOn(c,d)[0]||'rest';
-const wBase=(c,d)=>{const k=iso(d);if(k in c.cal)return c.cal[k];const p=c.pat||PAT[c.days]||PAT[3],v=p[d.getDay()];return v&&WO[v]?v:'rest'};
+const wBase=(c,d)=>{const k=iso(d);if(k in c.cal)return c.cal[k];const p=c.pat||(window.REAL?{}:PAT[c.days]||PAT[3]),v=p[d.getDay()];return v&&WO[v]?v:'rest'};
 const lastW=c=>{const m=c.meas.filter(x=>x.weight!=null&&x.weight!=='').sort((a,b)=>a.date.localeCompare(b.date)).at(-1);return m||null};
 const wDays=c=>{const m=lastW(c);return m?ddiff(m.date,iso(T0)):(c.start&&c.start<=iso(T0)?ddiff(c.start,iso(T0)):0)};
 const WTD=7;
@@ -1253,7 +1253,7 @@ const XW0={"x_homedb": {"name": "Home · Dumbbells", "short": "Home DB", "note":
 const XKEYS=Object.keys(XW0);const addExtras=()=>{for(const k of XKEYS)if(!WO[k])WO[k]=JSON.parse(JSON.stringify(XW0[k]))};addExtras();
 /* ---------- workouts: pick any workout, extras tab, saved progress ---------- */
 const wlogOn=(c,k)=>((c.wlog||{})[k]||[]);
-function myWorkouts(c){const p=c.pat||PAT[c.days]||PAT[3],ids=[1,2,3,4,5,6,0].map(d=>p[d]);const from=c.phase?c.phase.start:iso(addD(T0,-28));ids.push(...(c.more||[]));
+function myWorkouts(c){const p=c.pat||(window.REAL?{}:PAT[c.days]||PAT[3]),ids=[1,2,3,4,5,6,0].map(d=>p[d]);const from=c.phase?c.phase.start:iso(addD(T0,-28));ids.push(...(c.more||[]));
  Object.keys(c.cal||{}).sort().forEach(k=>{if(k>=from)ids.push(c.cal[k])});
  return [...new Set(ids)].filter(v=>v&&v!=='rest'&&WO[v]&&!XKEYS.includes(v))}
 const estMin=w=>Math.max(5,Math.round(w.ex.reduce((n,e)=>n+(+e.sets||3)*(40+(+e.rest||60)),0)/60/5)*5);
